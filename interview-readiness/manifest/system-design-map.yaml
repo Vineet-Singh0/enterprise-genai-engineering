@@ -1,0 +1,470 @@
+version: 1
+curated: true
+status: system-design-layer-frozen
+ownership_rule: >
+  System-design packs APPLY multi-domain architecture judgment for timed interviews.
+  They must not become a second textbook or replace docs/, cheatsheets/, interview/, or labs/.
+  Primary lessons are exercised as design constraints; supporting lessons are used;
+  reference_only lessons may be linked but not re-taught.
+cross_domain_guidance:
+  - Prefer cross-domain interview scenarios over one-pack-per-chapter.
+  - Framework-free architecture first; vendor/framework names are optional comparisons.
+  - Tie packs to frozen labs where they strengthen interview stories; packs are not lab READMEs.
+  - No fabricated benchmarks; label assumptions explicitly.
+selection_rule: >
+  Dual-track portfolio: (1) GenAI system-design interview frequency — RAG, agents,
+  serving, eval, security, enterprise control, hybrid retrieval, cost/reliability;
+  (2) Classic distributed system-design staples researched from common interview
+  corpora (URL shortener, rate limiter, feed, chat, notifications, autocomplete,
+  distributed cache, job queue) mapped onto ENG/PROD canonical foundations.
+tracks:
+  - id: genai
+    description: Cross-domain GenAI architecture judgment packs (SD-01…SD-08)
+  - id: classic
+    description: Classic distributed/web system design interview packs (CSD-01…CSD-08)
+research_sources_classic:
+  - https://swehelper.com/blog/common-questions/
+  - https://thesystemround.com/problems
+  - https://sysdesignprep.com/questions
+  - https://www.devtoolsdaily.com/system-design/
+generation_phases:
+  - id: phase-1
+    packs: [SD-01, SD-03]
+    rationale: Highest interview frequency — RAG assistant + production LLM serving edge.
+  - id: phase-2
+    packs: [SD-02, SD-05]
+    rationale: Agent runtime/approvals + untrusted-content / guardrails design.
+  - id: phase-3
+    packs: [SD-04, SD-08]
+    rationale: Evaluation systems + cost/latency/reliability under load.
+  - id: phase-4
+    packs: [SD-06, SD-07]
+    rationale: Enterprise control architecture + hybrid/multimodal retrieval product slice.
+  - id: phase-5-classic
+    packs: [CSD-01, CSD-02, CSD-03, CSD-04]
+    rationale: Classic warm-ups — URL shortener, rate limiter, news feed, chat.
+  - id: phase-6-classic
+    packs: [CSD-05, CSD-06, CSD-07, CSD-08]
+    rationale: Classic infra patterns — notifications, autocomplete, cache, job queue.
+
+packs:
+  - sd_id: SD-01
+    track: genai
+    title: Internal RAG Knowledge Assistant
+    status: implemented
+    domains: [RET, LLM, PROD]
+    capability_clusters:
+      - end-to-end RAG architecture
+      - retrieval vs generation failure localization
+      - citations, abstention, and freshness
+    canonical_lessons:
+      primary: [RET-01.01, RET-03.01, RET-06.01, RET-09.01, LLM-06.02, PROD-05.01]
+      supporting: [RET-02.01, RET-04.01, RET-10.01, LLM-05.01, PROD-03.01]
+      reference_only: [RET-08.01, RET-11.01, ENT-04.01]
+    related_labs: [LAB-01, LAB-02]
+    prerequisites: [RET-06, LLM-06, LAB-01]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design a grounded internal Q&A system with clear stage ownership
+      - separate retrieval miss vs context packing vs generation failure
+      - choose cite/abstain behavior under weak evidence
+    secondary_interview_targets:
+      - basic online quality and freshness signals
+    path: interview-readiness/system-design/SD-01-internal-rag-knowledge-assistant/
+
+  - sd_id: SD-02
+    track: genai
+    title: Tool-Using Support Agent with Human Approval
+    status: implemented
+    domains: [AGT, LLM, PROD]
+    capability_clusters:
+      - agent runtime and tool contracts
+      - state vs context vs memory
+      - high-risk action approval boundaries
+    canonical_lessons:
+      primary: [AGT-02.01, AGT-03.01, AGT-04.01, AGT-07.01, AGT-07.02, LLM-05.07]
+      supporting: [AGT-01.01, AGT-06.02, PROD-06.01, PROD-09.01]
+      reference_only: [AGT-11.01, ENT-04.01, AGT-08.02]
+    related_labs: [LAB-03, LAB-05, LAB-09]
+    prerequisites: [AGT-02, AGT-07, LAB-03]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design a bounded tool loop with explicit termination
+      - place human approval before irreversible actions
+      - distinguish tool-call request (LLM) from execution (AGT)
+    secondary_interview_targets:
+      - checkpoint/resume across approval pause
+    path: interview-readiness/system-design/SD-02-tool-using-support-agent-approvals/
+
+  - sd_id: SD-03
+    track: genai
+    title: Production LLM API Serving Edge
+    status: implemented
+    domains: [PROD, LLM, ENG]
+    capability_clusters:
+      - model serving interface and request lifecycle
+      - timeout retry classification and streaming
+      - provider abstraction and cost/latency signals
+    canonical_lessons:
+      primary: [PROD-03.01, PROD-03.02, PROD-05.01, PROD-06.01, LLM-05.01, LLM-05.03]
+      supporting: [PROD-02.01, PROD-07.01, PROD-08.01, ENG-06.01]
+      reference_only: [PROD-04.01, ENT-07.01, LLM-10.01]
+    related_labs: [LAB-07]
+    prerequisites: [PROD-03, LLM-05, LAB-07]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design a production inference edge with queues concurrency and backpressure
+      - separate generation mechanics (LLM-05) from serving behavior (PROD-03)
+      - reason about timeouts retries streaming and failure surfacing
+    secondary_interview_targets:
+      - routing vs fallback vs load balancing
+    path: interview-readiness/system-design/SD-03-production-llm-api-serving-edge/
+
+  - sd_id: SD-04
+    track: genai
+    title: Retrieval and Generation Evaluation System
+    status: implemented
+    domains: [RET, LLM, AGT]
+    capability_clusters:
+      - retrieval metrics and judgment sets
+      - agent behavioral evaluation vs judge calibration
+      - eval gates without metric worship
+    canonical_lessons:
+      primary: [RET-10.01, RET-10.02, RET-10.03, LLM-08.04, LLM-08.05, AGT-10.01]
+      supporting: [RET-11.01, LLM-08.01, AGT-10.02, PROD-11.01]
+      reference_only: [PROD-05.01, RET-09.01]
+    related_labs: [LAB-02, LAB-06, LAB-08]
+    prerequisites: [RET-10, LLM-08, LAB-02]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design an evaluation stack that separates retrieval blame from generation blame
+      - place agent trajectory eval vs LLM-as-judge calibration correctly
+      - define release gates with lab-scale honesty about sample size
+    secondary_interview_targets:
+      - when online monitoring is not a substitute for offline eval
+    path: interview-readiness/system-design/SD-04-retrieval-generation-evaluation-system/
+
+  - sd_id: SD-05
+    track: genai
+    title: Untrusted Content and Prompt-Injection Defenses
+    status: implemented
+    domains: [AGT, PROD, LLM]
+    capability_clusters:
+      - instruction hierarchy and untrusted retrieved/tool content
+      - action boundaries and approval for high-risk tools
+      - defensive engineering without exploit tutorials
+    canonical_lessons:
+      primary: [PROD-09.03, AGT-11.03, LLM-07.04, AGT-03.02]
+      supporting: [AGT-07.02, PROD-09.01, LLM-06.01, AGT-02.02]
+      reference_only: [ENT-04.01, AGT-11.01]
+    related_labs: [LAB-09]
+    prerequisites: [AGT-03, PROD-09, LAB-09]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design defenses treating retrieved and tool content as untrusted
+      - keep heuristic defenses labeled as teaching/demo not production security products
+      - separate agent safety controls from enterprise IAM
+    secondary_interview_targets:
+      - logging and incident response hooks for injection attempts
+    path: interview-readiness/system-design/SD-05-untrusted-content-prompt-injection-defenses/
+
+  - sd_id: SD-06
+    track: genai
+    title: Enterprise AI Capability and Control Architecture
+    status: implemented
+    domains: [ENT, PROD, AGT]
+    capability_clusters:
+      - capability architecture and operating model
+      - platform vs gateway vs control architecture
+      - governance risk security and resilience constraints
+    canonical_lessons:
+      primary: [ENT-01.01, ENT-01.02, ENT-06.01, ENT-06.02, ENT-02.01]
+      supporting: [ENT-03.01, ENT-04.01, ENT-09.01, PROD-12.01, AGT-12.01]
+      reference_only: [ENT-07.01, ENT-08.01, PROD-03.01]
+    related_labs: [LAB-13]
+    prerequisites: [ENT-01, ENT-06, LAB-13]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design enterprise integration boundaries without equating gateway to platform
+      - separate AGT-12 agent architecture coherence from PROD-12 readiness and ENT fit
+      - place identity/policy/routing/governance hooks without re-teaching IAM
+    secondary_interview_targets:
+      - criticality vs risk when dependency concentration rises
+    path: interview-readiness/system-design/SD-06-enterprise-ai-capability-control-architecture/
+
+  - sd_id: SD-07
+    track: genai
+    title: Hybrid and Multimodal Retrieval Product Slice
+    status: implemented
+    domains: [RET, LLM, AIF]
+    capability_clusters:
+      - lexical vs dense complementarity
+      - candidate generation and fusion
+      - multimodal dense retrieval awareness
+    canonical_lessons:
+      primary: [RET-05.01, RET-06.01, RET-08.01, RET-08.02, AIF-05.01]
+      supporting: [RET-07.01, RET-09.01, LLM-04.01, RET-03.01]
+      reference_only: [RET-10.01, LLM-06.01, AIF-07.01]
+    related_labs: [LAB-01]
+    prerequisites: [RET-05, RET-06, RET-08]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design hybrid candidate generation without treating fusion as ranking magic
+      - state multimodal awareness without building a full multimodal platform
+      - keep dense retrieval wins distinct from end-to-end answer quality
+    secondary_interview_targets:
+      - when learned sparse warrants investigation beyond BM25
+    path: interview-readiness/system-design/SD-07-hybrid-multimodal-retrieval-slice/
+
+  - sd_id: SD-08
+    track: genai
+    title: Cost Latency and Reliability under Load
+    status: implemented
+    domains: [PROD, LLM, ENT]
+    capability_clusters:
+      - capacity and concurrency levers
+      - cost/latency trade-offs for LLM workloads
+      - reliability SLOs and degradation modes
+    canonical_lessons:
+      primary: [PROD-07.01, PROD-08.01, PROD-06.01, PROD-06.02, LLM-05.03]
+      supporting: [PROD-03.02, PROD-05.01, LLM-10.04, ENT-08.01]
+      reference_only: [ENT-09.01, PROD-10.01, PROD-12.01]
+    related_labs: [LAB-07]
+    prerequisites: [PROD-06, PROD-07, PROD-08]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design for the first bottleneck under load with explicit degradation
+      - separate unit price from workload cost and TCO
+      - connect reliability policy to cost and latency budgets
+    secondary_interview_targets:
+      - enterprise economics constraints without FinOps textbook rewrite
+    path: interview-readiness/system-design/SD-08-cost-latency-reliability-under-load/
+
+  - sd_id: CSD-01
+    track: classic
+    title: URL Shortener
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - unique ID generation and redirect path
+      - read-heavy caching
+      - analytics and abuse controls
+    canonical_lessons:
+      primary: [ENG-07.01, ENG-07.05, ENG-06.04, ENG-01.01, PROD-07.01]
+      supporting: [ENG-07.03, ENG-06.01, PROD-06.01, PROD-05.01]
+      reference_only: [ENG-03.01, PROD-06.02]
+    related_labs: []
+    prerequisites: [ENG-06, ENG-07]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design unique short-code generation without collisions at scale
+      - optimize the redirect hot path with caching
+      - reason about 301 vs 302 and analytics consistency
+    secondary_interview_targets:
+      - abuse prevention and key exhaustion
+    path: interview-readiness/system-design/CSD-01-url-shortener/
+
+  - sd_id: CSD-02
+    track: classic
+    title: Distributed Rate Limiter
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - token bucket and sliding window algorithms
+      - shared-state distributed limiting
+      - accuracy vs latency trade-offs
+    canonical_lessons:
+      primary: [ENG-10.01, ENG-10.03, ENG-10.07, PROD-06.02, PROD-03.02]
+      supporting: [ENG-06.04, PROD-06.01, PROD-07.01, ENG-07.05]
+      reference_only: [PROD-05.01, ENG-03.01]
+    related_labs: []
+    prerequisites: [ENG-10, PROD-06]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - choose and justify a limiting algorithm for an API edge
+      - design shared-state limiting across instances without thundering retries
+      - trade accuracy for performance under multi-region deployment
+    secondary_interview_targets:
+      - tenant vs IP vs endpoint dimensions
+    path: interview-readiness/system-design/CSD-02-distributed-rate-limiter/
+
+  - sd_id: CSD-03
+    track: classic
+    title: News Feed Home Timeline
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - fan-out on write vs fan-out on read
+      - celebrity / hotspot handling
+      - ranking and freshness under scale
+    canonical_lessons:
+      primary: [ENG-07.01, ENG-07.05, ENG-10.07, PROD-07.01, PROD-03.02]
+      supporting: [ENG-07.03, ENG-07.06, PROD-06.01, PROD-05.01]
+      reference_only: [ENG-03.01, ENG-06.01]
+    related_labs: []
+    prerequisites: [ENG-07, ENG-10]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - compare pull vs push fan-out and when hybrid is required
+      - design around celebrity write amplification
+      - separate feed materialization from ranking signals
+    secondary_interview_targets:
+      - cache invalidation for timeline freshness
+    path: interview-readiness/system-design/CSD-03-news-feed-home-timeline/
+
+  - sd_id: CSD-04
+    track: classic
+    title: Real-time Chat Messaging
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - persistent connections and presence
+      - message ordering and delivery semantics
+      - offline store-and-forward
+    canonical_lessons:
+      primary: [ENG-06.01, ENG-06.04, ENG-10.07, ENG-07.01, PROD-06.01]
+      supporting: [ENG-10.01, ENG-10.03, PROD-06.02, PROD-05.01]
+      reference_only: [ENG-06.05, PROD-07.01]
+    related_labs: []
+    prerequisites: [ENG-06, ENG-10]
+    difficulty: advanced
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design 1:1 and group delivery with explicit ordering guarantees
+      - handle offline recipients without dropping messages
+      - scale connection gateways and presence without hot partitions
+    secondary_interview_targets:
+      - read receipts and multi-device sync
+    path: interview-readiness/system-design/CSD-04-realtime-chat-messaging/
+
+  - sd_id: CSD-05
+    track: classic
+    title: Multi-channel Notification System
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - fan-out to push email SMS channels
+      - prioritization dedupe and quiet hours
+      - provider isolation and retry budgets
+    canonical_lessons:
+      primary: [ENG-10.07, PROD-03.02, PROD-06.02, PROD-06.01, ENG-06.04]
+      supporting: [ENG-07.01, PROD-07.01, PROD-05.01, ENG-10.01]
+      reference_only: [ENG-03.01, ENT-04.01]
+    related_labs: []
+    prerequisites: [ENG-10, PROD-06]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design an async notification pipeline with channel adapters
+      - prevent spam via rate limits dedupe and preference center
+      - isolate provider failures so one channel does not block others
+    secondary_interview_targets:
+      - template rendering and personalization boundaries
+    path: interview-readiness/system-design/CSD-05-notification-system/
+
+  - sd_id: CSD-06
+    track: classic
+    title: Search Autocomplete Typeahead
+    status: implemented
+    domains: [ENG, RET, PROD]
+    capability_clusters:
+      - prefix indexing and ranking signals
+      - ultra-low latency caching
+      - personalization vs privacy
+    canonical_lessons:
+      primary: [ENG-07.05, RET-05.01, ENG-06.04, PROD-07.01, PROD-08.01]
+      supporting: [ENG-07.01, RET-07.01, PROD-05.01, ENG-01.01]
+      reference_only: [RET-06.01, ENG-03.01]
+    related_labs: []
+    prerequisites: [ENG-07, RET-05]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design prefix retrieval with ranking under tight latency budgets
+      - use caching and precomputation without stale garbage suggestions
+      - separate typeahead from full search / RAG systems
+    secondary_interview_targets:
+      - trie vs inverted index vs specialized search engine
+    path: interview-readiness/system-design/CSD-06-search-autocomplete-typeahead/
+
+  - sd_id: CSD-07
+    track: classic
+    title: Distributed Cache
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - cache aside and related patterns
+      - eviction consistency and stampede control
+      - sharding and replication of cache nodes
+    canonical_lessons:
+      primary: [ENG-01.03, ENG-10.03, ENG-07.05, PROD-06.02, PROD-07.01]
+      supporting: [ENG-10.01, ENG-10.07, PROD-06.01, PROD-05.01]
+      reference_only: [ENG-03.01, ENG-06.01]
+    related_labs: []
+    prerequisites: [ENG-01, ENG-10, PROD-06]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - place a cache correctly for a read-heavy API
+      - prevent cache stampede and inconsistency hazards
+      - design shard keying and failure modes for a cache tier
+    secondary_interview_targets:
+      - TTL vs explicit invalidation
+    path: interview-readiness/system-design/CSD-07-distributed-cache/
+
+  - sd_id: CSD-08
+    track: classic
+    title: Async Job Queue and Workers
+    status: implemented
+    domains: [ENG, PROD]
+    capability_clusters:
+      - durable queues and worker pools
+      - at-least-once processing and idempotency
+      - backpressure retries and dead-letter queues
+    canonical_lessons:
+      primary: [ENG-10.07, ENG-10.01, PROD-03.02, PROD-06.02, ENG-07.06]
+      supporting: [ENG-10.03, ENG-10.05, PROD-06.01, PROD-07.01]
+      reference_only: [PROD-05.01, ENG-03.01]
+    related_labs: []
+    prerequisites: [ENG-10, PROD-06]
+    difficulty: intermediate
+    estimated_time: 45-60 min
+    primary_interview_targets:
+      - design a durable async execution path with explicit delivery semantics
+      - make handlers idempotent under at-least-once delivery
+      - apply backpressure DLQ and poison-pill handling
+    secondary_interview_targets:
+      - priority queues and delayed jobs
+    path: interview-readiness/system-design/CSD-08-async-job-queue-workers/
+
+domain_coverage_matrix:
+  # ✓ = primary or substantial supporting role across packs
+  columns: [ENG, AIF, LLM, RET, AGT, PROD, ENT]
+  rows:
+    SD-01: [—, —, ✓, ✓, —, ✓, —]
+    SD-02: [—, —, ✓, —, ✓, ✓, —]
+    SD-03: [✓, —, ✓, —, —, ✓, —]
+    SD-04: [—, —, ✓, ✓, ✓, —, —]
+    SD-05: [—, —, ✓, —, ✓, ✓, —]
+    SD-06: [—, —, —, —, ✓, ✓, ✓]
+    SD-07: [—, ✓, ✓, ✓, —, —, —]
+    SD-08: [—, —, ✓, —, —, ✓, ✓]
+    CSD-01: [✓, —, —, —, —, ✓, —]
+    CSD-02: [✓, —, —, —, —, ✓, —]
+    CSD-03: [✓, —, —, —, —, ✓, —]
+    CSD-04: [✓, —, —, —, —, ✓, —]
+    CSD-05: [✓, —, —, —, —, ✓, —]
+    CSD-06: [✓, —, —, ✓, —, ✓, —]
+    CSD-07: [✓, —, —, —, —, ✓, —]
+    CSD-08: [✓, —, —, —, —, ✓, —]

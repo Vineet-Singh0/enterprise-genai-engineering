@@ -72,11 +72,18 @@ export interface RenderResult {
   headings: Array<{ depth: number; text: string; id: string }>;
 }
 
+export type MarkdownHrefResolver = (
+  href: string,
+  sourceRelativePath: string,
+  domainId: DomainId,
+) => { sitePath: string | null; external: boolean; broken: boolean };
+
 export async function renderMarkdown(
   source: string,
   sourceRelativePath: string,
   domainId: DomainId,
   baseUrl: string,
+  resolveHref: MarkdownHrefResolver = resolveMarkdownHref,
 ): Promise<RenderResult> {
   ensurePlugins();
 
@@ -93,7 +100,7 @@ export async function renderMarkdown(
   // instead of appearing as literal characters.
   renderer.link = function ({ href, title, tokens }: Tokens.Link) {
     const text = this.parser.parseInline(tokens);
-    const resolved = resolveMarkdownHref(href || '', sourceRelativePath, domainId);
+    const resolved = resolveHref(href || '', sourceRelativePath, domainId);
     if (resolved.broken) {
       // Unresolvable target: keep the label as plain styled text instead of a dead "#" link.
       return `<span class="broken-link" title="Unresolved link: ${escapeHtml(href || '')}">${text}</span>`;

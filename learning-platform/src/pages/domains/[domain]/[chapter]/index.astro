@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import ReaderClient from '../../../../components/ReaderClient.astro';
-import { getAdjacent, getChapter, getCurriculum, getDomain, readDocSource } from '../../../../lib/curriculum/scan';
+import { getAdjacentInChapter, getChapter, getCurriculum, getDomain, readDocSource } from '../../../../lib/curriculum/scan';
 import { DOMAIN_META } from '../../../../lib/curriculum/types';
 import { renderMarkdown } from '../../../../lib/curriculum/markdown';
 import { resetBrokenLinks } from '../../../../lib/curriculum/links';
@@ -28,6 +28,7 @@ const base = getBase();
 const accent = DOMAIN_META[domain.id].accent;
 const chapterTitle = cleanDisplayTitle(chapter.title, chapter.code);
 const domainName = DOMAIN_META[domain.id].name;
+const domainListHref = `${base}domains/${domain.slug}/`;
 
 resetBrokenLinks();
 let html = '';
@@ -42,55 +43,64 @@ if (chapter.readme) {
   headings = filterTocHeadings(prepared.headings.filter((h) => h.depth >= 2 && h.depth <= 3));
 }
 
-const adjacent = getAdjacent(href);
+const adjacent = getAdjacentInChapter(domain.slug, chapter.slug, href);
 const overviewTitle = `${chapter.code} — ${chapterTitle}`;
 ---
 <BaseLayout title={overviewTitle}>
-  <main class="reader-layout" style={`--domain-accent:${accent}`}>
+  <main class="reader-layout learn-reader" style={`--domain-accent:${accent}`}>
     <aside class="reader-sidebar" aria-label="Chapter files">
-      <div class="kicker">{chapter.code}</div>
-      <strong style="display:block;margin-bottom:0.65rem;">{chapterTitle}</strong>
-      <ul class="side-list">
-        <li>
-          <a
-            href={`${base}domains/${domain.slug}/${chapter.slug}/`}
-            aria-current="page"
-            data-progress-href={href}
-          >
-            <span class="progress-mark" aria-hidden="true"></span>
-            <span class="side-label">Chapter overview</span>
-            <span class="visually-hidden progress-status" data-progress-label={href}></span>
-          </a>
-        </li>
-        {chapter.documents.map((doc) => (
+      <details class="chapter-files" open>
+        <summary>
+          <span class="kicker">{chapter.code}</span>
+          <strong>{chapterTitle}</strong>
+        </summary>
+        <ul class="side-list">
           <li>
             <a
-              href={`${base}domains/${domain.slug}/${chapter.slug}/${doc.slug}/`}
-              data-progress-href={doc.href}
+              href={`${base}domains/${domain.slug}/${chapter.slug}/`}
+              aria-current="page"
+              data-progress-href={href}
             >
               <span class="progress-mark" aria-hidden="true"></span>
-              <span class="side-label">{cleanDisplayTitle(doc.title)}</span>
-              <span class="visually-hidden progress-status" data-progress-label={doc.href}></span>
+              <span class="side-label">Chapter overview</span>
+              <span class="visually-hidden progress-status" data-progress-label={href}></span>
             </a>
           </li>
-        ))}
-      </ul>
+          {chapter.documents.map((doc) => (
+            <li>
+              <a
+                href={`${base}domains/${domain.slug}/${chapter.slug}/${doc.slug}/`}
+                data-progress-href={doc.href}
+              >
+                <span class="progress-mark" aria-hidden="true"></span>
+                <span class="side-label">{cleanDisplayTitle(doc.title)}</span>
+                <span class="visually-hidden progress-status" data-progress-label={doc.href}></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </aside>
 
     <article class="reader-main">
       <Breadcrumbs
         items={[
           { href: base, label: 'Home' },
-          { href: `${base}domains/${domain.slug}/`, label: domainName },
+          { href: `${base}domains/`, label: 'Learn' },
+          { href: domainListHref, label: domainName },
           { label: chapterTitle },
         ]}
       />
 
       <div class="doc-toolbar" role="toolbar" aria-label="Document actions">
+        <span class="badge learn-mode-badge">Curriculum</span>
+        <span class="badge">{chapter.code}</span>
         <button type="button" class="btn btn-primary" id="mark-complete">Mark completed</button>
         <button type="button" class="btn" id="toggle-bookmark">Bookmark</button>
         <button type="button" class="btn" id="toggle-focus" aria-pressed="false">Focus mode</button>
       </div>
+
+      <h1 class="learn-doc-title">{chapterTitle}</h1>
 
       {headings.length > 0 && (
         <details class="toc-mobile">
@@ -107,14 +117,17 @@ const overviewTitle = `${chapter.code} — ${chapterTitle}`;
 
       <div class="reader-body">
         {html ? (
-          <div class="prose" data-pagefind-body set:html={html} />
+          <div class="prose prose-lesson" data-pagefind-body set:html={html} />
         ) : (
-          <div>
-            <h1>{chapter.code} — {chapterTitle}</h1>
+          <div class="prose prose-lesson">
             <p class="muted">No chapter overview yet. Open a lesson below.</p>
             <ul>
               {chapter.documents.map((doc) => (
-                <li><a href={`${base}domains/${domain.slug}/${chapter.slug}/${doc.slug}/`}>{cleanDisplayTitle(doc.title)}</a></li>
+                <li>
+                  <a href={`${base}domains/${domain.slug}/${chapter.slug}/${doc.slug}/`}>
+                    {cleanDisplayTitle(doc.title)}
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
@@ -127,7 +140,12 @@ const overviewTitle = `${chapter.code} — ${chapterTitle}`;
             <span>Previous</span>
             {adjacent.prevTitle}
           </a>
-        ) : <span></span>}
+        ) : (
+          <a href={domainListHref}>
+            <span>Back</span>
+            All chapters
+          </a>
+        )}
         {adjacent.next ? (
           <a
             href={`${base.replace(/\/$/, '')}${adjacent.next}/`}
@@ -137,19 +155,28 @@ const overviewTitle = `${chapter.code} — ${chapterTitle}`;
             <span>Next</span>
             {adjacent.nextTitle}
           </a>
-        ) : <span></span>}
+        ) : (
+          <a href={domainListHref} style="text-align:right;">
+            <span>Done</span>
+            Back to chapters
+          </a>
+        )}
       </nav>
     </article>
 
     <aside class="reader-toc" aria-label="On this page">
       <div class="kicker">On this page</div>
-      <ul class="toc-list">
-        {headings.map((h) => (
-          <li class={`toc-depth-${h.depth}`}>
-            <a href={`#${h.id}`}>{h.text}</a>
-          </li>
-        ))}
-      </ul>
+      {headings.length ? (
+        <ul class="toc-list">
+          {headings.map((h) => (
+            <li class={`toc-depth-${h.depth}`}>
+              <a href={`#${h.id}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted" style="margin:0;font-size:0.85rem;">No major sections</p>
+      )}
     </aside>
   </main>
   <ReaderClient

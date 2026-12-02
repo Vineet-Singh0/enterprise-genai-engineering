@@ -1,0 +1,2 @@
+# Baseline lab uses Python stdlib only.
+# Optional: pytest>=7.0,<9

@@ -1,0 +1,4 @@
+# Verified for this lab: fastapi 0.165.0, httpx 0.28.1
+fastapi>=0.115,<1
+httpx>=0.27,<1
+# Optional: pytest>=7.0,<9

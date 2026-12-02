@@ -1,24 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBase } from '../lib/base';
 const base = getBase();
 ---
 <BaseLayout title="Bookmarks">
-  <main class="shell">
-    <section class="hero-panel compact">
+  <main class="shell learn-shell" style="--domain-accent:var(--accent)">
+    <section class="hero-panel learn-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { label: 'Bookmarks' },
+        ]}
+      />
       <div class="kicker">Personal</div>
       <h1>Bookmarks</h1>
-      <p>Saved documents stay in this browser only. Remove any bookmark at any time.</p>
+      <p>Saved Learn and Practice items stay in this browser only. Remove any bookmark at any time.</p>
     </section>
     <section class="panel" style="padding:1rem 1.15rem;" id="bookmarks-root" data-base={base}>
       <div id="bookmarks-empty" class="empty-state">
-        <p style="margin:0 0 0.35rem;"><strong>Pin lessons you want to revisit.</strong></p>
+        <p style="margin:0 0 0.35rem;"><strong>Pin lessons and drills you want to revisit.</strong></p>
         <p class="muted" style="margin:0 0 0.85rem;">
           On any document, tap Bookmark. Items stay in this browser only.
         </p>
         <div class="empty-actions">
-          <a class="btn btn-primary" href={`${base}path/`}>Browse learning path</a>
-          <a class="btn" href={`${base}domains/`}>Browse domains</a>
+          <a class="btn btn-primary" href={`${base}domains/`}>Browse Learn</a>
+          <a class="btn" href={`${base}practice/`}>Practice hub</a>
+          <a class="btn" href={`${base}path/`}>Learning path</a>
         </div>
       </div>
       <ul class="bookmark-list" id="bookmarks-list" hidden></ul>
@@ -57,7 +65,11 @@ const base = getBase();
       sub.className = 'muted';
       sub.style.fontSize = '0.85rem';
       const docMeta = store.documents[item.href];
-      sub.textContent = [item.domainName || docMeta?.domainName, item.chapterTitle || docMeta?.chapterTitle]
+      const practiceBit = item.href.includes('/practice/') ? 'Practice' : '';
+      sub.textContent = [
+        practiceBit || item.domainName || docMeta?.domainName,
+        item.chapterTitle || docMeta?.chapterTitle,
+      ]
         .filter(Boolean)
         .join(' · ');
       main.append(a, sub);

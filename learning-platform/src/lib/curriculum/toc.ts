@@ -97,7 +97,11 @@ function isRepetitiveMicroSequence(text: string): boolean {
   const t = normalize(text);
   if (/^(mistake|misconception)\s*\d+\b/i.test(t)) return true;
   if (/^queries?\s*[a-c]\b/i.test(t)) return true;
-  if (/^q\d+\b/i.test(t)) return true;
+  // Bare "Q1" is noise; titled bank questions "Q1 — Definition" are real TOC anchors.
+  if (/^q\d+\b/i.test(t)) {
+    if (/^q\d+\s*[—\-–:]\s+\S+/i.test(t)) return false;
+    return true;
+  }
   if (/^(question|answer|example|remember)\s*\d+\b/i.test(t)) return true;
   if (/^(q|a)\d*$/i.test(t)) return true;
   return false;

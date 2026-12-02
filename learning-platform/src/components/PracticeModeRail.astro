@@ -1,0 +1,34 @@
+---
+import { getPracticeGraph } from '../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel, type PracticeLayerId } from '../lib/interview-readiness/types';
+import { getBase } from '../lib/base';
+
+interface Props {
+  /** Highlight this Practice layer chip; omit on hub. */
+  current?: PracticeLayerId;
+  showLearn?: boolean;
+}
+
+const { current, showLearn = true } = Astro.props;
+const base = getBase();
+const layers = getPracticeGraph().layers;
+---
+<ol class="practice-mode-rail" aria-label="Practice modes">
+  {showLearn && (
+    <li>
+      <a class="practice-mode-chip is-learn" href={`${base}domains/`}>Learn</a>
+    </li>
+  )}
+  {layers.map((layer) => (
+    <li>
+      <a
+        class:list={['practice-mode-chip', current === layer.id && 'is-current']}
+        href={`${base.replace(/\/$/, '')}${layer.href}/`}
+        style={`--practice-accent:${PRACTICE_LAYER_META[layer.id].accent}`}
+        aria-current={current === layer.id ? 'page' : undefined}
+      >
+        {practiceUiLabel(layer.id)}
+      </a>
+    </li>
+  ))}
+</ol>

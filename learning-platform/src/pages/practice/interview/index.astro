@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PracticeModeRail from '../../../components/PracticeModeRail.astro';
+import { getPracticeLayer } from '../../../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../../../lib/interview-readiness/types';
+import { DOMAIN_META } from '../../../lib/curriculum/types';
+import { getBase } from '../../../lib/base';
+
+const base = getBase();
+const layer = getPracticeLayer('interview');
+if (!layer) throw new Error('Interview layer missing');
+const accent = PRACTICE_LAYER_META.interview.accent;
+const uiLabel = practiceUiLabel('interview');
+const total = (layer.domains ?? []).reduce((n, d) => n + d.artifacts.length, 0);
+---
+<BaseLayout title="Interview banks" description="Question banks for explain / trade-off / debug drills.">
+  <main class="shell practice-shell" style={`--practice-accent:${accent}`}>
+    <section class="hero-panel practice-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { href: `${base}practice/`, label: 'Practice' },
+          { label: 'Interview banks' },
+        ]}
+      />
+      <div class="kicker">{uiLabel}</div>
+      <h1>Interview banks</h1>
+      <p>Chapter question sets for explain, trade-off, and debug drills.</p>
+      <p class="muted practice-hero-meta">{total} banks across {(layer.domains ?? []).length} domains</p>
+      <PracticeModeRail current="interview" />
+    </section>
+
+    <section class="practice-track" aria-label="Interview bank domains">
+      <h2>Pick a domain</h2>
+      <div class="practice-domain-grid">
+        {(layer.domains ?? []).map((domain) => (
+          <a
+            class="card practice-domain-card"
+            href={`${base.replace(/\/$/, '')}${domain.href}/`}
+            style={`--domain-accent:${DOMAIN_META[domain.id].accent}`}
+          >
+            <span class="kicker">{domain.id}</span>
+            <h3>{domain.name}</h3>
+            <span class="badge">{domain.artifacts.length} banks</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

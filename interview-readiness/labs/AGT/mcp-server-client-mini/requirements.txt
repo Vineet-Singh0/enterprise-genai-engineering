@@ -1,0 +1,7 @@
+# LAB-04 subject dependency: official MCP Python SDK (v2 API).
+# Verified docs: https://py.sdk.modelcontextprotocol.io/
+# Verified package API in this lab: mcp 2.3.0 → MCPServer + Client
+mcp>=2.3,<3
+
+# Optional test runner:
+# pytest>=7.0,<9

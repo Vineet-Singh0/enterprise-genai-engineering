@@ -31,6 +31,19 @@ function isRepoMetaBlockquote(inner: string): boolean {
   return false;
 }
 
+/** Drop IR mode lead lines — UI badge already shows Hands-on / Design / Stories / Debug. */
+function stripPracticeModeLines(inner: string): string {
+  return inner
+    // Only the Mode token + rest of that visual line (stop at <br> / </p> / newline)
+    .replace(
+      /(?:<strong>\s*)?Mode:\s*(?:<\/strong>\s*)?(?:apply|design|narrate|debug|test|compress|operationalize)\b[^<\n]*(?:<br\s*\/?>)?\s*/gi,
+      '',
+    )
+    .replace(/<p>\s*(?:<br\s*\/?>\s*)*<\/p>\s*/gi, '')
+    .replace(/^(?:<br\s*\/?>\s*)+/i, '')
+    .trim();
+}
+
 export function stripLeadingRepoMeta(html: string): string {
   let out = html.trimStart();
 
@@ -38,7 +51,14 @@ export function stripLeadingRepoMeta(html: string): string {
 
   // Remove repo meta callouts first (before any inner <p> surgery).
   out = out.replace(/<blockquote>([\s\S]*?)<\/blockquote>\s*/gi, (full, inner: string) => {
-    return isRepoMetaBlockquote(inner) ? '' : full;
+    if (isRepoMetaBlockquote(inner)) return '';
+    const text = inner.replace(/<[^>]+>/g, ' ');
+    if (/\bMode\s*:\s*(apply|design|narrate|debug|test|compress|operationalize)\b/i.test(text)) {
+      const cleaned = stripPracticeModeLines(inner);
+      if (!cleaned || /^(\s|<br\s*\/?>)*$/i.test(cleaned)) return '';
+      return `<blockquote>${cleaned}</blockquote>`;
+    }
+    return full;
   });
 
   // Only strip top-level Domain chrome paragraphs — not inside kept blockquotes.

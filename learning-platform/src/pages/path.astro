@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getCurriculum } from '../lib/curriculum/scan';
 import { DOMAIN_META } from '../lib/curriculum/types';
 import { getBase } from '../lib/base';
@@ -23,8 +24,15 @@ const pathData = curriculum.domains.map((domain, index) => ({
 }));
 ---
 <BaseLayout title="Learning Path">
-  <main class="shell">
-    <section class="hero-panel compact">
+  <main class="shell learn-shell" style="--domain-accent:var(--accent)">
+    <section class="hero-panel learn-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { href: `${base}domains/`, label: 'Learn' },
+          { label: 'Path' },
+        ]}
+      />
       <div class="kicker">Curriculum</div>
       <h1>Learning Path</h1>
       <p>Seven domains in recommended order. Your current place is highlighted from local progress.</p>

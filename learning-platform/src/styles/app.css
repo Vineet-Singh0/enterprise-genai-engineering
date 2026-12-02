@@ -378,6 +378,633 @@ a.card:hover {
   color: var(--ink-muted);
 }
 
+/* —— Home chooser (LEARN + 6 practice) —— */
+.home-shell > .continue-card {
+  margin-bottom: 0.85rem;
+  padding: 0.8rem 1rem;
+}
+
+.continue-card-inner {
+  display: block;
+}
+
+.continue-card-copy {
+  min-width: 0;
+}
+
+.continue-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  margin: 0.1rem 0 0.25rem;
+}
+
+.continue-title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.continue-context,
+.continue-meta {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.continue-context {
+  margin-bottom: 0.1rem;
+}
+
+.home-shell .continue-cta {
+  flex: 0 0 auto;
+  min-height: 2.35rem;
+  padding-inline: 1rem;
+  font-size: 0.88rem;
+}
+
+.home-chooser {
+  margin-bottom: 1.25rem;
+}
+
+.home-chooser-head {
+  margin: 0 0 0.65rem;
+}
+
+.home-chooser-title {
+  margin: 0 0 0.12rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.home-chooser-lede {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 42rem;
+}
+
+.home-chooser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+/* Learn: same resting fill as siblings — identity via border + mode color only */
+.home-chooser-tile.is-learn {
+  border-left-width: 5px;
+}
+
+.home-chooser-tile.is-learn .home-chooser-count {
+  color: var(--practice-accent, var(--accent));
+}
+
+@media (max-width: 900px) {
+  .home-chooser-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .home-chooser-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-chooser-tile {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "mode count"
+    "title count"
+    "blurb count";
+  align-items: center;
+  column-gap: 0.85rem;
+  row-gap: 0.1rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--practice-accent, var(--accent));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 5%, var(--bg-elevated));
+  text-decoration: none;
+  color: inherit;
+  min-height: 6.25rem;
+  box-shadow: none;
+}
+
+.home-chooser-tile:hover {
+  border-color: color-mix(in srgb, var(--practice-accent, var(--accent)) 45%, var(--border));
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 11%, var(--bg-elevated));
+}
+
+.home-chooser-mode {
+  grid-area: mode;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--practice-accent, var(--accent)) 72%, var(--ink-muted));
+}
+
+.home-chooser-tile strong {
+  grid-area: title;
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+
+.home-chooser-blurb {
+  grid-area: blurb;
+  font-size: 0.84rem;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.home-chooser-count {
+  grid-area: count;
+  align-self: center;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--practice-accent, var(--ink-muted)) 55%, var(--ink));
+}
+
+.home-chooser-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+}
+
+.home-chooser-links a {
+  font-weight: 500;
+}
+
+.domain-browse-cards > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.domain-browse-cards > summary::-webkit-details-marker {
+  display: none;
+}
+
+.domain-browse-cards[open] > summary {
+  margin-bottom: 0.25rem;
+}
+
+.practice-shell {
+  /* Neutral until a layer sets --practice-accent */
+  --practice-accent: var(--accent);
+}
+
+.practice-hero {
+  border-left: 4px solid var(--practice-accent);
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--practice-accent) 8%, var(--bg-elevated)),
+      var(--bg-elevated) 55%
+    );
+}
+
+.practice-mode-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.practice-mode-rail > li:not(:last-child)::after {
+  content: "→";
+  margin-left: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+}
+
+.practice-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in srgb, var(--practice-accent, var(--accent)) 35%, var(--border));
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--practice-accent, var(--accent));
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 10%, var(--bg-elevated));
+}
+
+.practice-mode-chip.is-learn {
+  --practice-accent: var(--ink-muted);
+  color: var(--ink-muted);
+}
+
+.practice-mode-chip.is-current,
+.practice-mode-chip[aria-current="page"] {
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 18%, var(--bg-elevated));
+  border-color: color-mix(in srgb, var(--practice-accent, var(--accent)) 55%, var(--border));
+  color: var(--practice-accent, var(--accent));
+  font-weight: 700;
+}
+
+.practice-mode-chip:hover {
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 18%, var(--bg-elevated));
+}
+
+.practice-section-head {
+  margin: 0 0 0.85rem;
+}
+
+.practice-section-head h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.practice-section-head p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.practice-layers {
+  margin-top: 1.35rem;
+}
+
+.practice-layer-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .practice-layer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .practice-layer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.practice-layer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-top: none;
+  border-left: 3px solid var(--practice-accent, var(--accent));
+  text-decoration: none;
+  color: inherit;
+  min-height: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.practice-layer-card:hover {
+  border-color: var(--practice-accent, var(--accent));
+  box-shadow: var(--shadow);
+}
+
+.practice-layer-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.practice-layer-card > p {
+  margin: 0;
+  flex: 1;
+  font-size: 0.88rem;
+}
+
+.practice-layer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.practice-layer-index {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.practice-layer-count {
+  display: inline-flex;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--practice-accent, var(--accent));
+}
+
+.practice-mode-badge {
+  margin-right: auto;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--practice-accent, var(--accent));
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 14%, var(--bg-muted));
+  border: 1px solid color-mix(in srgb, var(--practice-accent, var(--accent)) 22%, transparent);
+}
+
+.practice-layer-card .practice-mode-badge {
+  margin-right: 0;
+}
+
+.practice-reader .side-list a.is-in-progress .progress-mark::before {
+  color: var(--domain-accent, var(--practice-accent, var(--accent)));
+}
+
+.practice-reader .doc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.practice-reader .side-label {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.practice-reader .side-list a:hover,
+.practice-reader .side-list a[aria-current="page"] {
+  background: color-mix(in srgb, var(--practice-accent, var(--accent)) 12%, var(--bg-elevated));
+  color: var(--practice-accent, var(--accent));
+}
+
+.practice-reader .btn-primary {
+  background: var(--practice-accent, var(--accent));
+  border-color: var(--practice-accent, var(--accent));
+}
+
+.practice-reader .toc-list a:hover {
+  color: var(--practice-accent, var(--accent));
+}
+
+/* Chrome title owns orientation — hide redundant MD H1 */
+.practice-reader .practice-doc-title {
+  margin: 0.35rem 0 0.85rem;
+  font-family: var(--font-serif, Georgia, "Times New Roman", serif);
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.practice-reader .prose-lesson > h1:first-child {
+  display: none;
+}
+
+/* Learn reader — domain accent twin of PracticeReader chrome */
+.learn-reader .side-list a.is-in-progress .progress-mark::before {
+  color: var(--domain-accent, var(--accent));
+}
+
+.learn-reader .doc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.learn-reader .side-label {
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.learn-reader .side-list a:hover,
+.learn-reader .side-list a[aria-current="page"] {
+  background: color-mix(in srgb, var(--domain-accent, var(--accent)) 12%, var(--bg-elevated));
+  color: var(--domain-accent, var(--accent));
+}
+
+.learn-reader .btn-primary {
+  background: var(--domain-accent, var(--accent));
+  border-color: var(--domain-accent, var(--accent));
+}
+
+.learn-reader .toc-list a:hover {
+  color: var(--domain-accent, var(--accent));
+}
+
+.learn-mode-badge {
+  margin-right: auto;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  color: var(--domain-accent, var(--accent));
+  background: color-mix(in srgb, var(--domain-accent, var(--accent)) 14%, var(--bg-muted));
+  border: 1px solid color-mix(in srgb, var(--domain-accent, var(--accent)) 22%, transparent);
+}
+
+.learn-reader .learn-doc-title {
+  margin: 0.35rem 0 0.85rem;
+  font-family: var(--font-serif, Georgia, "Times New Roman", serif);
+  font-size: 1.45rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.learn-reader .prose-lesson > h1:first-child {
+  display: none;
+}
+
+.practice-hero.compact,
+.practice-shell .hero-panel.compact {
+  border-left: 4px solid var(--practice-accent, var(--accent));
+  border-top: none;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.learn-hero.compact,
+.learn-shell .hero-panel.compact {
+  border-left: 4px solid var(--domain-accent, var(--accent));
+  border-top: none;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.practice-hero-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+}
+
+.practice-hero .practice-mode-rail,
+.learn-hero .practice-mode-rail {
+  margin-top: 0.85rem;
+}
+
+.practice-domain-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.practice-domain-card {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+  padding: 0.95rem 1.15rem;
+  text-decoration: none;
+  color: inherit;
+  border-top: none;
+  border-left: 4px solid var(--domain-accent, var(--accent));
+}
+
+.practice-domain-card .kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--domain-accent, var(--accent));
+}
+
+.practice-domain-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.3;
+}
+
+.practice-domain-card .badge {
+  justify-self: end;
+  font-size: 0.8rem;
+  padding: 0.28rem 0.7rem;
+}
+
+@media (max-width: 560px) {
+  .practice-domain-card {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "code count"
+      "name name";
+  }
+
+  .practice-domain-card .kicker {
+    grid-area: code;
+  }
+
+  .practice-domain-card h3 {
+    grid-area: name;
+  }
+
+  .practice-domain-card .badge {
+    grid-area: count;
+  }
+}
+
+.practice-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+
+.practice-item-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-left: 3px solid
+    color-mix(in srgb, var(--domain-accent, var(--practice-accent, var(--accent))) 55%, var(--border));
+  text-decoration: none;
+  color: inherit;
+}
+
+.practice-item-card:hover {
+  border-left-color: var(--domain-accent, var(--practice-accent, var(--accent)));
+}
+
+.practice-item-card.is-in-progress {
+  background: color-mix(
+    in srgb,
+    var(--domain-accent, var(--practice-accent, var(--accent))) 6%,
+    var(--bg-elevated)
+  );
+}
+
+.practice-item-card.is-completed {
+  opacity: 0.88;
+}
+
+.practice-item-status {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.practice-item-card.is-in-progress .practice-item-status,
+.practice-item-card.is-in-progress .progress-mark::before {
+  color: var(--domain-accent, var(--practice-accent, var(--accent)));
+}
+
+.practice-item-card.is-completed .practice-item-status {
+  color: var(--success, #15803d);
+}
+
+.practice-item-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.85rem;
+  row-gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.practice-item-body .kicker {
+  margin: 0;
+  color: var(--domain-accent, var(--practice-accent, var(--accent)));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.practice-item-body strong {
+  flex: 1 1 12rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.practice-item-meta {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.practice-item-badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  text-transform: none;
+}
+
+.practice-track {
+  margin-bottom: 1.5rem;
+}
+
+.practice-track h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .domain-accent {
   --domain-accent: var(--accent);
 }
@@ -532,12 +1159,14 @@ body.reader-focus .site-header:hover {
   line-height: 1.4;
 }
 
-.side-list a.is-in-progress .progress-mark::before {
+.side-list a.is-in-progress .progress-mark::before,
+.practice-item-card.is-in-progress .progress-mark::before {
   content: "●";
-  color: var(--accent);
+  color: var(--practice-accent, var(--accent));
 }
 
-.side-list a.is-completed .progress-mark::before {
+.side-list a.is-completed .progress-mark::before,
+.practice-item-card.is-completed .progress-mark::before {
   content: "✓";
   color: var(--success);
   font-weight: 700;
@@ -569,22 +1198,43 @@ body.reader-focus .site-header:hover {
   flex-direction: column;
 }
 
-/* Desktop default: breadcrumbs → actions → (mobile TOC if shown) → prose */
+/* Desktop: crumbs → toolbar → chrome title → mobile TOC → prose → prev/next */
 .reader-main > .breadcrumbs {
   order: 1;
 }
 .reader-main > .doc-toolbar {
   order: 2;
 }
-.reader-main > .toc-mobile {
+.reader-main > .learn-doc-title,
+.reader-main > .practice-doc-title {
   order: 3;
 }
-.reader-main > .reader-body {
+.reader-main > .toc-mobile {
   order: 4;
+}
+.reader-main > .reader-body {
+  order: 5;
   min-width: 0;
 }
 .reader-main > .prev-next {
-  order: 5;
+  order: 6;
+}
+
+.side-group {
+  margin-top: 0.65rem;
+}
+
+.side-group:first-of-type {
+  margin-top: 0.35rem;
+}
+
+.side-group-label {
+  margin: 0 0 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
 .side-list {
@@ -906,7 +1556,7 @@ body.reader-focus .site-header:hover {
   .reader-main {
     order: -1;
   }
-  /* Teaching content before operational controls */
+  /* Mobile: crumbs → title → TOC → prose → toolbar → prev/next */
   .reader-main > .breadcrumbs {
     order: 1;
     font-size: 0.75rem;
@@ -919,15 +1569,19 @@ body.reader-focus .site-header:hover {
   .breadcrumbs .bc-compact {
     display: flex;
   }
-  .reader-main > .toc-mobile {
+  .reader-main > .learn-doc-title,
+  .reader-main > .practice-doc-title {
     order: 2;
+  }
+  .reader-main > .toc-mobile {
+    order: 3;
     margin-bottom: 0.65rem;
   }
   .reader-main > .reader-body {
-    order: 3;
+    order: 4;
   }
   .reader-main > .doc-toolbar {
-    order: 4;
+    order: 5;
     position: static;
     margin-top: 0.85rem;
     margin-bottom: 0;
@@ -937,7 +1591,7 @@ body.reader-focus .site-header:hover {
     backdrop-filter: none;
   }
   .reader-main > .prev-next {
-    order: 5;
+    order: 6;
   }
   .reader-sidebar {
     position: static;

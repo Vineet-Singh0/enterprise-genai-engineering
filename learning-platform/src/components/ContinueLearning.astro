@@ -3,17 +3,43 @@ import { getBase } from '../lib/base';
 const base = getBase();
 ---
 <section class="card continue-card" id="continue-learning" data-base={base}>
-  <div class="kicker">Continue Learning</div>
-  <h2 class="continue-title" style="margin:0 0 0.35rem;font-size:1.2rem;">Start at the beginning</h2>
-  <p class="muted continue-context" id="continue-context" style="margin:0 0 0.35rem;font-size:0.9rem;" hidden></p>
-  <p class="muted" style="margin:0 0 1rem;" id="continue-meta">
-    Your place in the curriculum will appear here after you open a document.
-  </p>
-  <a class="btn btn-primary continue-cta" id="continue-btn" href={`${base}domains/eng/`}>Browse ENG</a>
+  <div class="continue-card-inner">
+    <div class="continue-card-copy">
+      <div class="kicker">Continue</div>
+      <div class="continue-card-row">
+        <h2 class="continue-title">Start at the beginning</h2>
+        <a class="btn btn-primary continue-cta" id="continue-btn" href={`${base}domains/eng/`}>Browse ENG</a>
+      </div>
+      <p class="muted continue-context" id="continue-context" hidden></p>
+      <p class="muted continue-meta" id="continue-meta">
+        Your place appears here after you open a document.
+      </p>
+    </div>
+  </div>
 </section>
 
 <script>
   import { loadStore } from '../lib/storage';
+
+  function practiceContextFromHref(href: string): string | null {
+    if (!href.includes('/practice/')) return null;
+    const parts = href.split('/').filter(Boolean);
+    const i = parts.indexOf('practice');
+    if (i < 0) return null;
+    const layer = parts[i + 1];
+    const layerNames: Record<string, string> = {
+      cheatsheets: 'Recall',
+      interview: 'Questions',
+      labs: 'Hands-on',
+      'system-design': 'Design',
+      'project-stories': 'Stories',
+      debugging: 'Debug',
+    };
+    const layerLabel = layerNames[layer] || layer;
+    const domain = parts[i + 2];
+    const domainOk = domain && ['eng', 'aif', 'llm', 'ret', 'agt', 'prod', 'ent'].includes(domain);
+    return ['Practice', layerLabel, domainOk ? domain.toUpperCase() : null].filter(Boolean).join(' · ');
+  }
 
   const root = document.getElementById('continue-learning');
   const base = root?.dataset.base || '/';
@@ -32,6 +58,7 @@ const base = getBase();
       docEntry?.title ||
       store.bookmarks.find((b) => b.href === href)?.title ||
       '';
+    const isPractice = href.includes('/practice/');
     const domainName = study?.domainName || docEntry?.domainName;
     const chapterTitle = study?.chapterTitle || docEntry?.chapterTitle;
     const state = docEntry?.state;
@@ -40,21 +67,27 @@ const base = getBase();
       heading.textContent = title;
       metaEl.textContent =
         state === 'completed'
-          ? 'Completed — resume or continue to the next lesson.'
+          ? 'Completed — resume or open the next item.'
           : state === 'in_progress'
             ? 'In progress — pick up where you left off.'
             : 'Resume your last document.';
     } else {
-      heading.textContent = 'Continue reading';
-      metaEl.textContent = 'Resume your last document in the curriculum.';
+      heading.textContent = 'Continue';
+      metaEl.textContent = 'Resume your last document.';
     }
 
-    if (contextEl && (domainName || chapterTitle)) {
-      contextEl.hidden = false;
-      contextEl.textContent = [domainName, chapterTitle].filter(Boolean).join(' · ');
+    if (contextEl) {
+      const fromPath = practiceContextFromHref(href);
+      const context = isPractice
+        ? fromPath || [domainName, chapterTitle].filter(Boolean).join(' · ')
+        : [domainName, chapterTitle].filter(Boolean).join(' · ');
+      if (context) {
+        contextEl.hidden = false;
+        contextEl.textContent = context;
+      }
     }
 
-    btn.textContent = 'Continue reading';
+    btn.textContent = isPractice ? 'Continue practicing' : 'Continue reading';
     const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;
     btn.href = `${cleanBase}${href.startsWith('/') ? href : `/${href}`}`;
   }

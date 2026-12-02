@@ -1,28 +1,64 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DomainProgress from '../../components/DomainProgress.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getCurriculum } from '../../lib/curriculum/scan';
 import { DOMAIN_META } from '../../lib/curriculum/types';
 import { getBase } from '../../lib/base';
 
 const base = getBase();
 const curriculum = getCurriculum();
+const learnAccent = '#1d4ed8';
 ---
-<BaseLayout title="Domains">
-  <main class="shell">
-    <section class="hero-panel">
-      <div class="kicker">Browse</div>
-      <h1>Domains</h1>
-      <p>All seven curriculum domains. Each domain page lists chapters and your local progress.</p>
+<BaseLayout title="Learn" description="Seven-domain learning journey with local progress.">
+  <main class="shell learn-shell" style={`--domain-accent:${learnAccent}`}>
+    <section class="hero-panel learn-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { label: 'Learn' },
+        ]}
+      />
+      <div class="kicker">Curriculum</div>
+      <h1>Curriculum journey</h1>
+      <p>
+        Track progress across seven domains, then open a domain to continue chapters.
+        Teaching canon lives here — Practice is for interview drills.
+      </p>
+      <p class="muted practice-hero-meta">{curriculum.domains.length} domains</p>
+      <p style="margin:0.85rem 0 0;">
+        <a class="btn" href={`${base}path/`}>Open full path</a>
+      </p>
     </section>
-    <div class="grid-domains">
-      {curriculum.domains.map((domain) => (
-        <a class="card" href={`${base}domains/${domain.slug}/`} style={`border-top:3px solid ${DOMAIN_META[domain.id].accent}`}>
-          <div class="kicker">{domain.id}</div>
-          <h3>{domain.name}</h3>
-          <p class="muted" style="margin:0 0 0.5rem;font-size:0.9rem;">{domain.description}</p>
-          <span class="badge">{domain.chapters.length} chapters</span>
-        </a>
-      ))}
-    </div>
+
+    <DomainProgress
+      kicker="Your progress"
+      heading="Seven-domain journey"
+      lede="Pick a domain row to open its chapters. Completion is by document."
+    />
+
+    <details class="panel domain-browse-cards" style="padding:1rem 1.15rem;margin-top:1.25rem;">
+      <summary>
+        <span class="kicker">Optional</span>
+        <strong style="display:block;margin-top:0.15rem;">Browse domains as cards</strong>
+        <span class="muted" style="display:block;margin-top:0.25rem;font-size:0.88rem;">
+          Same seven domains in a catalog grid — use if you prefer browsing over progress.
+        </span>
+      </summary>
+      <div class="grid-domains" style="margin-top:1rem;">
+        {curriculum.domains.map((domain) => (
+          <a
+            class="card"
+            href={`${base}domains/${domain.slug}/`}
+            style={`border-left:4px solid ${DOMAIN_META[domain.id].accent};border-top:none;`}
+          >
+            <div class="kicker">{domain.id}</div>
+            <h3>{domain.name}</h3>
+            <p class="muted" style="margin:0 0 0.5rem;font-size:0.9rem;">{domain.description}</p>
+            <span class="badge">{domain.chapters.length} chapters</span>
+          </a>
+        ))}
+      </div>
+    </details>
   </main>
 </BaseLayout>

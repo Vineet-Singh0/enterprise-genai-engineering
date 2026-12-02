@@ -1,0 +1,283 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReaderClient from './ReaderClient.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { renderMarkdown } from '../lib/curriculum/markdown';
+import { filterTocHeadings } from '../lib/curriculum/toc';
+import { prepareLessonContent } from '../lib/curriculum/lesson-chrome';
+import { getBase } from '../lib/base';
+import { DOMAIN_META, type DomainId } from '../lib/curriculum/types';
+import { resolveIrMarkdownHref } from '../lib/interview-readiness/links';
+import { parseFrontmatter } from '../lib/interview-readiness/frontmatter';
+import { practiceSidebarLabel, practiceTitleParts } from '../lib/interview-readiness/title';
+import {
+  PRACTICE_LAYER_META,
+  practiceModeAccent,
+  practiceUiLabel,
+  type PracticeArtifact,
+} from '../lib/interview-readiness/types';
+
+interface Crumb {
+  href?: string;
+  label: string;
+}
+
+interface Props {
+  artifact: PracticeArtifact;
+  source: string;
+  crumbs: Crumb[];
+  siblings?: PracticeArtifact[];
+  sidebarTitle?: string;
+}
+
+const { artifact, source, crumbs, siblings = [], sidebarTitle } = Astro.props;
+const base = getBase();
+const titleParts = practiceTitleParts(artifact.title, artifact.id);
+const title = titleParts.short;
+const crumbTitle = titleParts.label;
+const isDomainScoped = artifact.layer === 'cheatsheets' || artifact.layer === 'interview';
+const domainId: DomainId | undefined = isDomainScoped ? (artifact.domainId ?? 'ENG') : undefined;
+const domainMeta = domainId ? DOMAIN_META[domainId] : undefined;
+const uiLabel = practiceUiLabel(artifact.layer);
+const practiceAccent = practiceModeAccent(artifact.layer);
+const layerMeta = PRACTICE_LAYER_META[artifact.layer];
+const studyDomainName = isDomainScoped ? (domainMeta?.name ?? 'Practice') : (layerMeta?.title ?? 'Practice');
+const studyChapterTitle = isDomainScoped
+  ? [layerMeta?.title, titleParts.code || artifact.id].filter(Boolean).join(' · ')
+  : titleParts.code || titleParts.label || artifact.id;
+const sideHeading = sidebarTitle || domainMeta?.name || layerMeta?.title || 'In this layer';
+const sideKicker = isDomainScoped ? (domainId as string) : uiLabel;
+const listNoun =
+  artifact.layer === 'interview'
+    ? 'banks'
+    : artifact.layer === 'cheatsheets'
+      ? 'sheets'
+      : artifact.layer === 'labs'
+        ? 'labs'
+        : artifact.layer === 'project-stories'
+          ? 'stories'
+          : 'packs';
+const LAB_TOC_DROP = new Set([
+  'difficulty',
+  'estimated time',
+  'ownership reminder',
+  'dependencies',
+  'cleanup / reset',
+  'cleanup',
+  'tests',
+]);
+const SD_TOC_DROP = new Set(['canonical lessons', 'notes / non-goals', 'notes', 'non-goals']);
+const STORY_TOC_DROP = new Set([
+  'canonical lessons',
+  'related artifacts',
+  'notes / non-goals',
+  'notes',
+  'non-goals',
+]);
+const DEBUG_TOC_DROP = new Set([
+  'canonical lessons',
+  'related artifacts',
+  'notes / non-goals',
+  'notes',
+  'non-goals',
+]);
+// IR markdown carries YAML frontmatter — strip before render so it never leaks into prose/TOC.
+const { body: markdownBody } = parseFrontmatter(source);
+const displayCrumbs = crumbs.map((c, i) =>
+  i === crumbs.length - 1 ? { ...c, label: crumbTitle } : c,
+);
+
+const rendered = await renderMarkdown(
+  markdownBody,
+  artifact.relativePath,
+  domainId ?? 'ENG',
+  base,
+  resolveIrMarkdownHref,
+);
+const prepared = prepareLessonContent(rendered.html, rendered.headings);
+const lessonHtml = prepared.html;
+let headings = filterTocHeadings(
+  prepared.headings.filter((h) => h.depth >= 2 && h.depth <= 3),
+);
+const tocKey = (text: string) => text.replace(/\s+/g, ' ').trim().toLowerCase();
+if (artifact.layer === 'labs') {
+  headings = headings.filter((h) => !LAB_TOC_DROP.has(tocKey(h.text)));
+} else if (artifact.layer === 'system-design') {
+  headings = headings.filter((h) => !SD_TOC_DROP.has(tocKey(h.text)));
+} else if (artifact.layer === 'project-stories') {
+  headings = headings.filter((h) => !STORY_TOC_DROP.has(tocKey(h.text)));
+} else if (artifact.layer === 'debugging') {
+  headings = headings.filter((h) => !DEBUG_TOC_DROP.has(tocKey(h.text)));
+}
+
+const idx = siblings.findIndex((s) => s.href === artifact.href);
+const prev = idx > 0 ? siblings[idx - 1] : undefined;
+const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : undefined;
+const domainListHref =
+  isDomainScoped && artifact.domainId
+    ? `${base}practice/${artifact.layer}/${String(artifact.domainId).toLowerCase()}/`
+    : `${base}practice/${artifact.layer}/`;
+const domainAccent = isDomainScoped ? (domainMeta?.accent ?? practiceAccent) : practiceAccent;
+
+type SiblingGroup = { title: string; items: PracticeArtifact[] };
+function siblingGroupsForLayer(layer: typeof artifact.layer, items: PracticeArtifact[]): SiblingGroup[] | null {
+  if (layer === 'labs') {
+    const groups = [
+      { title: 'Core', items: items.filter((s) => s.summary !== 'optional_labs') },
+      { title: 'Optional', items: items.filter((s) => s.summary === 'optional_labs') },
+    ];
+    return groups.some((g) => g.items.length && g.title === 'Optional') ? groups.filter((g) => g.items.length) : null;
+  }
+  if (layer === 'system-design') {
+    const groups = [
+      {
+        title: 'GenAI',
+        items: items.filter((s) => s.summary === 'genai' || (!s.summary && s.id.startsWith('SD-'))),
+      },
+      {
+        title: 'Classic',
+        items: items.filter((s) => s.summary === 'classic' || (!s.summary && s.id.startsWith('CSD-'))),
+      },
+    ];
+    return groups.every((g) => g.items.length) ? groups : null;
+  }
+  return null;
+}
+const siblingGroups = siblingGroupsForLayer(artifact.layer, siblings);
+---
+<BaseLayout title={title} description={`${uiLabel}: ${title}`}>
+  <main
+    class="reader-layout practice-reader"
+    style={`--practice-accent:${practiceAccent};--domain-accent:${domainAccent}`}
+  >
+    <aside class="reader-sidebar" aria-label="Practice items">
+      <details class="chapter-files" open>
+        <summary>
+          <span class="kicker">{sideKicker}</span>
+          <strong>{sideHeading}</strong>
+        </summary>
+        {siblingGroups ? (
+          siblingGroups.map((group) => (
+            <div class="side-group">
+              <div class="side-group-label">{group.title}</div>
+              <ul class="side-list">
+                {group.items.map((item) => (
+                  <li>
+                    <a
+                      href={`${base.replace(/\/$/, '')}${item.href}/`}
+                      data-progress-href={item.href}
+                      aria-current={item.href === artifact.href ? 'page' : undefined}
+                    >
+                      <span class="progress-mark" aria-hidden="true"></span>
+                      <span class="side-label">{practiceSidebarLabel(item.title, item.id)}</span>
+                      <span class="visually-hidden progress-status" data-progress-label={item.href}></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        ) : (
+          <ul class="side-list">
+            {siblings.map((item) => (
+              <li>
+                <a
+                  href={`${base.replace(/\/$/, '')}${item.href}/`}
+                  data-progress-href={item.href}
+                  aria-current={item.href === artifact.href ? 'page' : undefined}
+                >
+                  <span class="progress-mark" aria-hidden="true"></span>
+                  <span class="side-label">{practiceSidebarLabel(item.title, item.id)}</span>
+                  <span class="visually-hidden progress-status" data-progress-label={item.href}></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </details>
+    </aside>
+
+    <article class="reader-main">
+      <Breadcrumbs items={displayCrumbs} />
+
+      <div class="doc-toolbar" role="toolbar" aria-label="Document actions">
+        <span class="badge practice-mode-badge">{uiLabel}</span>
+        {titleParts.code && <span class="badge">{titleParts.code}</span>}
+        <button type="button" class="btn btn-primary" id="mark-complete">Mark completed</button>
+        <button type="button" class="btn" id="toggle-bookmark">Bookmark</button>
+        <button type="button" class="btn" id="toggle-focus" aria-pressed="false">Focus mode</button>
+      </div>
+
+      <h1 class="practice-doc-title">{crumbTitle}</h1>
+
+      {headings.length > 0 && (
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ul class="toc-list">
+            {headings.map((h) => (
+              <li class={`toc-depth-${h.depth}`}>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <div class="reader-body">
+        <div class="prose prose-lesson" data-pagefind-body set:html={lessonHtml} />
+      </div>
+
+      <nav class="prev-next" aria-label="Document navigation">
+        {prev ? (
+          <a href={`${base.replace(/\/$/, '')}${prev.href}/`}>
+            <span>Previous</span>
+            {practiceSidebarLabel(prev.title, prev.id)}
+          </a>
+        ) : (
+          <a href={domainListHref}>
+            <span>Back</span>
+            {`All ${listNoun}`}
+          </a>
+        )}
+        {next ? (
+          <a
+            href={`${base.replace(/\/$/, '')}${next.href}/`}
+            style="text-align:right;"
+            data-complete-on-nav
+          >
+            <span>Next</span>
+            {practiceSidebarLabel(next.title, next.id)}
+          </a>
+        ) : (
+          <a href={domainListHref} style="text-align:right;">
+            <span>Done</span>
+            {`Back to ${listNoun}`}
+          </a>
+        )}
+      </nav>
+    </article>
+
+    <aside class="reader-toc" aria-label="On this page">
+      <div class="kicker">On this page</div>
+      {headings.length ? (
+        <ul class="toc-list">
+          {headings.map((h) => (
+            <li class={`toc-depth-${h.depth}`}>
+              <a href={`#${h.id}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted" style="margin:0;font-size:0.85rem;">No major sections</p>
+      )}
+    </aside>
+  </main>
+  <ReaderClient
+    href={artifact.href}
+    title={title}
+    domainId={isDomainScoped ? artifact.domainId : undefined}
+    domainName={studyDomainName}
+    chapterCode={titleParts.code || artifact.id}
+    chapterTitle={studyChapterTitle}
+  />
+</BaseLayout>

@@ -1,0 +1,55 @@
+---
+/**
+ * Paints progress on list pages (no reader chrome).
+ * - data-progress-href: single key
+ * - data-progress-hrefs: JSON array of keys (aggregate: all completed → completed; any started → in progress)
+ */
+---
+<script>
+  import { loadStore } from '../lib/storage';
+
+  type DocState = 'completed' | 'in_progress' | 'not_started' | undefined;
+
+  function resolveKeys(a: HTMLAnchorElement): string[] {
+    const multi = a.dataset.progressHrefs;
+    if (multi) {
+      try {
+        const parsed = JSON.parse(multi);
+        if (Array.isArray(parsed)) return parsed.map(String).filter(Boolean);
+      } catch {
+        /* fall through */
+      }
+    }
+    const single = a.dataset.progressHref;
+    return single ? [single] : [];
+  }
+
+  function aggregateState(states: DocState[]): 'completed' | 'in_progress' | 'not_started' {
+    if (!states.length) return 'not_started';
+    if (states.every((s) => s === 'completed')) return 'completed';
+    if (states.some((s) => s === 'completed' || s === 'in_progress')) return 'in_progress';
+    return 'not_started';
+  }
+
+  function paintProgress() {
+    const s = loadStore();
+    document.querySelectorAll<HTMLAnchorElement>('[data-progress-href], [data-progress-hrefs]').forEach((a) => {
+      const keys = resolveKeys(a);
+      if (!keys.length) return;
+      const states = keys.map((key) => s.documents[key]?.state as DocState);
+      const state =
+        keys.length === 1 ? states[0] || 'not_started' : aggregateState(states);
+      a.dataset.state = state;
+      a.classList.toggle('is-completed', state === 'completed');
+      a.classList.toggle('is-in-progress', state === 'in_progress');
+      const label = a.querySelector<HTMLElement>('[data-progress-label]');
+      if (label) {
+        label.textContent =
+          state === 'completed' ? 'Completed' : state === 'in_progress' ? 'In progress' : '';
+        label.hidden = !state || state === 'not_started';
+      }
+    });
+  }
+
+  paintProgress();
+</script>

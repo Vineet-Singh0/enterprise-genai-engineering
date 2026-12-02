@@ -1,0 +1,25 @@
+# Educational CI sketch (GitHub Actions-shaped). Not auto-wired to this repo's real CI.
+name: lab11-eval-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test-and-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lab deps
+        run: pip install -r requirements.txt
+      - name: Unit tests + artifact validation
+        run: python run_tests.py
+      - name: Evaluation gate (block promote on red metrics)
+        run: python -m src --gate fixtures/eval_report_pass.json
+      - name: (Optional) build image
+        if: false
+        run: docker build -f container/Dockerfile -t lab11/llm-serving-edge:local container

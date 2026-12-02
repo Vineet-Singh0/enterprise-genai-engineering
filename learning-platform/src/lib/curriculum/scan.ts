@@ -281,6 +281,33 @@ export function getAdjacent(href: string): { prev?: string; next?: string; prevT
   };
 }
 
+/** Chapter-local sequence: overview (readme) then lessons — for scoped prev/next. */
+export function getChapterDocuments(domainSlug: string, chapterSlug: string): DocumentNode[] {
+  const chapter = getChapter(domainSlug, chapterSlug);
+  if (!chapter) return [];
+  return [...(chapter.readme ? [chapter.readme] : []), ...chapter.documents];
+}
+
+export function getAdjacentInChapter(
+  domainSlug: string,
+  chapterSlug: string,
+  href: string,
+): { prev?: string; next?: string; prevTitle?: string; nextTitle?: string } {
+  const chapter = getChapter(domainSlug, chapterSlug);
+  if (!chapter) return {};
+  const seq = getChapterDocuments(domainSlug, chapterSlug);
+  const idx = seq.findIndex((doc) => doc.href === href);
+  if (idx < 0) return {};
+  const prev = seq[idx - 1];
+  const next = seq[idx + 1];
+  return {
+    prev: prev?.href,
+    next: next?.href,
+    prevTitle: prev ? cleanDisplayTitle(prev.title, chapter.code) : undefined,
+    nextTitle: next ? cleanDisplayTitle(next.title, chapter.code) : undefined,
+  };
+}
+
 export function readDocSource(relativePath: string): string {
   return fs.readFileSync(path.join(getDocsRoot(), relativePath), 'utf8');
 }

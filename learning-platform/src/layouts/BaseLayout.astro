@@ -71,7 +71,8 @@ const pageTitle = title.includes('Enterprise GenAI') ? title : `${title} · Ente
       <nav class="nav-links" id="primary-nav" aria-label="Primary">
         <a href={base} data-nav="home"><span class="nav-text">Home</span></a>
         <a href={`${base}path/`} data-nav="path"><span class="nav-text">Path</span></a>
-        <a href={`${base}domains/`} data-nav="domains"><span class="nav-text">Domains</span></a>
+        <a href={`${base}domains/`} data-nav="domains"><span class="nav-text">Learn</span></a>
+        <a href={`${base}practice/`} data-nav="practice"><span class="nav-text">Practice</span></a>
         <a href={`${base}search/`} data-nav="search"><span class="nav-text">Search</span></a>
         <a href={`${base}bookmarks/`} data-nav="bookmarks"><span class="nav-text">Bookmarks</span></a>
         <a href={`${base}progress/`} data-nav="progress"><span class="nav-text">Progress</span></a>
@@ -106,8 +107,8 @@ const pageTitle = title.includes('Enterprise GenAI') ? title : `${title} · Ente
       else if (rel === '/search' || rel.startsWith('/search/')) active = 'search';
       else if (rel === '/bookmarks' || rel.startsWith('/bookmarks/')) active = 'bookmarks';
       else if (rel === '/progress' || rel.startsWith('/progress/')) active = 'progress';
-      else if (rel === '/domains') active = 'domains';
-      // Deeper /domains/... routes: no top-nav page current (avoid false "Domains")
+      else if (rel === '/practice' || rel.startsWith('/practice/')) active = 'practice';
+      else if (rel === '/domains' || rel.startsWith('/domains/')) active = 'domains';
 
       if (active) {
         document

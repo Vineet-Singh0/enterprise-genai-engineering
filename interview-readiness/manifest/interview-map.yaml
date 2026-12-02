@@ -1,0 +1,252 @@
+version: 1
+status: audit-mapping-only
+proposed_future_structure:
+  interview:
+    - README.md
+    - ENG.md
+    - AIF.md
+    - LLM.md
+    - RET.md
+    - AGT.md
+    - PROD.md
+    - ENT.md
+    - system-design/
+    - debugging/
+    - scenario-based/
+    - project-stories/
+  sufficient: true
+  notes:
+    - Domain files good for breadth.
+    - system-design/debugging/scenario-based/project-stories folders needed for cross-domain interview modes.
+    - Do not normalize Knowledge Check vs Interview Questions in Phase 0 — treat as audit variants.
+by_domain:
+  ENG:
+    lessons: 107
+    with_interview_heading: 90
+    without_interview_heading: 17
+    question_count_total: 182
+    avg_questions_when_present: 2.02
+    heading_variants_seen:
+      - Interview Questions
+  AIF:
+    lessons: 35
+    with_interview_heading: 34
+    without_interview_heading: 1
+    question_count_total: 113
+    avg_questions_when_present: 3.32
+    heading_variants_seen:
+      - Interview Questions
+      - Knowledge Check
+  LLM:
+    lessons: 76
+    with_interview_heading: 59
+    without_interview_heading: 17
+    question_count_total: 254
+    avg_questions_when_present: 4.31
+    heading_variants_seen:
+      - Interview Questions
+      - Knowledge Check
+  RET:
+    lessons: 38
+    with_interview_heading: 24
+    without_interview_heading: 14
+    question_count_total: 178
+    avg_questions_when_present: 7.42
+    heading_variants_seen:
+      - Interview Preparation
+      - Interview Questions
+      - Knowledge Check
+  AGT:
+    lessons: 35
+    with_interview_heading: 32
+    without_interview_heading: 3
+    question_count_total: 28
+    avg_questions_when_present: 0.88
+    heading_variants_seen:
+      - Interview Questions
+  PROD:
+    lessons: 36
+    with_interview_heading: 33
+    without_interview_heading: 3
+    question_count_total: 89
+    avg_questions_when_present: 2.7
+    heading_variants_seen:
+      - Interview Questions
+  ENT:
+    lessons: 27
+    with_interview_heading: 26
+    without_interview_heading: 1
+    question_count_total: 62
+    avg_questions_when_present: 2.38
+    heading_variants_seen:
+      - Interview Questions
+      - Questions
+lessons_missing_interview_heading:
+  - id: ENG-03.01
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/01-Software-Quality-Attributes.md
+    title: Software Quality Attributes
+  - id: ENG-03.02
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/02-Software-Design-Principles.md
+    title: Software Design Principles
+  - id: ENG-03.03
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/03-Separation-of-Concerns-and-Abstraction.md
+    title: Separation of Concerns and Abstraction
+  - id: ENG-03.04
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/04-Coupling-and-Cohesion.md
+    title: Coupling and Cohesion
+  - id: ENG-03.05
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/05-SOLID-Principles.md
+    title: SOLID Principles
+  - id: ENG-03.06
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/06-Dependency-Injection.md
+    title: Dependency Injection
+  - id: ENG-03.07
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/07-Layered-and-Clean-Architecture.md
+    title: Layered and Clean Architecture
+  - id: ENG-03.08
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/08-Design-Patterns.md
+    title: Design Patterns
+  - id: ENG-03.09
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/09-Refactoring.md
+    title: Refactoring
+  - id: ENG-03.10
+    path: docs/01-ENG/ENG-03-Software-Engineering-Principles/10-Technical-Debt.md
+    title: Technical Debt
+  - id: ENG-05.03
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/03-Shell-and-Command-Line.md
+    title: "03 — Shell & Command Line"
+  - id: ENG-05.04
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/04-Files-Directories-and-File-Operations.md
+    title: "04 — Files, Directories & File Operations"
+  - id: ENG-05.05
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/05-Users-Groups-and-Permissions.md
+    title: "05 — Users, Groups & Permissions"
+  - id: ENG-05.06
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/06-Processes-and-Process-Management.md
+    title: "06 — Processes & Process Management"
+  - id: ENG-05.07
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/07-Package-Management.md
+    title: 07 — Package Management
+  - id: ENG-05.13
+    path: docs/01-ENG/ENG-05-Linux-and-Development-Environment/13-Logs-and-System-Troubleshooting.md
+    title: "13 — Logs & System Troubleshooting"
+  - id: ENG-08.05
+    path: docs/01-ENG/ENG-08-Development-Quality/05-Logging.md
+    title: Logging
+  - id: AIF-03.01
+    path: docs/02-AIF/AIF-03-Machine-Learning-Foundations/01-ML-Problem-Formulation.md
+    title: 01 — Machine Learning Problem Formulation
+  - id: LLM-03.03
+    path: docs/03-LLM/LLM-03-Tokenization-and-Language-Representation/03-Tokenizer-Pipeline-Vocabulary-and-Special-Tokens.md
+    title: Tokenizer Pipeline, Vocabulary, and Special Tokens
+  - id: LLM-03.04
+    path: docs/03-LLM/LLM-03-Tokenization-and-Language-Representation/04-Subword-Tokenization-Algorithms.md
+    title: Subword Tokenization Algorithms
+  - id: LLM-03.06
+    path: docs/03-LLM/LLM-03-Tokenization-and-Language-Representation/06-Tokenizer-Model-Compatibility-and-Input-Interface.md
+    title: Tokenizer Model Compatibility and Input Interface
+  - id: LLM-03.07
+    path: docs/03-LLM/LLM-03-Tokenization-and-Language-Representation/07-Tokenization-Efficiency-and-Practical-Inspection.md
+    title: Tokenization Efficiency and Practical Inspection
+  - id: LLM-04.02
+    path: docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models/02-Embedding-Matrices-Parameters-and-Tensor-Shapes.md
+    title: Embedding Matrices, Parameters, and Tensor Shapes
+  - id: LLM-04.03
+    path: docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models/03-How-Embedding-Representations-Are-Learned.md
+    title: How Embedding Representations Are Learned
+  - id: LLM-04.04
+    path: docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models/04-Embeddings-in-Model-Architecture-and-Representation-Flow.md
+    title: Embeddings in Model Architecture and Representation Flow
+  - id: LLM-04.05
+    path: docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models/05-Embedding-Geometry-Interpretation-and-Quality.md
+    title: Embedding Geometry, Interpretation, and Quality
+  - id: LLM-04.06
+    path: docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models/06-Inspecting-Embedding-Systems-in-Practice.md
+    title: Inspecting Embedding Systems in Practice
+  - id: LLM-05.06
+    path: docs/03-LLM/LLM-05-Inference-and-Text-Generation/06-Structured-Generation-and-Output-Constraints.md
+    title: Structured Generation and Output Constraints
+  - id: LLM-05.07
+    path: docs/03-LLM/LLM-05-Inference-and-Text-Generation/07-Streaming-Generation-and-Output-Semantics.md
+    title: Streaming Generation and Output Semantics
+  - id: LLM-05.08
+    path: docs/03-LLM/LLM-05-Inference-and-Text-Generation/08-Determinism-Reproducibility-and-Generation-Failures.md
+    title: Determinism, Reproducibility, and Generation Failures
+  - id: LLM-05.09
+    path: docs/03-LLM/LLM-05-Inference-and-Text-Generation/09-Inspecting-Generation-Systems-in-Practice.md
+    title: Inspecting Generation Systems in Practice
+  - id: LLM-07.07
+    path: docs/03-LLM/LLM-07-Model-Behavior-Reasoning-and-Failure-Modes/07-Failure-Mitigation-and-Practical-Inspection.md
+    title: Failure Mitigation and Practical Inspection
+  - id: LLM-10.06
+    path: docs/03-LLM/LLM-10-Model-Selection-and-Ecosystem-Decisions/06-Adaptation-Feasibility-and-Selection-Dependencies.md
+    title: Adaptation Feasibility and Selection Dependencies
+  - id: LLM-10.07
+    path: docs/03-LLM/LLM-10-Model-Selection-and-Ecosystem-Decisions/07-Comparative-Decision-Frameworks-and-Trade-offs.md
+    title: Comparative Decision Frameworks and Trade-offs
+  - id: LLM-10.08
+    path: docs/03-LLM/LLM-10-Model-Selection-and-Ecosystem-Decisions/08-End-to-End-Model-Selection-Lab.md
+    title: End-to-End Model Selection Lab
+  - id: RET-02.01
+    path: docs/04-RET/RET-02-Document-Ingestion-and-Retrieval-Oriented-Processing/01-Document-Extraction-and-Normalization.md
+    title: Document Extraction and Normalization
+  - id: RET-02.02
+    path: docs/04-RET/RET-02-Document-Ingestion-and-Retrieval-Oriented-Processing/02-Metadata-Identity-and-Provenance.md
+    title: Metadata, Identity, and Provenance
+  - id: RET-02.03
+    path: docs/04-RET/RET-02-Document-Ingestion-and-Retrieval-Oriented-Processing/03-Corpus-Quality-Freshness-and-Lifecycle.md
+    title: Corpus Quality, Freshness, and Lifecycle
+  - id: RET-04.01
+    path: docs/04-RET/RET-04-Retrieval-Representations-and-Indexing/01-Searchable-Representations-and-Index-Structures.md
+    title: Searchable Representations and Index Structures
+  - id: RET-04.02
+    path: docs/04-RET/RET-04-Retrieval-Representations-and-Indexing/02-Index-Lifecycle-Freshness-and-Consistency.md
+    title: Index Lifecycle, Freshness, and Consistency
+  - id: RET-04.03
+    path: docs/04-RET/RET-04-Retrieval-Representations-and-Indexing/03-Index-Design-and-Engineering-Trade-offs.md
+    title: Index Design and Engineering Trade-offs
+  - id: RET-06.01
+    path: docs/04-RET/RET-06-Dense-Retrieval-and-Vector-Search/01-Dense-Retrieval-and-Embedding-Compatibility.md
+    title: Dense Retrieval and Embedding Compatibility
+  - id: RET-06.03
+    path: docs/04-RET/RET-06-Dense-Retrieval-and-Vector-Search/03-Vector-Search-Tuning-and-Dense-Retrieval-Diagnostics.md
+    title: Vector Search Tuning and Dense Retrieval Diagnostics
+  - id: RET-07.01
+    path: docs/04-RET/RET-07-Query-Processing-and-Metadata-Constraints/01-Query-Normalization-Rewriting-and-Expansion.md
+    title: Query Normalization, Rewriting, and Expansion
+  - id: RET-07.02
+    path: docs/04-RET/RET-07-Query-Processing-and-Metadata-Constraints/02-Metadata-Filters-and-Structured-Constraints.md
+    title: Metadata Filters and Structured Constraints
+  - id: RET-07.03
+    path: docs/04-RET/RET-07-Query-Processing-and-Metadata-Constraints/03-Filter-Execution-Empty-Results-and-Query-Diagnostics.md
+    title: Filter Execution, Empty Results, and Query Diagnostics
+  - id: RET-10.03
+    path: docs/04-RET/RET-10-Retrieval-Evaluation-and-Experimental-Design/03-Baselines-Controlled-Experiments-and-Ablations.md
+    title: RET-10.03 — Baselines, Controlled Experiments, and Ablations
+  - id: RET-10.04
+    path: docs/04-RET/RET-10-Retrieval-Evaluation-and-Experimental-Design/04-Reproducible-Retrieval-Benchmark-and-Report.md
+    title: RET-10.04 — Reproducible Retrieval Benchmark and Report
+  - id: RET-12.04
+    path: docs/04-RET/RET-12-End-to-End-Retrieval-Integration-and-Application-Lab/04-End-to-End-Evaluation-and-Design-Review.md
+    title: RET-12.04 — End-to-End Evaluation and Design Review
+  - id: AGT-12.01
+    path: docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review/01-Agent-Architecture-Selection-and-Trade-offs.md
+    title: AGT-12 — Agent Architecture Selection and Trade-offs
+  - id: AGT-12.02
+    path: docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review/02-End-to-End-Agent-System-Design.md
+    title: End-to-End Agent System Design
+  - id: AGT-12.03
+    path: docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review/03-Agent-Design-Review-and-Architecture-Validation.md
+    title: Agent Design Review and Architecture Validation
+  - id: PROD-09.01
+    path: docs/06-PROD/PROD-09-Production-AI-Security/01-Production-AI-Identity-Secrets-and-Access-Control.md
+    title: Production AI Identity, Secrets, and Access Control
+  - id: PROD-09.02
+    path: docs/06-PROD/PROD-09-Production-AI-Security/02-AI-Application-Container-and-Supply-Chain-Security.md
+    title: AI Application, Container, and Supply-Chain Security
+  - id: PROD-09.03
+    path: docs/06-PROD/PROD-09-Production-AI-Security/03-AI-Specific-Production-Threats-and-Protection.md
+    title: AI-Specific Production Threats and Protection
+  - id: ENT-08.02
+    path: docs/07-ENT/ENT-08-AI-Economics-FinOps-and-Portfolio-Governance/02-AI-Portfolio-Intake-Prioritization-Funding-and-Value.md
+    title: 02 — AI Portfolio Intake, Prioritization, Funding and Value

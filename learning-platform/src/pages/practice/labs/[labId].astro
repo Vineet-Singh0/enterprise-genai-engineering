@@ -1,0 +1,32 @@
+---
+import PracticeReader from '../../../components/PracticeReader.astro';
+import { getPracticeLayer, readIrSource } from '../../../lib/interview-readiness/scan';
+import { getBase } from '../../../lib/base';
+
+export function getStaticPaths() {
+  return (getPracticeLayer('labs')?.artifacts ?? []).map((art) => ({
+    params: { labId: art.slug },
+  }));
+}
+
+const { labId } = Astro.params;
+const layer = getPracticeLayer('labs');
+const artifacts = layer?.artifacts ?? [];
+const artifact = artifacts.find((a) => a.slug === labId);
+if (!artifact) throw new Error('Lab not found');
+
+const base = getBase();
+const source = readIrSource(artifact.relativePath);
+---
+<PracticeReader
+  artifact={artifact}
+  source={source}
+  siblings={artifacts}
+  sidebarTitle="Labs"
+  crumbs={[
+    { href: base, label: 'Home' },
+    { href: `${base}practice/`, label: 'Practice' },
+    { href: `${base}practice/labs/`, label: 'Labs' },
+    { label: artifact.title },
+  ]}
+/>

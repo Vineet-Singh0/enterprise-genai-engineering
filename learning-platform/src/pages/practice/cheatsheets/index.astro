@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PracticeModeRail from '../../../components/PracticeModeRail.astro';
+import { getPracticeLayer } from '../../../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../../../lib/interview-readiness/types';
+import { DOMAIN_META } from '../../../lib/curriculum/types';
+import { getBase } from '../../../lib/base';
+
+const base = getBase();
+const layer = getPracticeLayer('cheatsheets');
+if (!layer) throw new Error('Cheatsheets layer missing');
+const accent = PRACTICE_LAYER_META.cheatsheets.accent;
+const uiLabel = practiceUiLabel('cheatsheets');
+const total = (layer.domains ?? []).reduce((n, d) => n + d.artifacts.length, 0);
+---
+<BaseLayout title="Cheatsheets" description="Fast recall sheets for interview prep.">
+  <main class="shell practice-shell" style={`--practice-accent:${accent}`}>
+    <section class="hero-panel practice-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { href: `${base}practice/`, label: 'Practice' },
+          { label: 'Cheatsheets' },
+        ]}
+      />
+      <div class="kicker">{uiLabel}</div>
+      <h1>Cheatsheets</h1>
+      <p>Fast recall sheets for interview prep — one compressed view per chapter.</p>
+      <p class="muted practice-hero-meta">{total} sheets across {(layer.domains ?? []).length} domains</p>
+      <PracticeModeRail current="cheatsheets" />
+    </section>
+
+    <section class="practice-track" aria-label="Cheatsheet domains">
+      <h2>Pick a domain</h2>
+      <div class="practice-domain-grid">
+        {(layer.domains ?? []).map((domain) => (
+          <a
+            class="card practice-domain-card"
+            href={`${base.replace(/\/$/, '')}${domain.href}/`}
+            style={`--domain-accent:${DOMAIN_META[domain.id].accent}`}
+          >
+            <span class="kicker">{domain.id}</span>
+            <h3>{domain.name}</h3>
+            <span class="badge">{domain.artifacts.length} sheets</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

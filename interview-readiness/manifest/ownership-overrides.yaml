@@ -1,0 +1,297 @@
+# Ownership overrides for chapters where automated extraction was low-confidence.
+# This file is generation metadata only — it does NOT modify docs/.
+#
+# Status meanings:
+#   explicit  — curriculum directly states ownership (rare in this overlay; prefer concept-map)
+#   reviewed  — human-reviewed primary concepts from Scope/Outcomes/lesson structure
+#   ambiguous — insufficient evidence to enforce ownership safely
+#   blocked   — generation must not rely on this ownership until resolved
+#
+# Rule: only explicit | reviewed may be used for ownership enforcement.
+# lesson-title-proxy must never be treated as canonical ownership.
+
+version: 1
+source: phase-1a-human-review
+generated_from: curriculum.json ownership_confidence=low chapter READMEs
+
+overrides:
+
+  - chapter_id: ENG-01
+    ownership_status: reviewed
+    primary_concepts:
+      - Computing systems overview
+      - CPU architecture
+      - Memory hierarchy
+      - Program execution model
+      - Operating system responsibilities
+      - Processes and threads
+      - Filesystems
+      - I/O fundamentals
+    boundary_notes: "Foundational CS topics; does not own networking, databases, or GenAI domains."
+    review_reason: "Chapter purpose + numbered lesson set clearly establish primary teaching surface."
+
+  - chapter_id: ENG-02
+    ownership_status: reviewed
+    primary_concepts:
+      - Programming fundamentals
+      - Python language constructs
+      - Data structures and OOP in Python
+      - Packaging and virtual environments
+    boundary_notes: "Does not own software architecture patterns (ENG-03), VCS (ENG-04), or testing depth (ENG-08)."
+    review_reason: "Explicit purpose statement and exhaustive lesson list define programming foundations ownership."
+
+  - chapter_id: ENG-04
+    ownership_status: reviewed
+    primary_concepts:
+      - Git fundamentals
+      - Branching and collaboration workflows
+      - Code review and releases
+    boundary_notes: "Does not own CI/CD production release engineering (PROD-04)."
+    review_reason: "Scope and lesson filenames establish VCS/collaboration as primary concepts."
+
+  - chapter_id: ENG-06
+    ownership_status: reviewed
+    primary_concepts:
+      - Networking basics and TCP/IP
+      - HTTP/HTTPS and REST
+      - API request/response lifecycle
+      - Serialization and distributed communication basics
+    boundary_notes: "Does not own production serving architecture (PROD) or enterprise integration (ENT-06)."
+    review_reason: "Learning outcomes and lesson set define networking/API fundamentals ownership."
+
+  - chapter_id: ENG-07
+    ownership_status: reviewed
+    primary_concepts:
+      - Relational databases and SQL
+      - Schema design, keys, indexing
+      - Transactions and normalization
+      - NoSQL introduction and data modeling
+    boundary_notes: "Does not own vector indexes / retrieval indexes (RET-04/06) or enterprise data governance (ENT-05)."
+    review_reason: "Chapter README outcomes + lesson structure make DB fundamentals ownership clear."
+
+  - chapter_id: ENG-08
+    ownership_status: reviewed
+    primary_concepts:
+      - Unit and integration testing
+      - Mocking and debugging
+      - Logging, profiling, linting, formatting
+      - Performance fundamentals
+    boundary_notes: "Does not own production observability stacks (PROD-05) or agent evaluation (AGT-10)."
+    review_reason: "Lesson filenames and outcomes establish development-quality practice ownership."
+
+  - chapter_id: AIF-01
+    ownership_status: reviewed
+    primary_concepts:
+      - Functions and graphs
+      - Algebra, exponents, logarithms
+      - Probability and statistics fundamentals
+      - Linear algebra and optimization intuition
+    boundary_notes: "Does not own ML algorithms (AIF-03) or transformer architecture (AIF-07)."
+    review_reason: "Mathematics foundation outcomes and lesson list are unambiguous."
+
+  - chapter_id: AIF-02
+    ownership_status: reviewed
+    primary_concepts:
+      - AI concepts and evolution
+      - Symbolic vs statistical AI
+      - Search, reasoning, knowledge representation
+      - AI problem types and system lifecycle
+    boundary_notes: "Does not own modern LLM engineering (LLM) or production AI (PROD)."
+    review_reason: "Scope-oriented README + lesson set define AI fundamentals ownership."
+
+  - chapter_id: AIF-03
+    ownership_status: reviewed
+    primary_concepts:
+      - ML problem formulation
+      - Learning paradigms
+      - Bias-variance and generalization
+      - Model evaluation and metrics
+    boundary_notes: "Does not own deep learning architectures (AIF-04) or LLM evaluation methodology (LLM-08)."
+    review_reason: "Owns-language present plus clear ML foundations lesson sequence."
+
+  - chapter_id: AIF-05
+    ownership_status: reviewed
+    primary_concepts:
+      - Feature engineering vs representation learning
+      - Distributed representations and embeddings
+      - Representation spaces and similarity
+      - Distance metrics and representation quality
+    boundary_notes: "Does not own dense retrieval systems (RET-06) or LLM embedding interfaces (LLM-04)."
+    review_reason: "Scope language distinguishes representation learning from downstream retrieval/LLM use."
+
+  - chapter_id: AIF-07
+    ownership_status: reviewed
+    primary_concepts:
+      - Attention and self-attention
+      - Multi-head attention and positional encoding
+      - Transformer architecture and information flow
+      - Encoder-decoder vs decoder-only
+    boundary_notes: "Does not own LLM training/adaptation (LLM-02/09) or production serving (PROD-03)."
+    review_reason: "Transformer foundations outcomes and lesson set are clear and bounded."
+
+  - chapter_id: LLM-03
+    ownership_status: reviewed
+    primary_concepts:
+      - Language as discrete model input
+      - Tokenization approaches and trade-offs
+      - Vocabulary and special tokens
+      - Tokenizer-model compatibility
+    boundary_notes: "Does not own embeddings (LLM-04) or generation loops (LLM-05)."
+    review_reason: "README owns-language + detailed lesson sequence establish tokenization ownership."
+
+  - chapter_id: LLM-05
+    ownership_status: reviewed
+    primary_concepts:
+      - Inference lifecycle
+      - Autoregressive generation loop
+      - Prefill/decode and KV cache
+      - Decoding strategies and structured generation
+      - Streaming and generation failure modes
+    boundary_notes: "Does not own production model serving infrastructure (PROD-03) or context engineering (LLM-06)."
+    review_reason: "Outcomes and lesson titles uniquely identify inference/generation ownership."
+
+  - chapter_id: RET-05
+    ownership_status: reviewed
+    primary_concepts:
+      - Term matching and inverted indexes
+      - Sparse scoring and BM25 behavior
+      - Lexical failure modes and tuning
+    boundary_notes: "Does not own dense retrieval (RET-06), hybrid fusion (RET-08), or formal eval methodology (RET-10)."
+    review_reason: "Scope Boundaries and outcomes explicitly place lexical/sparse retrieval here."
+
+  - chapter_id: RET-06
+    ownership_status: reviewed
+    primary_concepts:
+      - Dense retrieval and embedding compatibility
+      - Exact vs approximate nearest-neighbor search
+      - Vector search tuning and dense-retrieval diagnostics
+    boundary_notes: "Does not own hybrid fusion (RET-08), ranking (RET-09), formal eval (RET-10), or representation learning theory (AIF-05)."
+    review_reason: "Explicit Scope Boundaries section in README; strongest evidence among former low-confidence RET chapters."
+
+  - chapter_id: RET-08
+    ownership_status: reviewed
+    primary_concepts:
+      - Candidate generation and retriever complementarity
+      - Retrieval fusion and candidate combination
+      - Candidate depth, deduplication, and coverage
+    boundary_notes: "Does not own final ranking (RET-09) or evaluation methodology (RET-10)."
+    review_reason: "Chapter question + outcomes + prior Phase 0 ownership language on candidate-set creation."
+
+  - chapter_id: RET-10
+    ownership_status: reviewed
+    primary_concepts:
+      - Retrieval evaluation questions and test queries
+      - Relevance judgments and retrieval metrics
+      - Controlled experiments and ablations
+      - Reproducible retrieval benchmarks
+    boundary_notes: "Does not own diagnostics/optimization selection (RET-11) or implementation of retrievers (RET-05/06)."
+    review_reason: "Overview and important distinctions (candidate recall vs ANN recall, etc.) define evaluation ownership."
+
+  - chapter_id: RET-11
+    ownership_status: reviewed
+    primary_concepts:
+      - Retrieval failure taxonomy and triage
+      - Layered diagnostics and root-cause analysis
+      - Targeted optimization and regression validation
+    boundary_notes: "Does not own formal experimental methodology (RET-10) or candidate generation design (RET-08)."
+    review_reason: "Outcomes and lesson titles establish diagnostics/optimization ownership."
+
+  - chapter_id: PROD-01
+    ownership_status: reviewed
+    primary_concepts:
+      - Production AI problem and boundaries
+      - Production AI system architecture and service boundaries
+      - Production workload characteristics and trade-offs
+    boundary_notes: "Does not own capability domains (LLM/RET/AGT) or enterprise governance (ENT)."
+    review_reason: "Owns-language + boundary-focused lesson set."
+
+  - chapter_id: PROD-05
+    ownership_status: reviewed
+    primary_concepts:
+      - Production AI observability and telemetry
+      - Logs, metrics, traces, and AI-specific signals
+      - Observability architecture and signal design
+    boundary_notes: "Does not own agent evaluation methodology (AGT-10) or enterprise assurance (ENT-03)."
+    review_reason: "Chapter purpose and lesson triad uniquely locate observability ownership."
+
+  - chapter_id: ENT-01
+    ownership_status: reviewed
+    primary_concepts:
+      - Enterprise AI capabilities and architectural boundaries
+      - Centralized/federated/hybrid operating models
+      - Enterprise AI architecture principles and decisions
+    boundary_notes: "Does not own application-level agent/retrieval design (AGT/RET) or production runtime (PROD)."
+    review_reason: "Lesson titles + architecture/boundary focus make ownership reviewable."
+
+  - chapter_id: ENT-02
+    ownership_status: reviewed
+    primary_concepts:
+      - AI governance accountability and decision rights
+      - Governance operating models and controls
+      - Lifecycle governance and material change control
+    boundary_notes: "Does not own technical reliability controls (AGT-11/PROD-06)."
+    review_reason: "Lesson set defines governance/accountability teaching surface."
+
+  - chapter_id: ENT-03
+    ownership_status: reviewed
+    primary_concepts:
+      - AI risk and impact assessment
+      - Oversight, human control, and assurance
+      - Risk treatment and continuous reassessment
+    boundary_notes: "Does not own agent-level safety mechanisms (AGT-11) as technical deep-dive."
+    review_reason: "Chapter title + lessons establish enterprise risk/assurance ownership."
+
+  - chapter_id: ENT-04
+    ownership_status: reviewed
+    primary_concepts:
+      - AI security, privacy, and access governance
+      - Identity/authorization boundaries for AI
+      - Security/privacy control integration
+    boundary_notes: "Does not own production app/container security deep-dive (PROD-09) as sole owner—enterprise governance lens here."
+    review_reason: "Clear enterprise security/privacy lesson triad; boundary vs PROD noted."
+
+  - chapter_id: ENT-05
+    ownership_status: reviewed
+    primary_concepts:
+      - AI data ownership, stewardship, classification
+      - Provenance, lineage, quality, and trust
+      - Usage, retention, and handling constraints
+    boundary_notes: "Does not own retrieval corpus engineering (RET-02) implementation details."
+    review_reason: "Owns-language present; data-governance lesson set is clear."
+
+  - chapter_id: ENT-07
+    ownership_status: reviewed
+    primary_concepts:
+      - Enterprise model/provider selection strategy
+      - Diversification, portability, vendor lock-in
+      - Vendor risk, procurement, and exit strategy
+    boundary_notes: "Does not own model capability evaluation methods (LLM-08/10) as technical methodology."
+    review_reason: "Provider/vendor strategy lessons uniquely locate this chapter."
+
+  - chapter_id: ENT-08
+    ownership_status: reviewed
+    primary_concepts:
+      - AI cost models and FinOps unit economics
+      - Portfolio intake, prioritization, funding
+      - Portfolio governance, optimization, sunset
+    boundary_notes: "Does not own inference performance engineering (PROD-08) micro-optimizations."
+    review_reason: "Multiple explicit owns statements in README plus clear lesson triad."
+
+  - chapter_id: ENT-09
+    ownership_status: reviewed
+    primary_concepts:
+      - AI criticality and dependency mapping
+      - Continuity, degraded modes, recovery requirements
+      - Enterprise resilience and dependency governance
+    boundary_notes: "Does not own runtime reliability patterns (PROD-06) implementation."
+    review_reason: "Outcomes and lesson titles establish enterprise resilience ownership."
+
+summary:
+  total_overrides: 28
+  reviewed: 28
+  ambiguous: 0
+  blocked: 0
+  notes:
+    - "All 28 former low-confidence chapters were reviewable from Scope/Outcomes/lesson structure without inventing concepts."
+    - "No chapter left ambiguous after review; none blocked."
+    - "Overlapping neighboring domains are recorded in boundary_notes for generator caution."

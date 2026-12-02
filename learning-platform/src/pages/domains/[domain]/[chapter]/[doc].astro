@@ -2,7 +2,7 @@
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import ReaderClient from '../../../../components/ReaderClient.astro';
 import {
-  getAdjacent,
+  getAdjacentInChapter,
   getChapter,
   getCurriculum,
   getDomain,
@@ -38,6 +38,8 @@ const accent = DOMAIN_META[domain.id].accent;
 const chapterTitle = cleanDisplayTitle(chapter.title, chapter.code);
 const docTitle = cleanDisplayTitle(doc.title);
 const domainName = DOMAIN_META[domain.id].name;
+const domainListHref = `${base}domains/${domain.slug}/`;
+const chapterHref = `${base}domains/${domain.slug}/${chapter.slug}/`;
 
 resetBrokenLinks();
 const source = readDocSource(doc.relativePath);
@@ -47,10 +49,10 @@ const lessonHtml = prepared.html;
 const headings = filterTocHeadings(
   prepared.headings.filter((h) => h.depth >= 2 && h.depth <= 3),
 );
-const adjacent = getAdjacent(doc.href);
+const adjacent = getAdjacentInChapter(domain.slug, chapter.slug, doc.href);
 ---
 <BaseLayout title={docTitle} description={`${chapter.code}: ${docTitle}`}>
-  <main class="reader-layout" style={`--domain-accent:${accent}`}>
+  <main class="reader-layout learn-reader" style={`--domain-accent:${accent}`}>
     <aside class="reader-sidebar" aria-label="Chapter files">
       <details class="chapter-files" open>
         <summary>
@@ -60,7 +62,7 @@ const adjacent = getAdjacent(doc.href);
         <ul class="side-list">
           <li>
             <a
-              href={`${base}domains/${domain.slug}/${chapter.slug}/`}
+              href={chapterHref}
               data-progress-href={chapter.href}
             >
               <span class="progress-mark" aria-hidden="true"></span>
@@ -89,18 +91,22 @@ const adjacent = getAdjacent(doc.href);
       <Breadcrumbs
         items={[
           { href: base, label: 'Home' },
-          { href: `${base}domains/${domain.slug}/`, label: domainName },
-          { href: `${base}domains/${domain.slug}/${chapter.slug}/`, label: chapterTitle },
+          { href: `${base}domains/`, label: 'Learn' },
+          { href: domainListHref, label: domainName },
+          { href: chapterHref, label: chapterTitle },
           { label: docTitle },
         ]}
       />
 
-      {/* Desktop: early. Mobile: CSS order places this after prose. */}
       <div class="doc-toolbar" role="toolbar" aria-label="Document actions">
+        <span class="badge learn-mode-badge">Curriculum</span>
+        <span class="badge">{chapter.code}</span>
         <button type="button" class="btn btn-primary" id="mark-complete">Mark completed</button>
         <button type="button" class="btn" id="toggle-bookmark">Bookmark</button>
         <button type="button" class="btn" id="toggle-focus" aria-pressed="false">Focus mode</button>
       </div>
+
+      <h1 class="learn-doc-title">{docTitle}</h1>
 
       {headings.length > 0 && (
         <details class="toc-mobile">
@@ -125,7 +131,12 @@ const adjacent = getAdjacent(doc.href);
             <span>Previous</span>
             {adjacent.prevTitle}
           </a>
-        ) : <span></span>}
+        ) : (
+          <a href={chapterHref}>
+            <span>Back</span>
+            Chapter overview
+          </a>
+        )}
         {adjacent.next ? (
           <a
             href={`${base.replace(/\/$/, '')}${adjacent.next}/`}
@@ -135,7 +146,12 @@ const adjacent = getAdjacent(doc.href);
             <span>Next</span>
             {adjacent.nextTitle}
           </a>
-        ) : <span></span>}
+        ) : (
+          <a href={domainListHref} style="text-align:right;">
+            <span>Done</span>
+            Back to chapters
+          </a>
+        )}
       </nav>
     </article>
 

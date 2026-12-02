@@ -1,0 +1,151 @@
+version: 1
+curated: true
+status: project-story-layer-frozen
+ownership_rule: >
+  Project stories NARRATE lab-derived experience for behavioral-technical interviews.
+  They must not replace labs (apply), system-design packs (design), cheatsheets (compress),
+  interview banks (test), or docs/ (learn). Claims must respect honesty_ceiling;
+  no fabricated production metrics.
+selection_rule: >
+  One story per flagged lab project_story_candidate:true (core + optional LAB-09).
+  Skip labs that are integration toys without a coherent stakeholder narrative (e.g. LAB-04 MCP)
+  or pure technique drills (LAB-08/10/12) unless later promoted.
+cross_layer_guidance:
+  - Pitch → Situation → Scope → Approach → Trade-offs → Breakage → Evidence → Hardening
+  - Point to source lab and related SD packs; do not re-teach chapters
+  - Framework-free narrative first
+generation_phases:
+  - id: phase-1
+    packs: [PS-01, PS-02, PS-03]
+    rationale: RAG + retrieval eval + agent runtime — highest interview frequency narratives
+  - id: phase-2
+    packs: [PS-04, PS-05, PS-06]
+    rationale: Approvals, agent eval, production serving boundary
+  - id: phase-3
+    packs: [PS-07, PS-08]
+    rationale: Enterprise architecture decision package + guardrails story
+
+packs:
+  - ps_id: PS-01
+    title: Grounded Internal Policy Q&A (RAG)
+    status: implemented
+    source_lab: LAB-01
+    related_system_design: [SD-01]
+    domains: [RET, LLM, ENG, PROD]
+    honesty_ceiling: lab-scale
+    difficulty: intermediate
+    estimated_time: 8-12 min
+    narrative_targets:
+      - explain end-to-end RAG ownership with citations and abstain
+      - diagnose embedding-compatibility / retrieval misses without blaming the LLM first
+    path: interview-readiness/project-stories/PS-01-grounded-internal-policy-qa/
+
+  - ps_id: PS-02
+    title: Retrieval Evaluation Before Generation Blame
+    status: implemented
+    source_lab: LAB-02
+    related_system_design: [SD-04, SD-01]
+    domains: [RET, LLM]
+    honesty_ceiling: lab-scale
+    difficulty: intermediate
+    estimated_time: 8-12 min
+    narrative_targets:
+      - separate retrieval quality from generation quality
+      - run a controlled ablation and explain metric deltas
+    path: interview-readiness/project-stories/PS-02-retrieval-evaluation-before-generation-blame/
+
+  - ps_id: PS-03
+    title: Bounded Tool-Using Agent Runtime
+    status: implemented
+    source_lab: LAB-03
+    related_system_design: [SD-02]
+    domains: [AGT, LLM, ENG]
+    honesty_ceiling: lab-scale
+    difficulty: intermediate
+    estimated_time: 8-12 min
+    narrative_targets:
+      - make the tool loop observable with budgets and termination
+      - defend framework-free runtime before LangGraph-class tools
+    path: interview-readiness/project-stories/PS-03-bounded-tool-using-agent-runtime/
+
+  - ps_id: PS-04
+    title: Human Approval and Checkpointed Agent State
+    status: implemented
+    source_lab: LAB-05
+    related_system_design: [SD-02]
+    domains: [AGT, LLM, PROD]
+    honesty_ceiling: lab-scale
+    difficulty: advanced
+    estimated_time: 8-12 min
+    narrative_targets:
+      - place human approval before irreversible actions
+      - checkpoint/resume across approval pause without losing state semantics
+    path: interview-readiness/project-stories/PS-04-human-approval-checkpointed-agent-state/
+
+  - ps_id: PS-05
+    title: Agent Behavior Evaluation Harness
+    status: implemented
+    source_lab: LAB-06
+    related_system_design: [SD-04, SD-02]
+    domains: [AGT, LLM]
+    honesty_ceiling: lab-scale
+    difficulty: intermediate
+    estimated_time: 8-12 min
+    narrative_targets:
+      - measure observable agent behavior vs trusting vibes
+      - distinguish agent quality from evaluation quality
+    path: interview-readiness/project-stories/PS-05-agent-behavior-evaluation-harness/
+
+  - ps_id: PS-06
+    title: Production LLM API Service Boundary
+    status: implemented
+    source_lab: LAB-07
+    related_system_design: [SD-03, SD-08]
+    domains: [PROD, LLM, ENG]
+    honesty_ceiling: production-shaped
+    difficulty: advanced
+    estimated_time: 8-12 min
+    narrative_targets:
+      - own timeout/retry/streaming/cost signals at the service edge
+      - reuse classic building blocks (rate limit, queue, cache) without GenAI lore
+    path: interview-readiness/project-stories/PS-06-production-llm-api-service-boundary/
+
+  - ps_id: PS-07
+    title: Enterprise AI Capability Decision Package
+    status: implemented
+    source_lab: LAB-13
+    related_system_design: [SD-06]
+    domains: [ENT, LLM, RET, AGT, PROD]
+    honesty_ceiling: design-only
+    difficulty: advanced
+    estimated_time: 8-12 min
+    narrative_targets:
+      - defend trade-offs under conflicting enterprise constraints
+      - produce a decision package, not a pretty diagram
+    path: interview-readiness/project-stories/PS-07-enterprise-ai-capability-decision-package/
+
+  - ps_id: PS-08
+    title: Prompt Injection Guardrails on Tool Paths
+    status: implemented
+    source_lab: LAB-09
+    related_system_design: [SD-05, SD-02]
+    domains: [LLM, AGT, PROD]
+    honesty_ceiling: lab-scale
+    difficulty: advanced
+    estimated_time: 8-12 min
+    narrative_targets:
+      - show untrusted content influencing a tool decision
+      - detect → constrain → refuse/contain → record without exploit tutorials
+    path: interview-readiness/project-stories/PS-08-prompt-injection-guardrails-tool-paths/
+
+deferred_not_missing:
+  - lab_id: LAB-04
+    reason: MCP integrate drill — weak stakeholder narrative vs runtime/approval stories
+  - lab_id: LAB-08
+    reason: Judge calibration is an eval technique drill; fold into PS-05/SD-04 talk tracks if needed
+  - lab_id: LAB-10
+    reason: LoRA mini is optional technique; weak general interview story ROI
+  - lab_id: LAB-11
+    reason: Deferred lab; platform track not in IR core
+  - lab_id: LAB-12
+    reason: AIF failure analysis is useful debug practice; promote later if behavioral ML stories needed

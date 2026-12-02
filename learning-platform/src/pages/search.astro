@@ -1,15 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBase } from '../lib/base';
 
 const base = getBase();
 ---
 <BaseLayout title="Search">
-  <main class="shell">
-    <section class="hero-panel compact">
+  <main class="shell learn-shell" style="--domain-accent:var(--accent)">
+    <section class="hero-panel learn-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { label: 'Search' },
+        ]}
+      />
       <div class="kicker">Find</div>
-      <h1>Search the curriculum</h1>
-      <p>Search across domains, chapters, and teaching documents on this site.</p>
+      <h1>Search</h1>
+      <p>Search Learn curriculum and Practice packs on this site.</p>
     </section>
     <section class="panel" style="padding:1rem 1.15rem;">
       <link href={`${base}pagefind/pagefind-ui.css`} rel="stylesheet" />
@@ -59,24 +66,50 @@ const base = getBase();
         ent: 'Enterprise AI Systems',
       };
 
+      const PRACTICE_LABELS = {
+        cheatsheets: 'Recall',
+        interview: 'Questions',
+        labs: 'Hands-on',
+        'system-design': 'Design',
+        'project-stories': 'Stories',
+        debugging: 'Debug',
+      };
+
       function decorateResults() {
         host?.querySelectorAll('.pagefind-ui__result').forEach((result) => {
           if (result.querySelector('.ege-result-meta')) return;
           const link = result.querySelector('.pagefind-ui__result-link');
           const href = link?.getAttribute('href') || '';
           const parts = href.split('/').filter(Boolean);
-          const domainsIdx = parts.indexOf('domains');
-          if (domainsIdx < 0) return;
-          const domainSlug = parts[domainsIdx + 1];
-          const chapterSlug = parts[domainsIdx + 2];
           const meta = document.createElement('div');
           meta.className = 'ege-result-meta muted';
-          const domainLabel = DOMAIN_NAMES[domainSlug] || (domainSlug || '').toUpperCase();
-          const chapterLabel = (chapterSlug || '')
-            .replace(/^[a-z]+-\d+-?/i, '')
-            .replace(/-/g, ' ')
-            .replace(/\b\w/g, (c) => c.toUpperCase());
-          meta.textContent = [domainLabel, chapterLabel].filter(Boolean).join(' · ');
+
+          const domainsIdx = parts.indexOf('domains');
+          if (domainsIdx >= 0) {
+            const domainSlug = parts[domainsIdx + 1];
+            const chapterSlug = parts[domainsIdx + 2];
+            const domainLabel = DOMAIN_NAMES[domainSlug] || (domainSlug || '').toUpperCase();
+            const chapterLabel = (chapterSlug || '')
+              .replace(/^[a-z]+-\d+-?/i, '')
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, (c) => c.toUpperCase());
+            meta.textContent = ['Learn', domainLabel, chapterLabel].filter(Boolean).join(' · ');
+            link?.parentElement?.insertBefore(meta, link);
+            return;
+          }
+
+          const practiceIdx = parts.indexOf('practice');
+          if (practiceIdx < 0) return;
+          const layer = parts[practiceIdx + 1] || '';
+          const layerLabel = PRACTICE_LABELS[layer] || layer;
+          const maybeDomain = parts[practiceIdx + 2];
+          const domainLabel =
+            maybeDomain && DOMAIN_NAMES[maybeDomain]
+              ? DOMAIN_NAMES[maybeDomain]
+              : maybeDomain && /^[a-z]{2,4}$/i.test(maybeDomain) && !maybeDomain.includes('-')
+                ? maybeDomain.toUpperCase()
+                : '';
+          meta.textContent = ['Practice', layerLabel, domainLabel].filter(Boolean).join(' · ');
           link?.parentElement?.insertBefore(meta, link);
         });
       }
@@ -101,7 +134,6 @@ const base = getBase();
         }
       }
 
-      // Probe index first — avoids false "unavailable" when UI is just slow
       fetch(`${base}pagefind/pagefind-entry.json`, { method: 'GET' })
         .then((res) => {
           if (!res.ok) throw new Error('no index');

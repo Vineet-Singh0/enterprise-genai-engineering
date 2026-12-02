@@ -1,0 +1,3 @@
+# Baseline lab uses stdlib only.
+# Optional test runner:
+pytest>=7.0,<9

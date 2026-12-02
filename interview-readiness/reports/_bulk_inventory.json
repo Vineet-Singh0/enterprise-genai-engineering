@@ -1,0 +1,1519 @@
+{
+  "total_chapters": 72,
+  "complete": [
+    "ENG-01",
+    "ENG-02",
+    "ENG-03",
+    "ENG-04",
+    "ENG-05",
+    "ENG-06",
+    "ENG-07",
+    "ENG-08",
+    "ENG-09",
+    "ENG-10",
+    "AIF-01",
+    "AIF-02",
+    "AIF-03",
+    "AIF-04",
+    "AIF-05",
+    "AIF-06",
+    "AIF-07",
+    "LLM-01",
+    "LLM-02",
+    "LLM-03",
+    "LLM-04",
+    "LLM-05",
+    "LLM-06",
+    "LLM-07",
+    "LLM-08",
+    "LLM-09",
+    "LLM-10",
+    "RET-01",
+    "RET-02",
+    "RET-03",
+    "RET-04",
+    "RET-05",
+    "RET-06",
+    "RET-07",
+    "RET-08",
+    "RET-09",
+    "RET-10",
+    "RET-11",
+    "RET-12",
+    "AGT-01",
+    "AGT-02",
+    "AGT-03",
+    "AGT-04",
+    "AGT-05",
+    "AGT-06",
+    "AGT-07",
+    "AGT-08",
+    "AGT-09",
+    "AGT-10",
+    "AGT-11",
+    "AGT-12",
+    "PROD-01",
+    "PROD-02",
+    "PROD-03",
+    "PROD-04",
+    "PROD-05",
+    "PROD-06",
+    "PROD-07",
+    "PROD-08",
+    "PROD-09",
+    "PROD-10",
+    "PROD-11",
+    "PROD-12",
+    "ENT-01",
+    "ENT-02",
+    "ENT-03",
+    "ENT-04",
+    "ENT-05",
+    "ENT-06",
+    "ENT-07",
+    "ENT-08",
+    "ENT-09"
+  ],
+  "missing_cheatsheet": [],
+  "missing_interview": [],
+  "need_both": [],
+  "rows": [
+    {
+      "id": "ENG-01",
+      "domain": "ENG",
+      "title": "ENG-01: Computer Science Fundamentals",
+      "path": "docs/01-ENG/ENG-01-Computer-Science-Fundamentals",
+      "lessons": [
+        "01-Computing-Systems-Overview.md",
+        "02-CPU-Architecture.md",
+        "03-Memory-Hierarchy.md",
+        "04-Program-Execution-Model.md",
+        "05-Operating-System-Responsibilities.md",
+        "06-Processes-and-Threads.md",
+        "07-Filesystems.md",
+        "08-IO-Fundamentals.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-01-computer-science-fundamentals.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-01-computer-science-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-02",
+      "domain": "ENG",
+      "title": "ENG-02 \u2014 Programming Foundations",
+      "path": "docs/01-ENG/ENG-02-Programming-Foundations",
+      "lessons": [
+        "01-Programming-Fundamentals.md",
+        "02-Variables-and-Data-Types.md",
+        "03-Operators-and-Expressions.md",
+        "04-Control-Flow.md",
+        "05-Functions.md",
+        "06-Modules-and-Packages.md",
+        "07-Exception-Handling.md",
+        "08-File-Handling.md",
+        "09-Object-Oriented-Programming.md",
+        "10-Introduction-to-Data-Structures.md",
+        "11-Collections-in-Python.md",
+        "12-Iterators-and-Generators.md",
+        "13-Comprehensions.md",
+        "14-Functional-Programming.md",
+        "15-Advanced-Object-Oriented-Programming.md",
+        "16-Virtual-Environments-and-Package-Management.md",
+        "17-Python-Best-Practices.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-02-programming-foundations.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-02-programming-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-03",
+      "domain": "ENG",
+      "title": "ENG-03 \u2014 Software Engineering Principles",
+      "path": "docs/01-ENG/ENG-03-Software-Engineering-Principles",
+      "lessons": [
+        "01-Software-Quality-Attributes.md",
+        "02-Software-Design-Principles.md",
+        "03-Separation-of-Concerns-and-Abstraction.md",
+        "04-Coupling-and-Cohesion.md",
+        "05-SOLID-Principles.md",
+        "06-Dependency-Injection.md",
+        "07-Layered-and-Clean-Architecture.md",
+        "08-Design-Patterns.md",
+        "09-Refactoring.md",
+        "10-Technical-Debt.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-03-software-engineering-principles.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-03-software-engineering-principles.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-04",
+      "domain": "ENG",
+      "title": "ENG-04 \u2014 Version Control & Collaborative Development",
+      "path": "docs/01-ENG/ENG-04-Version-Control-and-Collaborative-Development",
+      "lessons": [
+        "01-Git-Fundamentals.md",
+        "02-Repository-Structure.md",
+        "03-Branching-Strategies.md",
+        "04-Merge-and-Rebase.md",
+        "05-Pull-Request.md",
+        "06-Code-Reviews.md",
+        "07-Semantic-Versioning-and-Releases.md",
+        "08-Issue-Tracking.md",
+        "09-Collaborative-Development.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-04-version-control-and-collaborative-development.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-04-version-control-and-collaborative-development.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-05",
+      "domain": "ENG",
+      "title": "ENG-05 \u2014 Linux & Development Environment",
+      "path": "docs/01-ENG/ENG-05-Linux-and-Development-Environment",
+      "lessons": [
+        "01-Linux-Fundamentals.md",
+        "02-Linux-Filesystem.md",
+        "03-Shell-and-Command-Line.md",
+        "04-Files-Directories-and-File-Operations.md",
+        "05-Users-Groups-and-Permissions.md",
+        "06-Processes-and-Process-Management.md",
+        "07-Package-Management.md",
+        "08-Environment-Variables-and-Configuration.md",
+        "09-Development-Environment-Setup.md",
+        "10-Virtual-Environments-and-Dependency-Isolation.md",
+        "11-Shell-Scripting-Fundamentals.md",
+        "12-Linux-Networking-Basics.md",
+        "13-Logs-and-System-Troubleshooting.md",
+        "14-Development-Tools-and-CLI-Productivity.md",
+        "15-Reproducible-Development-Environments.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-05-linux-and-development-environment.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-05-linux-and-development-environment.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-06",
+      "domain": "ENG",
+      "title": "ENG-06 \u2014 Networking Fundamentals",
+      "path": "docs/01-ENG/ENG-06-Networking-Fundamentals",
+      "lessons": [
+        "01-Networking-Basics.md",
+        "02-TCP-IP-Fundamentals.md",
+        "03-DNS-Fundamentals.md",
+        "04-HTTP-Fundamentals.md",
+        "05-HTTPS-Fundamentals.md",
+        "06-REST-Principles.md",
+        "07-Request-Response-Lifecycle.md",
+        "08-APIs-and-Network-Communication.md",
+        "09-Serialization-Fundamentals.md",
+        "10-Distributed-Communication-Basics.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-06-networking-fundamentals.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-06-networking-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-07",
+      "domain": "ENG",
+      "title": "ENG-07 \u2014 Database Fundamentals",
+      "path": "docs/01-ENG/ENG-07-Database-Fundamentals",
+      "lessons": [
+        "01-Relational-Databases.md",
+        "02-SQL-Fundamentals.md",
+        "03-Schema-Design.md",
+        "04-Keys-and-Constraints.md",
+        "05-Indexing-Fundamentals.md",
+        "06-Transactions.md",
+        "07-Database-Normalization.md",
+        "08-Query-Execution-Basics.md",
+        "09-Introduction-to-NoSQL.md",
+        "10-Data-Modeling.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-07-database-fundamentals.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-07-database-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-08",
+      "domain": "ENG",
+      "title": "ENG-08 \u2014 Development Quality",
+      "path": "docs/01-ENG/ENG-08-Development-Quality",
+      "lessons": [
+        "01-Unit-Testing.md",
+        "02-Integration-Testing.md",
+        "03-Mocking.md",
+        "04-Debugging.md",
+        "05-Logging.md",
+        "06-Profiling.md",
+        "07-Static-Analysis.md",
+        "08-Formatting.md",
+        "09-Linting.md",
+        "10-Performance-Fundamentals.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-08-development-quality.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-08-development-quality.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-09",
+      "domain": "ENG",
+      "title": "ENG-09 \u2014 Development Workflow",
+      "path": "docs/01-ENG/ENG-09-Development-Workflow",
+      "lessons": [
+        "01-Software-Development-Lifecycle.md",
+        "02-Requirements-and-Acceptance-Criteria.md",
+        "03-Task-Breakdown-and-Work-Planning.md",
+        "04-Incremental-Implementation-Workflow.md",
+        "05-Working-with-Existing-Codebases.md",
+        "06-Dependency-and-Build-Workflow.md",
+        "07-Documentation-and-Change-Traceability.md",
+        "08-Development-Workflow-Automation.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-09-development-workflow.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-09-development-workflow.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENG-10",
+      "domain": "ENG",
+      "title": "ENG-10 \u2014 Concurrency Fundamentals",
+      "path": "docs/01-ENG/ENG-10-Concurrency-Fundamentals",
+      "lessons": [
+        "01-Concurrency-Fundamentals.md",
+        "02-Execution-Models-and-Shared-State.md",
+        "03-Race-Conditions-and-Data-Races.md",
+        "04-Synchronization-Fundamentals.md",
+        "05-Deadlocks-and-Related-Problems.md",
+        "06-Thread-Safety-and-Safe-Shared-State-Design.md",
+        "07-Communication-and-Coordination-Between-Tasks.md",
+        "08-Concurrency-Models-and-Practical-Trade-offs.md",
+        "09-Concurrency-Failure-Analysis.md",
+        "10-Concurrency-Design-Decisions-and-Engineering-Practices.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENG/ENG-10-concurrency-fundamentals.md"
+      ],
+      "interview": [
+        "interview/ENG/ENG-10-concurrency-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-01",
+      "domain": "AIF",
+      "title": "AIF-01 \u2014 Mathematics Foundation",
+      "path": "docs/02-AIF/AIF-01-Mathematics-Foundation",
+      "lessons": [
+        "01-Functions-and-Graphs.md",
+        "02-Algebra-Exponents-and-Logarithms.md",
+        "03-Probability-Fundamentals.md",
+        "04-Statistics-Fundamentals.md",
+        "05-Linear-Algebra-Foundations.md",
+        "06-Vectors-Matrices-and-Operations.md",
+        "07-Optimization-and-Calculus-Intuition.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-01-mathematics-foundation.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-01-mathematics-foundation.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-02",
+      "domain": "AIF",
+      "title": "AIF-02 \u2014 AI Fundamentals",
+      "path": "docs/02-AIF/AIF-02-AI-Fundamentals",
+      "lessons": [
+        "01-AI-Concepts-and-Evolution.md",
+        "02-Symbolic-and-Statistical-AI.md",
+        "03-Search-Reasoning-and-Knowledge-Representation.md",
+        "04-AI-Problem-Types-and-System-Lifecycle.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-02-ai-fundamentals.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-02-ai-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-03",
+      "domain": "AIF",
+      "title": "AIF-03 \u2014 Machine Learning Foundations",
+      "path": "docs/02-AIF/AIF-03-Machine-Learning-Foundations",
+      "lessons": [
+        "01-ML-Problem-Formulation.md",
+        "02-Learning-Paradigms.md",
+        "03-Data-Preparation-Features-and-Labels.md",
+        "04-Bias-Variance-and-Generalization.md",
+        "05-Model-Evaluation-and-Cross-Validation.md",
+        "06-Evaluation-Metrics-and-Model-Selection.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-03-machine-learning-foundations.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-03-machine-learning-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-04",
+      "domain": "AIF",
+      "title": "AIF-04 \u2014 Deep Learning Foundations",
+      "path": "docs/02-AIF/AIF-04-Deep-Learning-Foundations",
+      "lessons": [
+        "01-Neural-Network-Intuition-and-Perceptrons.md",
+        "02-Multilayer-Networks-and-Forward-Propagation.md",
+        "03-Activation-and-Loss-Functions.md",
+        "04-Backpropagation-and-Gradient-Flow.md",
+        "05-Optimization-and-Training-Dynamics.md",
+        "06-Regularization-Hyperparameters-and-Failure-Modes.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-04-deep-learning-foundations.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-04-deep-learning-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-05",
+      "domain": "AIF",
+      "title": "AIF-05 \u2014 Representation Learning",
+      "path": "docs/02-AIF/AIF-05-Representation-Learning",
+      "lessons": [
+        "01-Feature-Engineering-and-Representation-Learning.md",
+        "02-Distributed-Representations-and-Embeddings.md",
+        "03-Representation-Spaces-Dimensionality-and-Similarity.md",
+        "04-Distance-Metrics-and-Representation-Quality.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-05-representation-learning.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-05-representation-learning.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-06",
+      "domain": "AIF",
+      "title": "AIF-06 \u2014 Sequence Modeling",
+      "path": "docs/02-AIF/AIF-06-Sequence-Modeling",
+      "lessons": [
+        "01-Sequential-Data-and-Language-Sequences.md",
+        "02-Recurrent-Neural-Networks-and-LSTMs.md",
+        "03-Attention-Motivation-and-Sequential-Limitations.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-06-sequence-modeling.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-06-sequence-modeling.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AIF-07",
+      "domain": "AIF",
+      "title": "AIF-07 \u2014 Transformer Foundations",
+      "path": "docs/02-AIF/AIF-07-Transformer-Foundations",
+      "lessons": [
+        "01-Attention-and-Self-Attention.md",
+        "02-Multi-Head-Attention-and-Positional-Encoding.md",
+        "03-Transformer-Architecture-and-Information-Flow.md",
+        "04-Encoder-Decoder-and-Decoder-Only-Architectures.md",
+        "05-Transformer-Training-Inference-and-Scaling.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AIF/AIF-07-transformer-foundations.md"
+      ],
+      "interview": [
+        "interview/AIF/AIF-07-transformer-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-01",
+      "domain": "LLM",
+      "title": "LLM-01 \u2014 Evolution and Landscape of Language Models",
+      "path": "docs/03-LLM/LLM-01-Evolution-and-Landscape-of-Language-Models",
+      "lessons": [
+        "01-Evolution-of-Language-Modeling.md",
+        "02-From-Neural-Language-Models-to-Modern-LLMs.md",
+        "03-Modern-Language-Model-Families.md",
+        "04-Pretrained-and-Instruction-Tuned-Models.md",
+        "05-Model-Capabilities-Limitations-and-Misconceptions.md",
+        "06-Model-Access-Distribution-and-Open-Weights.md",
+        "07-Multimodal-Language-Model-Landscape.md",
+        "08-Model-Ecosystem-and-Engineering-Implications.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-01-evolution-and-landscape-of-language-models.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-01-evolution-and-landscape-of-language-models.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-02",
+      "domain": "LLM",
+      "title": "LLM-02 \u2014 Language Model Training and Learned Behavior",
+      "path": "docs/03-LLM/LLM-02-Training-and-Learned-Behavior",
+      "lessons": [
+        "01-Language-Model-Training-Foundations-and-Objectives.md",
+        "02-Pretraining-and-Training-Data.md",
+        "03-Training-Dynamics-Generalization-and-Overfitting.md",
+        "04-Supervised-Fine-Tuning-and-Instruction-Tuning.md",
+        "05-Preference-Based-Training-and-Alignment.md",
+        "06-How-Training-Shapes-Learned-Behavior.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-02-training-and-learned-behavior.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-02-training-and-learned-behavior.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-03",
+      "domain": "LLM",
+      "title": "LLM-03 \u2014 Tokenization and Language Representation",
+      "path": "docs/03-LLM/LLM-03-Tokenization-and-Language-Representation",
+      "lessons": [
+        "01-Language-as-Model-Input-and-Discrete-Representation.md",
+        "02-Tokenization-Approaches-and-Design-Trade-offs.md",
+        "03-Tokenizer-Pipeline-Vocabulary-and-Special-Tokens.md",
+        "04-Subword-Tokenization-Algorithms.md",
+        "05-Tokenization-Across-Languages-and-Technical-Text.md",
+        "06-Tokenizer-Model-Compatibility-and-Input-Interface.md",
+        "07-Tokenization-Efficiency-and-Practical-Inspection.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-03-tokenization-and-language-representation.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-03-tokenization-and-language-representation.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-04",
+      "domain": "LLM",
+      "title": "LLM-04 \u2014 Embedding Systems in Language Models",
+      "path": "docs/03-LLM/LLM-04-Embedding-Systems-in-Language-Models",
+      "lessons": [
+        "01-From-Token-IDs-to-Learned-Embeddings.md",
+        "02-Embedding-Matrices-Parameters-and-Tensor-Shapes.md",
+        "03-How-Embedding-Representations-Are-Learned.md",
+        "04-Embeddings-in-Model-Architecture-and-Representation-Flow.md",
+        "05-Embedding-Geometry-Interpretation-and-Quality.md",
+        "06-Inspecting-Embedding-Systems-in-Practice.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-04-embedding-systems-in-language-models.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-04-embedding-systems-in-language-models.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-05",
+      "domain": "LLM",
+      "title": "LLM-05 \u2014 Inference and Text Generation",
+      "path": "docs/03-LLM/LLM-05-Inference-and-Text-Generation",
+      "lessons": [
+        "01-Inference-Fundamentals-and-Execution-Lifecycle.md",
+        "02-The-Autoregressive-Next-Token-Generation-Loop.md",
+        "03-Prefill-Decoding-and-Key-Value-Caching.md",
+        "04-Decoding-Strategies-and-Token-Selection.md",
+        "05-Generation-Configuration-and-Stopping-Conditions.md",
+        "06-Structured-Generation-and-Output-Constraints.md",
+        "07-Streaming-Generation-and-Output-Semantics.md",
+        "08-Determinism-Reproducibility-and-Generation-Failures.md",
+        "09-Inspecting-Generation-Systems-in-Practice.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-05-inference-and-text-generation.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-05-inference-and-text-generation.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-06",
+      "domain": "LLM",
+      "title": "LLM-06 \u2014 Context Engineering and Context Constraints",
+      "path": "docs/03-LLM/LLM-06-Context-Engineering-and-Context-Constraints",
+      "lessons": [
+        "01-Context-Fundamentals-and-Model-Input.md",
+        "02-Context-Composition-and-Information-Selection.md",
+        "03-Context-Windows-and-Token-Budgeting.md",
+        "04-Context-Ordering-and-Information-Utilization.md",
+        "05-Long-Conversation-and-Context-State-Management.md",
+        "06-Context-Compression-and-Information-Fidelity.md",
+        "07-Context-Constraints-and-Failure-Modes.md",
+        "08-Context-Engineering-Workflows-and-Practical-Lab.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-06-context-engineering-and-context-constraints.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-06-context-engineering-and-context-constraints.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-07",
+      "domain": "LLM",
+      "title": "LLM-07 \u2014 Model Behavior, Reasoning, and Failure Modes",
+      "path": "docs/03-LLM/LLM-07-Model-Behavior-Reasoning-and-Failure-Modes",
+      "lessons": [
+        "01-Model-Behavior-Fundamentals.md",
+        "02-Reasoning-Capabilities-and-Limitations.md",
+        "03-Factuality-Hallucination-and-Grounding.md",
+        "04-Instruction-Following-and-Constraint-Compliance.md",
+        "05-Consistency-Calibration-and-Behavioral-Variation.md",
+        "06-Observable-Failure-Patterns-and-Attribution.md",
+        "07-Failure-Mitigation-and-Practical-Inspection.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-07-model-behavior-reasoning-and-failure-modes.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-07-model-behavior-reasoning-and-failure-modes.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-08",
+      "domain": "LLM",
+      "title": "LLM-08 \u2014 Language Model Evaluation and Benchmarking",
+      "path": "docs/03-LLM/LLM-08-Language-Model-Evaluation-and-Benchmarking",
+      "lessons": [
+        "01-Evaluation-Foundations-and-Objectives.md",
+        "02-Evaluation-Dataset-Design-and-Data-Integrity.md",
+        "03-Metrics-for-Language-Model-Evaluation.md",
+        "04-Human-Evaluation-and-Rubric-Design.md",
+        "05-Automated-Evaluation-and-LLM-as-a-Judge.md",
+        "06-Task-Specific-and-Application-Level-Evaluation.md",
+        "07-Benchmarking-and-Controlled-Model-Comparison.md",
+        "08-Experimental-Design-and-Statistical-Interpretation.md",
+        "09-Reproducible-Evaluation-Workflows-and-Practical-Lab.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-08-language-model-evaluation-and-benchmarking.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-08-language-model-evaluation-and-benchmarking.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-09",
+      "domain": "LLM",
+      "title": "LLM-09 \u2014 Language Model Optimization and Adaptation",
+      "path": "docs/03-LLM/LLM-09-Language-Model-Optimization-and-Adaptation",
+      "lessons": [
+        "01-Optimization-and-Adaptation-Foundations.md",
+        "02-Inference-Time-Interventions-and-Adaptation-Decisions.md",
+        "03-Fine-Tuning-and-Parameter-Efficient-Adaptation.md",
+        "04-Adaptation-Data-Training-Configuration-and-Generalization.md",
+        "05-Model-Compression-and-Representation-Efficiency.md",
+        "06-Inference-Performance-and-Resource-Trade-offs.md",
+        "07-Optimization-Trade-offs-and-Engineering-Decision-Framework.md",
+        "08-Controlled-Adaptation-Experiment-and-Practical-Lab.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-09-language-model-optimization-and-adaptation.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-09-language-model-optimization-and-adaptation.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "LLM-10",
+      "domain": "LLM",
+      "title": "LLM-10 \u2014 Model Selection and Ecosystem Decisions",
+      "path": "docs/03-LLM/LLM-10-Model-Selection-and-Ecosystem-Decisions",
+      "lessons": [
+        "01-Requirements-and-Workload-Characterization.md",
+        "02-Model-Capability-Fit-and-Candidate-Shortlisting.md",
+        "03-Evaluation-Evidence-for-Model-Selection.md",
+        "04-Cost-Latency-and-Total-Cost-of-Ownership.md",
+        "05-Hosted-APIs-Open-Weights-and-Ecosystem-Fit.md",
+        "06-Adaptation-Feasibility-and-Selection-Dependencies.md",
+        "07-Comparative-Decision-Frameworks-and-Trade-offs.md",
+        "08-End-to-End-Model-Selection-Lab.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/LLM/LLM-10-model-selection-and-ecosystem-decisions.md"
+      ],
+      "interview": [
+        "interview/LLM/LLM-10-model-selection-and-ecosystem-decisions.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-01",
+      "domain": "RET",
+      "title": "RET-01 \u2014 Retrieval Problem Formulation and System Fundamentals",
+      "path": "docs/04-RET/RET-01-Retrieval-Problem-Formulation-and-System-Fundamentals",
+      "lessons": [
+        "01-Retrieval-Problems-and-Information-Needs.md",
+        "02-Relevance-and-Retrieval-Success-Criteria.md",
+        "03-Retrieval-Pipeline-and-System-Boundaries.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-01-retrieval-problem-formulation-and-system-fundamentals.md"
+      ],
+      "interview": [
+        "interview/RET/RET-01-retrieval-problem-formulation-and-system-fundamentals.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-02",
+      "domain": "RET",
+      "title": "RET-02 \u2014 Document Ingestion and Retrieval-Oriented Processing",
+      "path": "docs/04-RET/RET-02-Document-Ingestion-and-Retrieval-Oriented-Processing",
+      "lessons": [
+        "01-Document-Extraction-and-Normalization.md",
+        "02-Metadata-Identity-and-Provenance.md",
+        "03-Corpus-Quality-Freshness-and-Lifecycle.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-02-document-ingestion-and-retrieval-oriented-processing.md"
+      ],
+      "interview": [
+        "interview/RET/RET-02-document-ingestion-and-retrieval-oriented-processing.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-03",
+      "domain": "RET",
+      "title": "RET-03 \u2014 Chunking and Document Structure",
+      "path": "docs/04-RET/RET-03-Chunking-and-Document-Structure",
+      "lessons": [
+        "01-Retrieval-Granularity-and-Chunking-Objectives.md",
+        "02-Chunking-Strategies-and-Boundaries.md",
+        "03-Structure-Context-Preservation-and-Chunk-Comparison.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-03-chunking-and-document-structure.md"
+      ],
+      "interview": [
+        "interview/RET/RET-03-chunking-and-document-structure.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-04",
+      "domain": "RET",
+      "title": "RET-04 \u2014 Retrieval Representations and Indexing",
+      "path": "docs/04-RET/RET-04-Retrieval-Representations-and-Indexing",
+      "lessons": [
+        "01-Searchable-Representations-and-Index-Structures.md",
+        "02-Index-Lifecycle-Freshness-and-Consistency.md",
+        "03-Index-Design-and-Engineering-Trade-offs.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-04-retrieval-representations-and-indexing.md"
+      ],
+      "interview": [
+        "interview/RET/RET-04-retrieval-representations-and-indexing.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-05",
+      "domain": "RET",
+      "title": "RET-05 \u2014 Lexical Retrieval and Sparse Search",
+      "path": "docs/04-RET/RET-05-Lexical-Retrieval-and-Sparse-Search",
+      "lessons": [
+        "01-Term-Matching-and-Inverted-Indexes.md",
+        "02-Sparse-Scoring-and-BM25-Behavior.md",
+        "03-Lexical-Use-Cases-Failure-Modes-and-Tuning.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-05-lexical-retrieval-and-sparse-search.md"
+      ],
+      "interview": [
+        "interview/RET/RET-05-lexical-retrieval-and-sparse-search.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-06",
+      "domain": "RET",
+      "title": "RET-06 \u2014 Dense Retrieval and Vector Search",
+      "path": "docs/04-RET/RET-06-Dense-Retrieval-and-Vector-Search",
+      "lessons": [
+        "01-Dense-Retrieval-and-Embedding-Compatibility.md",
+        "02-Exact-Search-Approximate-Search-and-ANN.md",
+        "03-Vector-Search-Tuning-and-Dense-Retrieval-Diagnostics.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-06-dense-retrieval.md"
+      ],
+      "interview": [
+        "interview/RET/dense-retrieval-and-rag-retrieval.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-07",
+      "domain": "RET",
+      "title": "RET-07 \u2014 Query Processing and Metadata Constraints",
+      "path": "docs/04-RET/RET-07-Query-Processing-and-Metadata-Constraints",
+      "lessons": [
+        "01-Query-Normalization-Rewriting-and-Expansion.md",
+        "02-Metadata-Filters-and-Structured-Constraints.md",
+        "03-Filter-Execution-Empty-Results-and-Query-Diagnostics.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-07-query-processing-and-metadata-constraints.md"
+      ],
+      "interview": [
+        "interview/RET/RET-07-query-processing-and-metadata-constraints.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-08",
+      "domain": "RET",
+      "title": "RET-08 \u2014 Hybrid Retrieval and Candidate Generation",
+      "path": "docs/04-RET/RET-08-Hybrid-Retrieval-and-Candidate-Generation",
+      "lessons": [
+        "01-Candidate-Generation-and-Retriever-Complementarity.md",
+        "02-Retrieval-Fusion-and-Candidate-Combination.md",
+        "03-Candidate-Depth-Deduplication-and-Coverage.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-08-hybrid-retrieval-and-candidate-generation.md"
+      ],
+      "interview": [
+        "interview/RET/RET-08-hybrid-retrieval-and-candidate-generation.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-09",
+      "domain": "RET",
+      "title": "RET-09 \u2014 Ranking, Reranking, and Relevance Optimization",
+      "path": "docs/04-RET/RET-09-Ranking-Reranking-and-Relevance-Optimization",
+      "lessons": [
+        "01-Candidate-Scores-and-Relevance-Ordering.md",
+        "02-Reranking-Strategies-and-Cross-Encoders.md",
+        "03-Top-K-Decisions-Ranking-Errors-and-Trade-offs.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-09-ranking-reranking-and-relevance-optimization.md"
+      ],
+      "interview": [
+        "interview/RET/RET-09-ranking-reranking-and-relevance-optimization.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-10",
+      "domain": "RET",
+      "title": "RET-10 \u2014 Retrieval Evaluation and Experimental Design",
+      "path": "docs/04-RET/RET-10-Retrieval-Evaluation-and-Experimental-Design",
+      "lessons": [
+        "01-Retrieval-Evaluation-Questions-and-Test-Queries.md",
+        "02-Relevance-Judgments-and-Retrieval-Metrics.md",
+        "03-Baselines-Controlled-Experiments-and-Ablations.md",
+        "04-Reproducible-Retrieval-Benchmark-and-Report.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-10-retrieval-evaluation-and-experimental-design.md"
+      ],
+      "interview": [
+        "interview/RET/RET-10-retrieval-evaluation-and-experimental-design.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-11",
+      "domain": "RET",
+      "title": "RET-11 \u2014 Retrieval Diagnostics and Optimization",
+      "path": "docs/04-RET/RET-11-Retrieval-Diagnostics-and-Optimization",
+      "lessons": [
+        "01-Retrieval-Failure-Taxonomy-and-Triage.md",
+        "02-Layered-Diagnostics-and-Root-Cause-Analysis.md",
+        "03-Targeted-Optimization-and-Regression-Validation.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-11-retrieval-diagnostics-and-optimization.md"
+      ],
+      "interview": [
+        "interview/RET/RET-11-retrieval-diagnostics-and-optimization.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "RET-12",
+      "domain": "RET",
+      "title": "RET-12 \u2014 End-to-End Retrieval Integration and Application Lab",
+      "path": "docs/04-RET/RET-12-End-to-End-Retrieval-Integration-and-Application-Lab",
+      "lessons": [
+        "01-End-to-End-Retrieval-Architecture-and-Acceptance-Criteria.md",
+        "02-Implementing-the-Retrieval-Pipeline.md",
+        "03-Evidence-Packaging-and-Downstream-Integration.md",
+        "04-End-to-End-Evaluation-and-Design-Review.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/RET/RET-12-end-to-end-retrieval-integration-and-application-lab.md"
+      ],
+      "interview": [
+        "interview/RET/RET-12-end-to-end-retrieval-integration-and-application-lab.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-01",
+      "domain": "AGT",
+      "title": "AGT-01 \u2014 Agent Systems Foundations",
+      "path": "docs/05-AGT/AGT-01-Agent-Systems-Foundations",
+      "lessons": [
+        "01-Agent-Definition-and-System-Boundaries.md",
+        "02-Agent-vs-LLM-Applications-Workflows-and-RAG-Systems.md",
+        "03-Agent-Architecture-and-System-Composition.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-01-agent-systems-foundations.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-01-agent-systems-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-02",
+      "domain": "AGT",
+      "title": "AGT-02 \u2014 Agent Runtime, Loops & Bounded Autonomy",
+      "path": "docs/05-AGT/AGT-02-Agent-Runtime-Loops-and-Bounded-Autonomy",
+      "lessons": [
+        "01-Agent-Runtime-Harness-and-Execution-Loop.md",
+        "02-Agent-Decision-Action-Observation-and-Continuation.md",
+        "03-Termination-Policies-and-Bounded-Autonomy.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-02-03-runtime-and-tools.md",
+        "cheatsheets/AGT/AGT-02-agent-runtime-loops-and-bounded-autonomy.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-02-agent-runtime-loops-and-bounded-autonomy.md",
+        "interview/AGT/agent-runtime-and-tool-execution.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-03",
+      "domain": "AGT",
+      "title": "AGT-03 \u2014 Tools & Action Execution",
+      "path": "docs/05-AGT/AGT-03-Tools-and-Action-Execution",
+      "lessons": [
+        "01-Tool-Definitions-Contracts-and-Capability-Boundaries.md",
+        "02-Tool-Selection-Routing-and-Execution.md",
+        "03-Tool-Failures-Side-Effects-Idempotency-and-Invocation-Boundaries.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-03-tools-and-action-execution.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-03-tools-and-action-execution.md",
+        "interview/AGT/agent-runtime-and-tool-execution.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-04",
+      "domain": "AGT",
+      "title": "AGT-04 \u2014 State, Context & Memory",
+      "path": "docs/05-AGT/AGT-04-State-Context-and-Memory",
+      "lessons": [
+        "01-Agent-State-Context-and-Lifecycle.md",
+        "02-Context-Engineering-and-Execution-Context-Management.md",
+        "03-Agent-Memory-Retention-Retrieval-and-Lifecycle.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-04-state-context-and-memory.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-04-state-context-and-memory.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-05",
+      "domain": "AGT",
+      "title": "AGT-05 \u2014 Planning & Adaptive Execution",
+      "path": "docs/05-AGT/AGT-05-Planning-and-Adaptive-Execution",
+      "lessons": [
+        "01-Task-Decomposition-and-Agent-Planning.md",
+        "02-Plan-Execution-Replanning-and-Adaptation.md",
+        "03-Verification-Critique-and-Plan-Quality.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-05-planning-and-adaptive-execution.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-05-planning-and-adaptive-execution.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-06",
+      "domain": "AGT",
+      "title": "AGT-06 \u2014 Workflow Orchestration & Durable Execution",
+      "path": "docs/05-AGT/AGT-06-Workflow-Orchestration-and-Durable-Execution",
+      "lessons": [
+        "01-Workflow-Patterns-Branches-Loops-and-Parallelism.md",
+        "02-State-Transitions-Checkpoints-and-Durable-Execution.md",
+        "03-Async-Long-Running-Execution-Continuity-and-Compensation.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-06-workflow-orchestration-and-durable-execution.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-06-workflow-orchestration-and-durable-execution.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-07",
+      "domain": "AGT",
+      "title": "AGT-07 \u2014 Human Control & Approval",
+      "path": "docs/05-AGT/AGT-07-Human-Control-and-Approval",
+      "lessons": [
+        "01-Human-in-the-Loop-and-Intervention-Patterns.md",
+        "02-Approval-Boundaries-Escalation-and-High-Risk-Actions.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-07-human-control-and-approval.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-07-human-control-and-approval.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-08",
+      "domain": "AGT",
+      "title": "AGT-08 \u2014 Agent Interfaces & Protocols",
+      "path": "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols",
+      "lessons": [
+        "01-Agent-Capability-Interfaces-and-Interoperability.md",
+        "02-Model-Context-Protocol-MCP-and-Tool-Interoperability.md",
+        "03-Agent-to-Agent-Interoperability-and-A2A.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-08-agent-interfaces-and-protocols.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-08-agent-interfaces-and-protocols.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-09",
+      "domain": "AGT",
+      "title": "AGT-09 \u2014 Multi-Agent Systems",
+      "path": "docs/05-AGT/AGT-09-Multi-Agent-Systems",
+      "lessons": [
+        "01-Single-Agent-vs-Multi-Agent-Architecture.md",
+        "02-Delegation-Supervision-and-Agent-Coordination.md",
+        "03-Multi-Agent-State-Communication-Failure-and-Termination.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-09-multi-agent-systems.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-09-multi-agent-systems.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-10",
+      "domain": "AGT",
+      "title": "AGT-10 \u2014 Agent Evaluation & Behavioral Testing",
+      "path": "docs/05-AGT/AGT-10-Agent-Evaluation-and-Behavioral-Testing",
+      "lessons": [
+        "01-Agent-Task-Success-and-Behavioral-Evaluation.md",
+        "02-Trajectory-Tool-Planning-and-State-Evaluation.md",
+        "03-Agent-Evaluation-Sets-Metrics-and-Regression-Testing.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-10-agent-evaluation-and-behavioral-testing.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-10-agent-evaluation-and-behavioral-testing.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-11",
+      "domain": "AGT",
+      "title": "AGT-11 \u2014 Agent Reliability & Safety",
+      "path": "docs/05-AGT/AGT-11-Agent-Reliability-and-Safety",
+      "lessons": [
+        "01-Agent-Failure-Modes-and-Recovery-Strategies.md",
+        "02-Execution-and-State-Safety.md",
+        "03-Agent-Safety-Excessive-Agency-and-Tool-Boundaries.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-11-agent-reliability-and-safety.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-11-agent-reliability-and-safety.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "AGT-12",
+      "domain": "AGT",
+      "title": "AGT-12 \u2014 Agent Architecture & Design Review",
+      "path": "docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review",
+      "lessons": [
+        "01-Agent-Architecture-Selection-and-Trade-offs.md",
+        "02-End-to-End-Agent-System-Design.md",
+        "03-Agent-Design-Review-and-Architecture-Validation.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/AGT/AGT-12-agent-architecture-and-design-review.md"
+      ],
+      "interview": [
+        "interview/AGT/AGT-12-agent-architecture-and-design-review.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-01",
+      "domain": "PROD",
+      "title": "PROD-01 \u2014 Production AI System Foundations",
+      "path": "docs/06-PROD/PROD-01-Production-AI-System-Foundations",
+      "lessons": [
+        "01-Production-AI-Problem-and-Production-Boundaries.md",
+        "02-Production-AI-System-Architecture-and-Service-Boundaries.md",
+        "03-Production-Workload-Characteristics-and-Trade-offs.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-01-production-ai-system-foundations.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-01-production-ai-system-foundations.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-02",
+      "domain": "PROD",
+      "title": "PROD-02 \u2014 AI Application Packaging and Runtime",
+      "path": "docs/06-PROD/PROD-02-AI-Application-Packaging-and-Runtime",
+      "lessons": [
+        "01-AI-Application-Packaging-and-Reproducibility.md",
+        "02-Containers-Configuration-and-Runtime-Contracts.md",
+        "03-Production-Artifacts-Dependencies-and-Environment-Configuration.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-02-ai-application-packaging-and-runtime.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-02-ai-application-packaging-and-runtime.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-03",
+      "domain": "PROD",
+      "title": "PROD-03 \u2014 Production Model and AI Serving",
+      "path": "docs/06-PROD/PROD-03-Production-Model-and-AI-Serving",
+      "lessons": [
+        "01-Production-Inference-and-Model-Serving.md",
+        "02-Concurrency-Queues-Batching-and-Streaming.md",
+        "03-Model-Routing-and-Serving-Architecture.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-03-production-model-and-ai-serving.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-03-production-model-and-ai-serving.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-04",
+      "domain": "PROD",
+      "title": "PROD-04 \u2014 Deployment and Release Engineering",
+      "path": "docs/06-PROD/PROD-04-Deployment-and-Release-Engineering",
+      "lessons": [
+        "01-AI-CI-CD-Infrastructure-Provisioning-and-Artifact-Promotion.md",
+        "02-Deployment-Strategies-and-Progressive-Delivery.md",
+        "03-Release-Gates-Rollback-and-Change-Safety.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-04-deployment-and-release-engineering.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-04-deployment-and-release-engineering.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-05",
+      "domain": "PROD",
+      "title": "PROD-05 \u2014 AI Observability and Telemetry",
+      "path": "docs/06-PROD/PROD-05-AI-Observability-and-Telemetry",
+      "lessons": [
+        "01-Production-AI-Observability-and-Telemetry.md",
+        "02-Logs-Metrics-Traces-and-AI-Specific-Signals.md",
+        "03-AI-Observability-Architecture-and-Signal-Design.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-05-ai-observability-and-telemetry.md"
+      ],
+      "interview": [
+        "interview/PROD/ai-observability-and-telemetry.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-06",
+      "domain": "PROD",
+      "title": "PROD-06 \u2014 Production AI Reliability",
+      "path": "docs/06-PROD/PROD-06-Production-AI-Reliability",
+      "lessons": [
+        "01-AI-Service-Reliability-SLIs-SLOs-and-Error-Budgets.md",
+        "02-Failure-Isolation-Timeouts-Retries-and-Backpressure.md",
+        "03-Graceful-Degradation-Fallbacks-and-Dependency-Failure.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-06-production-ai-reliability.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-06-production-ai-reliability.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-07",
+      "domain": "PROD",
+      "title": "PROD-07 \u2014 Scaling and Capacity Engineering",
+      "path": "docs/06-PROD/PROD-07-Scaling-and-Capacity-Engineering",
+      "lessons": [
+        "01-AI-Capacity-Planning-and-Scaling-Models.md",
+        "02-Autoscaling-Capacity-Concurrency-Queues-and-GPU-Resources.md",
+        "03-Load-Testing-Burst-Traffic-and-Scaling-Failure.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-07-scaling-and-capacity-engineering.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-07-scaling-and-capacity-engineering.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-08",
+      "domain": "PROD",
+      "title": "PROD-08 \u2014 AI Performance, Optimization and Cost",
+      "path": "docs/06-PROD/PROD-08-AI-Performance-Optimization-and-Cost",
+      "lessons": [
+        "01-AI-Latency-Throughput-and-Performance-Analysis.md",
+        "02-Inference-Optimization-and-Resource-Efficiency.md",
+        "03-Performance-Benchmarking-and-Cost-Performance-Trade-offs.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-08-ai-performance-optimization-and-cost.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-08-ai-performance-optimization-and-cost.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-09",
+      "domain": "PROD",
+      "title": "PROD-09 \u2014 Production AI Security",
+      "path": "docs/06-PROD/PROD-09-Production-AI-Security",
+      "lessons": [
+        "01-Production-AI-Identity-Secrets-and-Access-Control.md",
+        "02-AI-Application-Container-and-Supply-Chain-Security.md",
+        "03-AI-Specific-Production-Threats-and-Protection.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-09-production-ai-security.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-09-production-ai-security.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-10",
+      "domain": "PROD",
+      "title": "PROD-10 \u2014 AI Operations and Incident Management",
+      "path": "docs/06-PROD/PROD-10-AI-Operations-and-Incident-Management",
+      "lessons": [
+        "01-AI-Production-Operations-and-On-Call-Readiness.md",
+        "02-AI-Incident-Detection-Diagnosis-Recovery-and-Disaster-Readiness.md",
+        "03-Runbooks-Postmortems-and-Operational-Learning.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-10-ai-operations-and-incident-management.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-10-ai-operations-and-incident-management.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-11",
+      "domain": "PROD",
+      "title": "PROD-11 \u2014 AI Lifecycle, Evaluation and Continuous Improvement",
+      "path": "docs/06-PROD/PROD-11-AI-Lifecycle-Evaluation-and-Continuous-Improvement",
+      "lessons": [
+        "01-AI-Model-Application-and-Configuration-Lifecycle.md",
+        "02-Production-Evaluation-Drift-and-Quality-Signals.md",
+        "03-Evaluation-Gates-Continuous-Improvement-and-Safe-Change.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-11-ai-lifecycle-evaluation-and-continuous-improvement.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-11-ai-lifecycle-evaluation-and-continuous-improvement.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "PROD-12",
+      "domain": "PROD",
+      "title": "PROD-12 \u2014 Production Readiness and Architecture Review",
+      "path": "docs/06-PROD/PROD-12-Production-Readiness-and-Architecture-Review",
+      "lessons": [
+        "01-Production-Readiness-and-Architecture-Review.md",
+        "02-Production-Trade-offs-and-Operational-Design.md",
+        "03-End-to-End-Production-System-Validation.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/PROD/PROD-12-production-readiness-and-architecture-review.md"
+      ],
+      "interview": [
+        "interview/PROD/PROD-12-production-readiness-and-architecture-review.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-01",
+      "domain": "ENT",
+      "title": "ENT-01 \u2014 Enterprise AI Capability Architecture and Operating Models",
+      "path": "docs/07-ENT/ENT-01-Enterprise-AI-Capability-Architecture-and-Operating-Models",
+      "lessons": [
+        "01-Enterprise-AI-Capabilities-and-Architectural-Boundaries.md",
+        "02-Centralized-Federated-and-Hybrid-AI-Operating-Models.md",
+        "03-Enterprise-AI-Architecture-Principles-Boundaries-and-Decisions.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-01-enterprise-ai-capability-architecture-and-operating-models.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-01-enterprise-ai-capability-architecture-and-operating-models.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-02",
+      "domain": "ENT",
+      "title": "ENT-02 \u2014 Enterprise AI Governance, Accountability and Lifecycle Control",
+      "path": "docs/07-ENT/ENT-02-Enterprise-AI-Governance-Accountability-and-Lifecycle-Control",
+      "lessons": [
+        "01-AI-Governance-Accountability-and-Decision-Rights.md",
+        "02-Governance-Operating-Models-and-Control-Mechanisms.md",
+        "03-AI-Lifecycle-Governance-and-Material-Change-Control.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-02-enterprise-ai-governance-accountability-and-lifecycle-control.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-02-enterprise-ai-governance-accountability-and-lifecycle-control.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-03",
+      "domain": "ENT",
+      "title": "ENT-03 \u2014 Enterprise AI Risk, Impact, Oversight and Assurance",
+      "path": "docs/07-ENT/ENT-03-Enterprise-AI-Risk-Impact-Oversight-and-Assurance",
+      "lessons": [
+        "01-AI-Risk-and-Impact-Assessment.md",
+        "02-AI-Oversight-Human-Control-and-Assurance.md",
+        "03-AI-Risk-Treatment-Assurance-and-Continuous-Reassessment.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-03-enterprise-ai-risk-impact-oversight-and-assurance.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-03-enterprise-ai-risk-impact-oversight-and-assurance.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-04",
+      "domain": "ENT",
+      "title": "ENT-04 \u2014 Enterprise AI Security, Privacy and Access Governance",
+      "path": "docs/07-ENT/ENT-04-Enterprise-AI-Security-Privacy-and-Access-Governance",
+      "lessons": [
+        "01-AI-Security-Privacy-and-Access-Governance.md",
+        "02-Identity-Authorization-and-AI-Access-Boundaries.md",
+        "03-AI-Security-Privacy-Controls-and-Governance-Integration.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-04-enterprise-ai-security-privacy-and-access-governance.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-04-enterprise-ai-security-privacy-and-access-governance.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-05",
+      "domain": "ENT",
+      "title": "ENT-05 \u2014 Enterprise AI Data Governance and Information Control",
+      "path": "docs/07-ENT/ENT-05-Enterprise-AI-Data-Governance-and-Information-Control",
+      "lessons": [
+        "01-AI-Data-Ownership-Stewardship-and-Classification.md",
+        "02-AI-Data-Provenance-Lineage-Quality-and-Trust.md",
+        "03-AI-Data-Usage-Retention-and-Information-Handling-Constraints.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-05-enterprise-ai-data-governance-and-information-control.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-05-enterprise-ai-data-governance-and-information-control.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-06",
+      "domain": "ENT",
+      "title": "ENT-06 \u2014 Enterprise AI Integration and Platform Architecture",
+      "path": "docs/07-ENT/ENT-06-Enterprise-AI-Integration-and-Platform-Architecture",
+      "lessons": [
+        "01-Enterprise-AI-Integration-Patterns-and-System-Boundaries.md",
+        "02-AI-Platforms-Shared-Services-Gateways-and-Control-Planes.md",
+        "03-AI-Interoperability-Identity-Propagation-and-Enterprise-Interfaces.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-06-enterprise-ai-integration-and-platform-architecture.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-06-enterprise-ai-integration-and-platform-architecture.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-07",
+      "domain": "ENT",
+      "title": "ENT-07 \u2014 Model, Provider and Vendor Strategy",
+      "path": "docs/07-ENT/ENT-07-Model-Provider-and-Vendor-Strategy",
+      "lessons": [
+        "01-Enterprise-Model-and-Provider-Selection-Strategy.md",
+        "02-Provider-Diversification-Portability-and-Vendor-Lock-In.md",
+        "03-AI-Vendor-Risk-Procurement-and-Exit-Strategy.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-07-model-provider-and-vendor-strategy.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-07-model-provider-and-vendor-strategy.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-08",
+      "domain": "ENT",
+      "title": "ENT-08 \u2014 AI Economics, FinOps and Portfolio Governance",
+      "path": "docs/07-ENT/ENT-08-AI-Economics-FinOps-and-Portfolio-Governance",
+      "lessons": [
+        "01-AI-Cost-Models-FinOps-and-Unit-Economics.md",
+        "02-AI-Portfolio-Intake-Prioritization-Funding-and-Value.md",
+        "03-AI-Portfolio-Governance-Optimization-and-Sunset-Decisions.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-08-ai-economics-finops-and-portfolio-governance.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-08-ai-economics-finops-and-portfolio-governance.md"
+      ],
+      "status": "COMPLETE"
+    },
+    {
+      "id": "ENT-09",
+      "domain": "ENT",
+      "title": "ENT-09 \u2014 AI Criticality, Resilience and Dependency Governance",
+      "path": "docs/07-ENT/ENT-09-AI-Criticality-Resilience-and-Dependency-Governance",
+      "lessons": [
+        "01-AI-Criticality-Dependency-Mapping-and-Concentration-Risk.md",
+        "02-AI-Continuity-Degraded-Modes-and-Recovery-Requirements.md",
+        "03-Enterprise-AI-Resilience-and-Dependency-Governance.md"
+      ],
+      "cheatsheet": [
+        "cheatsheets/ENT/ENT-09-ai-criticality-resilience-and-dependency-governance.md"
+      ],
+      "interview": [
+        "interview/ENT/ENT-09-ai-criticality-resilience-and-dependency-governance.md"
+      ],
+      "status": "COMPLETE"
+    }
+  ]
+}

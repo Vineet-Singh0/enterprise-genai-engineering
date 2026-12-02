@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import PracticeModeRail from '../../../components/PracticeModeRail.astro';
+import ProgressMarks from '../../../components/ProgressMarks.astro';
+import { getPracticeLayer } from '../../../lib/interview-readiness/scan';
+import { practiceTitleParts } from '../../../lib/interview-readiness/title';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../../../lib/interview-readiness/types';
+import { getBase } from '../../../lib/base';
+
+const base = getBase();
+const layer = getPracticeLayer('labs');
+if (!layer) throw new Error('Labs layer missing');
+const artifacts = layer.artifacts ?? [];
+const accent = PRACTICE_LAYER_META.labs.accent;
+const uiLabel = practiceUiLabel('labs');
+const blurb = PRACTICE_LAYER_META.labs.description;
+
+const coreLabs = artifacts.filter((a) => a.summary !== 'optional_labs');
+const optionalLabs = artifacts.filter((a) => a.summary === 'optional_labs');
+---
+<BaseLayout title="Labs" description={blurb}>
+  <main class="shell practice-shell" style={`--practice-accent:${accent}`}>
+    <section class="hero-panel practice-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { href: `${base}practice/`, label: 'Practice' },
+          { label: 'Labs' },
+        ]}
+      />
+      <div class="kicker">{uiLabel}</div>
+      <h1>Labs</h1>
+      <p>{blurb}</p>
+      <p class="muted practice-hero-meta">
+        {artifacts.length} labs
+        {optionalLabs.length > 0
+          ? ` · ${coreLabs.length} core · ${optionalLabs.length} optional`
+          : ''}
+      </p>
+      <PracticeModeRail current="labs" />
+    </section>
+
+    <section class="practice-track" aria-label="Core labs">
+      <h2>Core labs</h2>
+      <div class="practice-item-list">
+        {coreLabs.map((item) => {
+          const parts = practiceTitleParts(item.title, item.id);
+          return (
+            <a
+              class="card practice-item-card"
+              href={`${base.replace(/\/$/, '')}${item.href}/`}
+              data-progress-href={item.href}
+            >
+              <span class="progress-mark" aria-hidden="true"></span>
+              <div class="practice-item-body">
+                <span class="kicker">{parts.code || item.id}</span>
+                <strong>{parts.label}</strong>
+                {item.domains?.length ? (
+                  <span class="muted practice-item-meta">{item.domains.join(' · ')}</span>
+                ) : null}
+                {item.difficulty ? (
+                  <span class="badge practice-item-badge">{item.difficulty}</span>
+                ) : null}
+                <span class="muted practice-item-status" data-progress-label hidden></span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    {optionalLabs.length > 0 && (
+      <section class="practice-track" aria-label="Optional labs">
+        <h2>Optional labs</h2>
+        <div class="practice-item-list">
+          {optionalLabs.map((item) => {
+            const parts = practiceTitleParts(item.title, item.id);
+            return (
+              <a
+                class="card practice-item-card"
+                href={`${base.replace(/\/$/, '')}${item.href}/`}
+                data-progress-href={item.href}
+              >
+                <span class="progress-mark" aria-hidden="true"></span>
+                <div class="practice-item-body">
+                  <span class="kicker">{parts.code || item.id}</span>
+                  <strong>{parts.label}</strong>
+                  {item.domains?.length ? (
+                    <span class="muted practice-item-meta">{item.domains.join(' · ')}</span>
+                  ) : null}
+                  {item.difficulty ? (
+                    <span class="badge practice-item-badge">{item.difficulty}</span>
+                  ) : null}
+                  <span class="muted practice-item-status" data-progress-label hidden></span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </main>
+  <ProgressMarks />
+</BaseLayout>

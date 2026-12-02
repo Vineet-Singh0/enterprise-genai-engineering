@@ -1,0 +1,38 @@
+---
+import PracticeReader from '../../../../components/PracticeReader.astro';
+import {
+  getPracticeDomain,
+  getPracticeLayer,
+  readIrSource,
+} from '../../../../lib/interview-readiness/scan';
+import { getBase } from '../../../../lib/base';
+
+export function getStaticPaths() {
+  return (getPracticeLayer('cheatsheets')?.domains ?? []).flatMap((d) =>
+    d.artifacts.map((art) => ({
+      params: { domain: d.slug, slug: art.slug },
+    })),
+  );
+}
+
+const { domain: domainSlug, slug } = Astro.params;
+const domain = getPracticeDomain('cheatsheets', domainSlug!);
+const artifact = domain?.artifacts.find((a) => a.slug === slug);
+if (!domain || !artifact) throw new Error('Cheatsheet not found');
+
+const base = getBase();
+const source = readIrSource(artifact.relativePath);
+---
+<PracticeReader
+  artifact={artifact}
+  source={source}
+  siblings={domain.artifacts}
+  sidebarTitle={domain.name}
+  crumbs={[
+    { href: base, label: 'Home' },
+    { href: `${base}practice/`, label: 'Practice' },
+    { href: `${base}practice/cheatsheets/`, label: 'Cheatsheets' },
+    { href: `${base.replace(/\/$/, '')}${domain.href}/`, label: domain.name },
+    { label: artifact.title },
+  ]}
+/>

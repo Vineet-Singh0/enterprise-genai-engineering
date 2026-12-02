@@ -1,0 +1,2 @@
+# stdlib baseline; optional pytest
+# Optional real LLM judge adapter is out of default path.

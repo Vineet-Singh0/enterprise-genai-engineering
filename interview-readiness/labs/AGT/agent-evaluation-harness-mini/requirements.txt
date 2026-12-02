@@ -1,0 +1,3 @@
+# Baseline lab uses Python stdlib only.
+# Optional: pytest>=7.0,<9
+# Do not require RAGAS/DeepEval/LangSmith for the core harness.

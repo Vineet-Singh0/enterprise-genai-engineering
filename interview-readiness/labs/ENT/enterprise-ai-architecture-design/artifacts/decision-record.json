@@ -1,0 +1,118 @@
+{
+  "requirements": [
+    "HR/policy Q&A with citations",
+    "Ticket open/update via tools",
+    "Support email drafts",
+    "Human approval for refunds > $500 and access changes",
+    "Audit trail for high-risk actions",
+    "Integrate SSO/IdP and SIEM",
+    "Stay within $40k/month inference+platform budget"
+  ],
+  "non_goals": [
+    "Fully autonomous refund execution without approval",
+    "Training a proprietary foundation model",
+    "Replacing the system of record for HR/customer data"
+  ],
+  "capability_boundaries": {
+    "owned_by_platform": [
+      "AI gateway",
+      "model routing",
+      "shared eval harness hooks",
+      "central logging/SIEM shipping",
+      "secret management"
+    ],
+    "owned_by_business": [
+      "HR prompt packs",
+      "support playbooks",
+      "ticket workflow rules",
+      "approval routing matrices"
+    ]
+  },
+  "architecture": {
+    "components": [
+      "client apps",
+      "AI gateway",
+      "RAG service",
+      "agent/tool runtime",
+      "approval service",
+      "ticket connector",
+      "IdP",
+      "SIEM"
+    ],
+    "trust_boundaries": [
+      "untrusted retrieved content vs system instructions",
+      "tool side effects behind approval",
+      "PII redaction before third-party provider logs"
+    ]
+  },
+  "operating_model": {
+    "decision_rights": [
+      "Platform sets gateway/provider standards",
+      "Business units own use-case prompts and acceptance criteria",
+      "Security owns high-risk action policy",
+      "Risk/compliance owns audit retention"
+    ]
+  },
+  "security_privacy": {
+    "controls": [
+      "SSO-required access",
+      "tool allowlists",
+      "approval before high-risk side effects",
+      "prompt-injection scanning on retrieved text",
+      "provider data-processing agreements"
+    ]
+  },
+  "data_governance": {
+    "systems_of_record": ["HRIS", "CRM", "ITSM"],
+    "retention": "Assistant logs 90 days; approval audits 2 years; no training on customer raw PII by default"
+  },
+  "model_provider_strategy": {
+    "primary": "Provider A for general assist",
+    "fallback": "Provider B for failover",
+    "exit_plan": "Prompt/tool contracts stable behind gateway; dual-run eval suite; 30-day cutover drill quarterly"
+  },
+  "integration": {
+    "idp": "Corporate SSO",
+    "ticket_system": "ITSM connector via MCP/tool gateway",
+    "gateway": "Shared AI gateway owned by platform"
+  },
+  "reliability": {
+    "tiers": [
+      {"capability": "ticket triage", "target": "99.9%"},
+      {"capability": "email draft", "target": "best-effort"},
+      {"capability": "HR Q&A", "target": "99.5%"}
+    ]
+  },
+  "economics": {
+    "monthly_budget_usd": 40000,
+    "cost_drivers": ["token volume", "RAG index refresh", "dual-provider standby", "eval runs"]
+  },
+  "trade_offs": [
+    {
+      "decision": "multi-provider vs single cheap provider",
+      "options": ["single provider", "multi-provider via gateway"],
+      "choice": "multi-provider via gateway",
+      "rationale": "Legal exit requirement outweighs marginal unit-cost savings"
+    },
+    {
+      "decision": "autonomy level for refunds",
+      "options": ["auto-send", "draft+approve"],
+      "choice": "draft+approve for >$500",
+      "rationale": "Side effects require human control; aligns with approval-before-action"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "retrieved content injection driving unsafe tool calls",
+      "mitigation": "guardrails + allowlisted tools + approval gates"
+    },
+    {
+      "risk": "provider lock-in",
+      "mitigation": "gateway abstraction + exit drills"
+    }
+  ],
+  "residual_risks": [
+    "Human approvers may rubber-stamp under load",
+    "Eval suite may lag new business prompts"
+  ]
+}

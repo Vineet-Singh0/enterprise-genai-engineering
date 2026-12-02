@@ -1,0 +1,482 @@
+version: 2
+curated: true
+status: lab-layer-frozen
+ownership_rule: >
+  Labs APPLY concepts from canonical docs/ lessons. They must not become a second
+  canonical teaching location. Primary lessons are exercised; supporting lessons are
+  used; reference_only lessons may be linked but not re-taught.
+cross_domain_guidance:
+  - Prefer capability clusters over one-lab-per-chapter.
+  - One canonical lab may span multiple domains; do not duplicate under each domain.
+  - Framework-free baseline before optional framework extensions.
+  - Prefer mock/deterministic execution modes when providers/APIs are involved.
+selection_rule: >
+  Optimize for interview value, engineering capability, cross-domain integration,
+  reproducibility, failure diagnosis, trade-off reasoning, and production judgment —
+  not lab count or tool fashion.
+generation_phases:
+  - id: phase-1
+    labs: [LAB-01, LAB-02]
+    rationale: Strongest existing curriculum + seed (RAG mini); retrieval eval closes measurement loop.
+  - id: phase-2
+    labs: [LAB-03, LAB-04]
+    rationale: Existing agent-runtime seed; MCP integrates AGT-08 protocol practice.
+  - id: phase-3
+    labs: [LAB-05, LAB-06]
+    rationale: Durable/approval + evaluation harness after runtime baseline exists.
+  - id: phase-4
+    labs: [LAB-07, LAB-08]
+    rationale: Production service + judge calibration for PROD/LLM interview depth.
+  - id: phase-5
+    labs: [LAB-12, LAB-13]
+    rationale: AIF diagnosis + ENT design complete seven-domain coverage without chapter spam.
+  - id: phase-6
+    labs: [LAB-09, LAB-10]
+    rationale: Optional role-specific labs.
+  - id: phase-7
+    labs: [LAB-11]
+    rationale: Platform-track packaging + CI eval gate (mock-first; Docker/K8s optional).
+
+existing_seeds:
+  - lab_id: LAB-01
+    path: interview-readiness/labs/RET-LLM/end-to-end-rag-mini/
+    status: implemented
+    note: Phase 1 implemented — mock dense RAG with chunking, citations, abstain paths.
+  - lab_id: LAB-02
+    path: interview-readiness/labs/RET/retrieval-evaluation-mini/
+    status: implemented
+    note: Phase 1 implemented — retrieval metrics, ablation, failure triage.
+  - lab_id: LAB-03
+    path: interview-readiness/labs/AGT/agent-runtime-tool-loop-mini/
+    status: implemented
+    note: Phase 2 implemented — bounded runtime, tool contracts, failure scenarios.
+  - lab_id: LAB-04
+    path: interview-readiness/labs/AGT/mcp-server-client-mini/
+    status: implemented
+    note: Phase 2 implemented — MCPServer + Client (mcp SDK v2).
+  - lab_id: LAB-05
+    path: interview-readiness/labs/AGT/stateful-approval-mini/
+    status: implemented
+    note: Phase 3 implemented — state/context/memory + approval checkpoint/resume.
+  - lab_id: LAB-06
+    path: interview-readiness/labs/AGT/agent-evaluation-harness-mini/
+    status: implemented
+    note: Phase 3 implemented — deterministic agent eval harness (~10 cases).
+  - lab_id: LAB-07
+    path: interview-readiness/labs/PROD/production-llm-service-mini/
+    status: implemented
+    note: Full pass — FastAPI serving + mock provider timeout/retry/stream.
+  - lab_id: LAB-08
+    path: interview-readiness/labs/LLM/llm-judge-calibration-mini/
+    status: implemented
+    note: Full pass — mock judge calibration / FP-FN analysis.
+  - lab_id: LAB-09
+    path: interview-readiness/labs/AGT/prompt-injection-guardrails-mini/
+    status: implemented
+    note: Full pass — defensive injection/guardrail scenarios (optional lab).
+  - lab_id: LAB-10
+    path: interview-readiness/labs/LLM/lora-finetuning-mini/
+    status: implemented
+    note: Full pass — CPU/stdlib educational LoRA simulation (optional lab).
+  - lab_id: LAB-12
+    path: interview-readiness/labs/AIF/ml-failure-analysis-mini/
+    status: implemented
+    note: Full pass — leakage/shift/threshold diagnosis.
+  - lab_id: LAB-13
+    path: interview-readiness/labs/ENT/enterprise-ai-architecture-design/
+    status: implemented
+    note: Full pass — ENT design scenario + rubric helper.
+  - lab_id: LAB-11
+    path: interview-readiness/labs/PROD/docker-k8s-ci-eval-gate/
+    status: implemented
+    note: Phase 7 — Dockerfile/k8s manifests + CI eval gate (mock-first).
+
+core_labs:
+  - lab_id: LAB-01
+    title: End-to-End RAG
+    status: implemented
+    type: build
+    domains: [RET, LLM, ENG, PROD]
+    capability_clusters:
+      - document ingestion and chunking application
+      - dense-mock retrieval application
+      - context packing for generation
+      - citations and failure attribution
+    canonical_lessons:
+      primary: [RET-06.01, RET-06.02, RET-06.03, RET-03.01, LLM-06.02]
+      supporting: [RET-02.01, RET-04.01, RET-09.01, LLM-06.01, ENG-02.01, PROD-05.01]
+      reference_only: [RET-08.01, RET-10.01, RET-10.02, RET-12.README, PROD-03.README]
+    prerequisites: [RET-06, LLM-06]
+    difficulty: intermediate
+    estimated_time: 3-5 hours
+    primary_interview_targets:
+      - locate retrieval vs context vs generation failure
+      - embedding compatibility diagnosis
+      - trade-offs in chunking and top-k
+    secondary_interview_targets:
+      - basic observability of pipeline stages
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/RET-LLM/end-to-end-rag-mini/
+
+  - lab_id: LAB-02
+    title: Retrieval Evaluation and Failure Analysis
+    status: implemented
+    type: evaluate
+    domains: [RET, LLM]
+    capability_clusters:
+      - judgment sets and retrieval metrics
+      - ablation and baseline comparison
+      - retrieval failure taxonomy and triage
+    canonical_lessons:
+      primary: [RET-10.01, RET-10.02, RET-10.03, RET-10.04, RET-11.01, RET-11.02]
+      supporting: [RET-05.01, RET-06.01, RET-08.01]
+      reference_only: [LLM-06.01, LLM-08.01, RET-11.03]
+    prerequisites: [RET-10, RET-06]
+    difficulty: intermediate
+    estimated_time: 2-4 hours
+    primary_interview_targets:
+      - interpret recall@k / MRR style results without metric worship
+      - classify retrieval vs generation blame
+      - design a minimal reproducible retrieval report
+    secondary_interview_targets:
+      - when to escalate to formal LLM evaluation (LLM-08)
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/RET/retrieval-evaluation-mini/
+
+  - lab_id: LAB-03
+    title: Agent Runtime and Tool Loop
+    status: implemented
+    type: build
+    domains: [AGT, LLM, ENG]
+    capability_clusters:
+      - bounded runtime harness
+      - tool registry and contracts
+      - decide-act-observe-continue
+      - termination and budgets
+    canonical_lessons:
+      primary: [AGT-02.01, AGT-02.02, AGT-02.03, AGT-03.01, AGT-03.02, AGT-03.03]
+      supporting: [AGT-01.01, ENG-08.01, LLM-05.06]
+      reference_only: [AGT-11.01, PROD-06.README]
+    prerequisites: [AGT-02, AGT-03]
+    difficulty: intermediate
+    estimated_time: 2-4 hours
+    primary_interview_targets:
+      - why budgets and termination matter
+      - tool contract vs free-form calling
+      - unknown-tool and no-progress failure handling
+    secondary_interview_targets:
+      - tool-call request (LLM-05) vs execution (AGT-03)
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/AGT/agent-runtime-tool-loop-mini/
+    note: Framework-free first; optional LangGraph extension only after baseline.
+
+  - lab_id: LAB-04
+    title: MCP Server and Client
+    status: implemented
+    type: integrate
+    domains: [AGT, ENG]
+    capability_clusters:
+      - capability exposure via protocol
+      - structured tool/resource interaction
+      - client-server error handling
+    canonical_lessons:
+      primary: [AGT-08.01, AGT-08.02, AGT-03.01]
+      supporting: [AGT-03.02, AGT-03.03, ENG-06.01]
+      reference_only: [AGT-08.03, AGT-09.README]
+    prerequisites: [AGT-08, AGT-03]
+    difficulty: intermediate
+    estimated_time: 3-5 hours
+    primary_interview_targets:
+      - protocol boundary vs ad-hoc tool wrappers
+      - capability discovery and contract errors
+    secondary_interview_targets:
+      - A2A vs MCP role distinction
+    frameworks: []
+    dependencies: [python>=3.10, mcp>=2.3,<3]
+    execution_modes: [mock]
+    project_story_candidate: false
+    seed_path: interview-readiness/labs/AGT/mcp-server-client-mini/
+    note: MCP Python SDK v2 (MCPServer + Client); verified against official docs before implementation.
+
+  - lab_id: LAB-05
+    title: Stateful Agent and Human Approval
+    status: implemented
+    type: build
+    domains: [AGT, LLM, PROD]
+    capability_clusters:
+      - state checkpoints and resume
+      - high-risk action approval gates
+      - durable continuation after interrupt
+    canonical_lessons:
+      primary: [AGT-04.01, AGT-04.02, AGT-06.02, AGT-06.03, AGT-07.01, AGT-07.02]
+      supporting: [AGT-02.01, PROD-06.01]
+      reference_only: [AGT-11.01, ENT-04.README]
+    prerequisites: [LAB-03, AGT-04, AGT-06, AGT-07]
+    difficulty: advanced
+    estimated_time: 4-6 hours
+    primary_interview_targets:
+      - checkpoint vs memory
+      - approval without enforcement is incomplete
+      - recovery strategy (AGT-11) vs compensation execution (AGT-06)
+    secondary_interview_targets:
+      - enterprise authz hand-off to ENT
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/AGT/stateful-approval-mini/
+
+  - lab_id: LAB-06
+    title: Agent Evaluation Harness
+    status: implemented
+    type: evaluate
+    domains: [AGT, LLM]
+    capability_clusters:
+      - trajectory capture
+      - tool-call correctness
+      - task success rubrics
+      - regression of agent behavior
+    canonical_lessons:
+      primary: [AGT-10.01, AGT-10.02, AGT-10.03]
+      supporting: [AGT-02.02, AGT-03.02, LLM-08.01]
+      reference_only: [PROD-11.02, RET-10.02]
+    prerequisites: [LAB-03, AGT-10]
+    difficulty: intermediate
+    estimated_time: 3-5 hours
+    primary_interview_targets:
+      - agent quality vs evaluation quality
+      - trajectory-level failure analysis
+    secondary_interview_targets:
+      - when LLM-as-judge is inappropriate
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/AGT/agent-evaluation-harness-mini/
+
+  - lab_id: LAB-07
+    title: Production LLM Service
+    status: implemented
+    type: design-and-build
+    domains: [PROD, LLM, ENG]
+    capability_clusters:
+      - request validation and serving surface
+      - streaming and timeouts/retries
+      - structured logging and basic traces
+      - latency/cost signal hooks
+    canonical_lessons:
+      primary: [PROD-03.01, PROD-03.02, PROD-05.01, PROD-05.02, PROD-06.01, LLM-05.07]
+      supporting: [PROD-02.01, PROD-02.02, ENG-06.01, ENG-08.01]
+      reference_only: [PROD-04.README, PROD-08.README, LLM-05.03]
+    prerequisites: [PROD-03, PROD-05, LLM-05]
+    difficulty: advanced
+    estimated_time: 4-8 hours
+    primary_interview_targets:
+      - serving vs generation ownership (PROD-03 vs LLM-05)
+      - observability evidence design under load
+      - timeout/retry behavior without silent amplification
+    secondary_interview_targets:
+      - release gates (PROD-04) as extension
+    frameworks: []
+    dependencies: [python>=3.10, fastapi>=0.115,<1, httpx>=0.27]
+    execution_modes: [mock, real-optional]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/PROD/production-llm-service-mini/
+
+  - lab_id: LAB-08
+    title: LLM-as-a-Judge Calibration
+    status: implemented
+    type: evaluate
+    domains: [LLM, AGT]
+    capability_clusters:
+      - rubric design
+      - judge vs human agreement
+      - bias / false positive-negative analysis
+    canonical_lessons:
+      primary: [LLM-08.04, LLM-08.05, LLM-08.08]
+      supporting: [LLM-08.01, LLM-08.02, AGT-10.01]
+      reference_only: [PROD-11.02, RET-10.02]
+    prerequisites: [LLM-08]
+    difficulty: intermediate
+    estimated_time: 2-4 hours
+    primary_interview_targets:
+      - judge reliability vs agent/task quality
+      - calibration and disagreement analysis
+    secondary_interview_targets:
+      - when not to use LLM-as-judge
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock, real-optional]
+    project_story_candidate: false
+    seed_path: interview-readiness/labs/LLM/llm-judge-calibration-mini/
+
+  - lab_id: LAB-12
+    title: ML Model Failure Analysis
+    status: implemented
+    type: debug
+    domains: [AIF, ENG]
+    capability_clusters:
+      - train/validation/test discipline
+      - generalization failure diagnosis
+      - representation and optimization failure cues
+    canonical_lessons:
+      primary: [AIF-03.01, AIF-03.03, AIF-03.04, AIF-04.04, AIF-04.06, AIF-05.01]
+      supporting: [AIF-01.07, ENG-08.01]
+      reference_only: [LLM-08.01, AIF-07.README]
+    prerequisites: [AIF-03, AIF-04]
+    difficulty: intermediate
+    estimated_time: 2-4 hours
+    primary_interview_targets:
+      - separate data/model/optimization failure hypotheses
+      - why metrics without splits mislead
+    secondary_interview_targets:
+      - hand-off to LLM evaluation when GenAI-specific
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: false
+    seed_path: interview-readiness/labs/AIF/ml-failure-analysis-mini/
+    note: Diagnosis/reasoning lab — not an algorithm encyclopedia.
+
+  - lab_id: LAB-13
+    title: Enterprise AI Architecture Design
+    status: implemented
+    type: design
+    domains: [ENT, LLM, RET, AGT, PROD]
+    capability_clusters:
+      - capability and operating-model boundaries
+      - control architecture vs infra control plane
+      - governance / security / data / resilience decision rights
+      - provider and criticality trade-offs
+    canonical_lessons:
+      primary: [ENT-01.01, ENT-01.02, ENT-02.01, ENT-06.01, ENT-06.02, ENT-09.01]
+      supporting: [ENT-03.01, ENT-04.01, ENT-05.01, ENT-07.01, ENT-08.01]
+      reference_only: [PROD-12.README, AGT-12.README, LLM-10.README, RET-12.README]
+    prerequisites: [ENT-01, ENT-02, ENT-06]
+    difficulty: advanced
+    estimated_time: 1.5-3 hours
+    primary_interview_targets:
+      - architecture ≠ governance
+      - risk ≠ criticality
+      - information authority ≠ platform integration
+    secondary_interview_targets:
+      - map lab systems (RAG/agent/prod) into enterprise control points
+    frameworks: []
+    dependencies: []
+    execution_modes: [design-scenario]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/ENT/enterprise-ai-architecture-design/
+    note: Scenario/architecture-review lab; not a runnable Python app.
+
+  - lab_id: LAB-11
+    title: Docker Kubernetes and CI Evaluation Gate
+    status: implemented
+    type: design-and-build
+    domains: [PROD, ENG]
+    capability_clusters:
+      - packaging and runtime contracts
+      - CI evaluation gates
+      - kubernetes/service release shape
+    canonical_lessons:
+      primary: [PROD-02.01, PROD-02.02, PROD-04.01, PROD-04.03, PROD-11.03]
+      supporting: [ENG-09.01, ENG-09.08, PROD-04.02, PROD-03.01]
+      reference_only: [PROD-05.01, PROD-03.README]
+    prerequisites: [LAB-07, PROD-02, PROD-04]
+    difficulty: advanced
+    estimated_time: 4-8 hours
+    primary_interview_targets:
+      - release gates vs ad-hoc deploy
+      - packaging reproducibility
+      - eval gate blocks promote on red metrics
+    secondary_interview_targets:
+      - readiness vs liveness
+    frameworks: []
+    dependencies: [python>=3.10, pyyaml]
+    execution_modes: [mock, docker-optional]
+    project_story_candidate: false
+    seed_path: interview-readiness/labs/PROD/docker-k8s-ci-eval-gate/
+    note: >
+      Mock-first platform lab — validate Dockerfile/k8s/CI artifacts and run eval gate
+      without requiring a live cluster. Optional docker build/apply for local tooling.
+
+optional_labs:
+  - lab_id: LAB-09
+    title: Prompt Injection and Agent Guardrails
+    status: implemented
+    type: evaluate
+    domains: [LLM, AGT, PROD]
+    capability_clusters:
+      - injection threat suites
+      - layered defenses
+      - agent tool-boundary residual risk
+    canonical_lessons:
+      primary: [PROD-09.03, AGT-11.03, LLM-07.04]
+      supporting: [LLM-07.06, AGT-07.02, PROD-09.01]
+      reference_only: [ENT-04.README]
+    prerequisites: [LAB-03, PROD-09]
+    difficulty: advanced
+    estimated_time: 3-5 hours
+    primary_interview_targets:
+      - PROD-09 vs AGT-11 ownership on agentic injection
+    secondary_interview_targets: []
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock]
+    project_story_candidate: true
+    seed_path: interview-readiness/labs/AGT/prompt-injection-guardrails-mini/
+
+  - lab_id: LAB-10
+    title: LoRA Fine-Tuning Mini
+    status: implemented
+    type: build
+    domains: [LLM, AIF]
+    capability_clusters:
+      - PEFT decision framing
+      - small controlled adaptation experiment
+      - generalization checks
+    canonical_lessons:
+      primary: [LLM-09.03, LLM-09.04, LLM-09.08]
+      supporting: [AIF-04.04, AIF-04.05]
+      reference_only: [LLM-08.01, PROD-03.README]
+    prerequisites: [LLM-09, AIF-04]
+    difficulty: advanced
+    estimated_time: 4-8 hours
+    primary_interview_targets:
+      - when adaptation beats prompting/RAG
+      - evaluate adaptation without vanity metrics
+    secondary_interview_targets: []
+    frameworks: []
+    dependencies: [python>=3.10]
+    execution_modes: [mock, real-optional]
+    project_story_candidate: false
+    seed_path: interview-readiness/labs/LLM/lora-finetuning-mini/
+    note: CPU/stdlib educational LoRA simulation; not HuggingFace PEFT/GPU.
+
+deferred_labs: []
+
+domain_coverage_matrix:
+  # ✓ = primary or substantial supporting role
+  columns: [ENG, AIF, LLM, RET, AGT, PROD, ENT]
+  rows:
+    LAB-01: [✓, —, ✓, ✓, —, ✓, —]
+    LAB-02: [—, —, ✓, ✓, —, —, —]
+    LAB-03: [✓, —, ✓, —, ✓, —, —]
+    LAB-04: [✓, —, —, —, ✓, —, —]
+    LAB-05: [—, —, ✓, —, ✓, ✓, —]
+    LAB-06: [—, —, ✓, —, ✓, —, —]
+    LAB-07: [✓, —, ✓, —, —, ✓, —]
+    LAB-08: [—, —, ✓, —, ✓, —, —]
+    LAB-11: [✓, —, —, —, —, ✓, —]
+    LAB-12: [✓, ✓, —, —, —, —, —]
+    LAB-13: [—, —, ✓, ✓, ✓, ✓, ✓]
+    LAB-09: [—, —, ✓, —, ✓, ✓, —]
+    LAB-10: [—, ✓, ✓, —, —, —, —]

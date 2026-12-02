@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import DomainProgress from '../components/DomainProgress.astro';
 import { getCurriculum } from '../lib/curriculum/scan';
 import { DOMAIN_META } from '../lib/curriculum/types';
+import { getPracticeGraph, listLayerArtifacts } from '../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../lib/interview-readiness/types';
 import { getBase } from '../lib/base';
 import { cleanDisplayTitle } from '../lib/curriculum/slug';
 
@@ -19,10 +22,29 @@ const linear = getCurriculum().domains.flatMap((d) =>
     })),
   ),
 );
+
+const practiceLayers = getPracticeGraph().layers.map((layer) => {
+  const items = listLayerArtifacts(layer);
+  return {
+    id: layer.id,
+    title: layer.title,
+    label: practiceUiLabel(layer.id),
+    accent: PRACTICE_LAYER_META[layer.id].accent,
+    href: layer.href,
+    total: items.length,
+    hrefs: items.map((a) => a.href),
+  };
+});
 ---
 <BaseLayout title="Progress">
-  <main class="shell">
-    <section class="hero-panel compact">
+  <main class="shell learn-shell" style="--domain-accent:var(--accent)">
+    <section class="hero-panel learn-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { label: 'Progress' },
+        ]}
+      />
       <div class="kicker">Personal</div>
       <h1>Progress</h1>
       <p>
@@ -32,12 +54,44 @@ const linear = getCurriculum().domains.flatMap((d) =>
 
     <DomainProgress />
 
+    <section
+      class="panel practice-progress"
+      style="padding:1rem 1.15rem;margin-top:1rem;"
+      id="practice-progress"
+      data-layers={JSON.stringify(practiceLayers)}
+      data-base={base}
+    >
+      <div class="kicker">Practice</div>
+      <h2 style="margin:0.2rem 0 0.75rem;font-size:1.15rem;">Drill layers</h2>
+      <div class="practice-item-list" id="practice-progress-list">
+        {practiceLayers.map((layer) => (
+          <a
+            class="card practice-item-card"
+            href={`${base.replace(/\/$/, '')}${layer.href}/`}
+            style={`--domain-accent:${layer.accent}`}
+            data-layer-id={layer.id}
+          >
+            <span class="progress-mark" aria-hidden="true"></span>
+            <div class="practice-item-body">
+              <span class="kicker">{layer.label}</span>
+              <strong>{layer.title}</strong>
+              <span class="muted practice-item-meta" data-layer-meta>
+                0 / {layer.total} completed
+              </span>
+              <span class="muted practice-item-status" data-layer-status hidden></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <section class="panel" style="padding:1rem 1.15rem;margin-top:1rem;" id="recent-root" data-base={base} data-docs={JSON.stringify(linear)}>
       <div class="kicker">Recently visited</div>
       <ul class="recent-list" id="recent-list" hidden></ul>
       <div id="recent-empty" class="empty-state">
         <p class="muted" style="margin:0 0 0.85rem;">No recent documents yet.</p>
         <a class="btn btn-primary" href={`${base}domains/`}>Browse domains</a>
+        <a class="btn" href={`${base}practice/`} style="margin-left:0.5rem;">Practice hub</a>
       </div>
     </section>
   </main>
@@ -45,6 +99,43 @@ const linear = getCurriculum().domains.flatMap((d) =>
 
 <script>
   import { loadStore } from '../lib/storage';
+
+  const store = loadStore();
+
+  const practiceRoot = document.getElementById('practice-progress');
+  const practiceLayers = JSON.parse(practiceRoot?.dataset.layers || '[]') as Array<{
+    id: string;
+    total: number;
+    hrefs: string[];
+  }>;
+
+  practiceRoot?.querySelectorAll<HTMLAnchorElement>('[data-layer-id]').forEach((card) => {
+    const id = card.dataset.layerId!;
+    const layer = practiceLayers.find((l) => l.id === id);
+    if (!layer) return;
+    let completed = 0;
+    let started = 0;
+    for (const href of layer.hrefs) {
+      const state = store.documents[href]?.state;
+      if (state === 'completed') {
+        completed += 1;
+        started += 1;
+      } else if (state === 'in_progress') {
+        started += 1;
+      }
+    }
+    const meta = card.querySelector<HTMLElement>('[data-layer-meta]');
+    const status = card.querySelector<HTMLElement>('[data-layer-status]');
+    if (meta) meta.textContent = `${completed} / ${layer.total} completed`;
+    const done = layer.total > 0 && completed === layer.total;
+    const inProgress = !done && started > 0;
+    card.classList.toggle('is-completed', done);
+    card.classList.toggle('is-in-progress', inProgress);
+    if (status) {
+      status.textContent = done ? 'Completed' : inProgress ? 'In progress' : '';
+      status.hidden = !done && !inProgress;
+    }
+  });
 
   const root = document.getElementById('recent-root');
   const list = document.getElementById('recent-list');
@@ -59,7 +150,6 @@ const linear = getCurriculum().domains.flatMap((d) =>
     chapterTitle: string;
   }>;
   const byHref = new Map(docs.map((d) => [d.href, d]));
-  const store = loadStore();
 
   const stateLabel = (state: string) => {
     if (state === 'completed') return 'Completed';
@@ -94,7 +184,8 @@ const linear = getCurriculum().domains.flatMap((d) =>
         sub.className = 'muted recent-sub';
         const domain = entry?.domainName || meta?.domainName || meta?.domain || '';
         const chapter = entry?.chapterTitle || meta?.chapterTitle || meta?.chapter || '';
-        sub.textContent = [domain, chapter].filter(Boolean).join(' · ');
+        const practiceBit = href.includes('/practice/') ? 'Practice' : '';
+        sub.textContent = [practiceBit || domain, chapter].filter(Boolean).join(' · ');
         const badge = document.createElement('span');
         badge.className = 'badge';
         badge.textContent = stateLabel(entry?.state || 'in_progress');

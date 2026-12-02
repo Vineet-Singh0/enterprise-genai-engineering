@@ -1,0 +1,155 @@
+version: 1
+curated: true
+status: debugging-layer-frozen
+ownership_rule: >
+  Debugging packs exercise timed failure localization across stages.
+  They must not replace docs/ (learn), cheatsheets (compress), chapter interview banks (test),
+  labs (apply), system-design (design), or project-stories (narrate).
+  Incidents are synthetic or lab-derived; no fabricated production heroics; security packs defensive-only.
+selection_rule: >
+  Curate ~8 high-frequency GenAI/prod failure interviews: RAG blame, embedding/index mismatch,
+  agent loop thrash, approval/resume bugs, injection-on-tools, serving retry storms,
+  eval false confidence, ML/train-test failure classes. Prefer cross-stage localization over trivia.
+cross_layer_guidance:
+  - Symptom → hypotheses → kill/confirm → root cause → minimal fix → verify
+  - Point to labs/SD/PS; do not re-teach chapters
+  - Framework-free diagnosis first
+generation_phases:
+  - id: phase-1
+    packs: [DBG-01, DBG-02, DBG-03]
+    rationale: RAG localization + embedding collapse + agent loop thrash
+  - id: phase-2
+    packs: [DBG-04, DBG-05, DBG-06]
+    rationale: Approval/resume, injection-on-tools, serving retry storm
+  - id: phase-3
+    packs: [DBG-07, DBG-08]
+    rationale: Eval false confidence + classic ML failure diagnosis
+
+packs:
+  - dbg_id: DBG-01
+    title: Wrong RAG Answer — Retrieval vs Packing vs Generation
+    status: implemented
+    domains: [RET, LLM, PROD]
+    related_labs: [LAB-01, LAB-02]
+    related_system_design: [SD-01, SD-04]
+    related_project_stories: [PS-01, PS-02]
+    difficulty: intermediate
+    estimated_time: 25-40 min
+    incident_honesty: synthetic
+    debug_targets:
+      - localize fluent wrong answers to stage ownership
+      - separate retrieval miss, packing drop, and generation hallucination
+    path: interview-readiness/debugging/DBG-01-wrong-rag-answer-stage-localization/
+
+  - dbg_id: DBG-02
+    title: Sudden Retrieval Collapse — Embedding Compatibility
+    status: implemented
+    domains: [RET, ENG, PROD]
+    related_labs: [LAB-01]
+    related_system_design: [SD-01, SD-07]
+    related_project_stories: [PS-01]
+    difficulty: intermediate
+    estimated_time: 25-40 min
+    incident_honesty: lab-derived
+    debug_targets:
+      - diagnose space_id / embedding mismatch as a compatibility failure
+      - avoid blaming the LLM when candidates disappear
+    path: interview-readiness/debugging/DBG-02-sudden-retrieval-collapse-embedding-compat/
+
+  - dbg_id: DBG-03
+    title: Agent Loop Thrash — No Progress Under Budget
+    status: implemented
+    domains: [AGT, LLM, ENG]
+    related_labs: [LAB-03]
+    related_system_design: [SD-02]
+    related_project_stories: [PS-03]
+    difficulty: intermediate
+    estimated_time: 25-40 min
+    incident_honesty: lab-derived
+    debug_targets:
+      - detect no-progress and budget exhaustion
+      - separate tool-boundary errors from decision thrash
+    path: interview-readiness/debugging/DBG-03-agent-loop-thrash-no-progress/
+
+  - dbg_id: DBG-04
+    title: Double Side Effect After Approval Resume
+    status: implemented
+    domains: [AGT, PROD, ENG]
+    related_labs: [LAB-05]
+    related_system_design: [SD-02]
+    related_project_stories: [PS-04]
+    difficulty: advanced
+    estimated_time: 25-40 min
+    incident_honesty: synthetic
+    debug_targets:
+      - find missing idempotency / bad checkpoint status machine
+      - prevent irreversible tool double-executes on resume
+    path: interview-readiness/debugging/DBG-04-double-side-effect-after-approval-resume/
+
+  - dbg_id: DBG-05
+    title: Untrusted Text Steered a Dangerous Tool Call
+    status: implemented
+    domains: [LLM, AGT, PROD]
+    related_labs: [LAB-09]
+    related_system_design: [SD-05, SD-02]
+    related_project_stories: [PS-08]
+    difficulty: advanced
+    estimated_time: 25-40 min
+    incident_honesty: synthetic
+    debug_targets:
+      - localize trust-boundary failure before tool execution
+      - defensive detect → constrain → refuse/contain → record (no exploit tutorial)
+    path: interview-readiness/debugging/DBG-05-untrusted-text-steered-tool-call/
+
+  - dbg_id: DBG-06
+    title: LLM Edge p99 Spike and Retry Storm
+    status: implemented
+    domains: [PROD, LLM, ENG]
+    related_labs: [LAB-07]
+    related_system_design: [SD-03, SD-08]
+    related_project_stories: [PS-06]
+    difficulty: advanced
+    estimated_time: 25-40 min
+    incident_honesty: synthetic
+    debug_targets:
+      - classify timeout vs dependency error vs self-inflicted retries
+      - apply backpressure / fail-fast without inventing LLM-only lore
+    path: interview-readiness/debugging/DBG-06-llm-edge-p99-retry-storm/
+
+  - dbg_id: DBG-07
+    title: Eval Green but Users Unhappy — Measurement Lie
+    status: implemented
+    domains: [RET, AGT, LLM, PROD]
+    related_labs: [LAB-02, LAB-06]
+    related_system_design: [SD-04]
+    related_project_stories: [PS-02, PS-05]
+    difficulty: intermediate
+    estimated_time: 25-40 min
+    incident_honesty: synthetic
+    debug_targets:
+      - separate product failure from evaluation quality failure
+      - find label/metric/coverage gaps that create false greens
+    path: interview-readiness/debugging/DBG-07-eval-green-users-unhappy/
+
+  - dbg_id: DBG-08
+    title: ML Metrics Look Fine — Leakage Shift or Threshold
+    status: implemented
+    domains: [AIF, ENG]
+    related_labs: [LAB-12]
+    related_system_design: []
+    related_project_stories: []
+    difficulty: intermediate
+    estimated_time: 25-40 min
+    incident_honesty: lab-derived
+    debug_targets:
+      - distinguish leakage, distribution shift, and threshold errors
+      - insist on split discipline before celebrating metrics
+    path: interview-readiness/debugging/DBG-08-ml-metrics-leakage-shift-threshold/
+
+deferred_not_missing:
+  - id: multi-agent org debug
+    reason: Niche vs single-agent runtime/approval failures; weaker ROI for v1
+  - id: k8s/node debug deep dive
+    reason: LAB-11 deferred; platform track out of IR core
+  - id: classic cache stampede only pack
+    reason: Covered as lever inside DBG-06 / CSD-07; avoid duplicate micro-packs

@@ -4,6 +4,18 @@ import type { DomainId } from '../lib/curriculum/types';
 import { DOMAIN_META as META, DOMAIN_ORDER } from '../lib/curriculum/types';
 import { getBase } from '../lib/base';
 
+interface Props {
+  kicker?: string;
+  heading?: string;
+  lede?: string;
+}
+
+const {
+  kicker = 'Curriculum Progress',
+  heading = 'Seven-domain journey',
+  lede = 'Completion is by document. In-progress lessons are called out separately.',
+} = Astro.props;
+
 const curriculum = getCurriculum();
 const base = getBase();
 
@@ -33,11 +45,9 @@ const counts = curriculum.domains.map((d) => {
     })),
   )}
 >
-  <div class="kicker">Curriculum Progress</div>
-  <h2 class="domain-progress-heading">Seven-domain journey</h2>
-  <p class="muted domain-progress-lede">
-    Completion is by document. In-progress lessons are called out separately.
-  </p>
+  <div class="kicker">{kicker}</div>
+  <h2 class="domain-progress-heading">{heading}</h2>
+  <p class="muted domain-progress-lede">{lede}</p>
   <ul class="domain-progress-list" id="domain-progress-grid">
     {DOMAIN_ORDER.map((id: DomainId) => {
       const domain = curriculum.domains.find((d) => d.id === id)!;

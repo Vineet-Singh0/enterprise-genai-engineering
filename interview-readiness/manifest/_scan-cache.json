@@ -1,0 +1,224 @@
+{
+  "counts": {
+    "markdown_files": 433,
+    "chapters": 72,
+    "lessons_non_readme": 354,
+    "chapter_readmes": 72,
+    "domain_overviews": 7,
+    "total_words": 1630149,
+    "code_examples": 15001,
+    "python_examples": 2085,
+    "mermaid_examples": 253,
+    "lessons_with_interview_heading": 298,
+    "interview_questions_total": 906
+  },
+  "tools": [
+    {
+      "tool": "RAGAS",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "DeepEval",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Promptfoo",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "LangSmith",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Langfuse",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "OpenTelemetry",
+      "found": true,
+      "locations": [
+        "docs/06-PROD/readme.md",
+        "docs/06-PROD/PROD-05-AI-Observability-and-Telemetry/02-Logs-Metrics-Traces-and-AI-Specific-Signals.md",
+        "docs/06-PROD/PROD-05-AI-Observability-and-Telemetry/03-AI-Observability-Architecture-and-Signal-Design.md",
+        "docs/06-PROD/PROD-05-AI-Observability-and-Telemetry/Readme.md",
+        "docs/06-PROD/PROD-10-AI-Operations-and-Incident-Management/Readme.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "FAISS",
+      "found": true,
+      "locations": [
+        "docs/04-RET/RET-06-Dense-Retrieval-and-Vector-Search/02-Exact-Search-Approximate-Search-and-ANN.md",
+        "docs/04-RET/RET-06-Dense-Retrieval-and-Vector-Search/03-Vector-Search-Tuning-and-Dense-Retrieval-Diagnostics.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "Qdrant",
+      "found": true,
+      "locations": [
+        "docs/04-RET/RET-10-Retrieval-Evaluation-and-Experimental-Design/04-Reproducible-Retrieval-Benchmark-and-Report.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/06-Modules-and-Packages.md",
+        "docs/01-ENG/ENG-03-Software-Engineering-Principles/07-Layered-and-Clean-Architecture.md",
+        "docs/01-ENG/ENG-05-Linux-and-Development-Environment/07-Package-Management.md",
+        "docs/01-ENG/ENG-05-Linux-and-Development-Environment/09-Development-Environment-Setup.md",
+        "docs/01-ENG/ENG-05-Linux-and-Development-Environment/12-Linux-Networking-Basics.md",
+        "docs/01-ENG/ENG-05-Linux-and-Development-Environment/13-Logs-and-System-Troubleshooting.md",
+        "docs/01-ENG/ENG-05-Linux-and-Development-Environment/14-Development-Tools-and-CLI-Productivity.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "Pinecone",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Weaviate",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Milvus",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "pgvector",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "vLLM",
+      "found": true,
+      "locations": [
+        "docs/06-PROD/PROD-08-AI-Performance-Optimization-and-Cost/02-Inference-Optimization-and-Resource-Efficiency.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "TGI",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Triton",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Bedrock",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Azure OpenAI",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "Vertex AI",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "LangGraph",
+      "found": true,
+      "locations": [
+        "docs/05-AGT/AGT-06-Workflow-Orchestration-and-Durable-Execution/Readme.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/02-Model-Context-Protocol-MCP-and-Tool-Interoperability.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/03-Agent-to-Agent-Interoperability-and-A2A.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/Readme.md",
+        "docs/05-AGT/AGT-11-Agent-Reliability-and-Safety/03-Agent-Safety-Excessive-Agency-and-Tool-Boundaries.md",
+        "docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review/Readme.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/14-Functional-Programming.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/15-Advanced-Object-Oriented-Programming.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "LlamaIndex",
+      "found": true,
+      "locations": [
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/02-Model-Context-Protocol-MCP-and-Tool-Interoperability.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/03-Agent-to-Agent-Interoperability-and-A2A.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/Readme.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/01-Programming-Fundamentals.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/09-Object-Oriented-Programming.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/14-Functional-Programming.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "Celery",
+      "found": false,
+      "locations": [],
+      "concept": null
+    },
+    {
+      "tool": "LangChain",
+      "found": true,
+      "locations": [
+        "docs/05-AGT/AGT-06-Workflow-Orchestration-and-Durable-Execution/Readme.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/02-Model-Context-Protocol-MCP-and-Tool-Interoperability.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/03-Agent-to-Agent-Interoperability-and-A2A.md",
+        "docs/05-AGT/AGT-08-Agent-Interfaces-and-Protocols/Readme.md",
+        "docs/05-AGT/AGT-11-Agent-Reliability-and-Safety/03-Agent-Safety-Excessive-Agency-and-Tool-Boundaries.md",
+        "docs/05-AGT/AGT-12-Agent-Architecture-and-Design-Review/Readme.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/01-Programming-Fundamentals.md",
+        "docs/01-ENG/ENG-02-Programming-Foundations/06-Modules-and-Packages.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "Docker",
+      "found": true,
+      "locations": [
+        "docs/readme.md",
+        "docs/06-PROD/readme.md",
+        "docs/06-PROD/PROD-02-AI-Application-Packaging-and-Runtime/Readme.md",
+        "docs/06-PROD/PROD-09-Production-AI-Security/Readme.md",
+        "docs/01-ENG/ENG-01-Computer-Science-Fundamentals/01-Computing-Systems-Overview.md",
+        "docs/01-ENG/ENG-01-Computer-Science-Fundamentals/02-CPU-Architecture.md",
+        "docs/01-ENG/ENG-01-Computer-Science-Fundamentals/03-Memory-Hierarchy.md",
+        "docs/01-ENG/ENG-01-Computer-Science-Fundamentals/04-Program-Execution-Model.md"
+      ],
+      "concept": null
+    },
+    {
+      "tool": "Kubernetes",
+      "found": true,
+      "locations": [
+        "docs/readme.md",
+        "docs/06-PROD/readme.md",
+        "docs/07-ENT/readme.md",
+        "docs/07-ENT/ENT-01-Enterprise-AI-Capability-Architecture-and-Operating-Models/Readme.md",
+        "docs/07-ENT/ENT-06-Enterprise-AI-Integration-and-Platform-Architecture/01-Enterprise-AI-Integration-Patterns-and-System-Boundaries.md",
+        "docs/07-ENT/ENT-06-Enterprise-AI-Integration-and-Platform-Architecture/Readme.md",
+        "docs/07-ENT/ENT-09-AI-Criticality-Resilience-and-Dependency-Governance/01-AI-Criticality-Dependency-Mapping-and-Concentration-Risk.md",
+        "docs/07-ENT/ENT-09-AI-Criticality-Resilience-and-Dependency-Governance/02-AI-Continuity-Degraded-Modes-and-Recovery-Requirements.md"
+      ],
+      "concept": null
+    }
+  ]
+}

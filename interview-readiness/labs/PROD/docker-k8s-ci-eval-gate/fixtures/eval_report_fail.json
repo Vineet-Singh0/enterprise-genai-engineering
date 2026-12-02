@@ -1,0 +1,7 @@
+{
+  "tests_passed": true,
+  "hit_rate_at_3": 0.41,
+  "p95_latency_ms": 3500,
+  "error_rate": 0.12,
+  "notes": "synthetic red report — gate must block promote"
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProgressMarks from '../../../components/ProgressMarks.astro';
 import { getCurriculum, getDomain, readDocSource } from '../../../lib/curriculum/scan';
 import { DOMAIN_META } from '../../../lib/curriculum/types';
 import { renderMarkdown } from '../../../lib/curriculum/markdown';
@@ -18,6 +19,8 @@ if (!domain) throw new Error(`Unknown domain: ${domainSlug}`);
 const base = getBase();
 const accent = DOMAIN_META[domain.id].accent;
 const domainName = DOMAIN_META[domain.id].name;
+const chapterCount = domain.chapters.length;
+const docCount = domain.chapters.reduce((n, ch) => n + ch.documents.length, 0);
 
 let overviewHtml = '';
 const domainReadme = ['readme.md', 'Readme.md', 'README.md']
@@ -41,35 +44,49 @@ if (domainReadme) {
 }
 ---
 <BaseLayout title={`${domain.id} — ${domain.name}`} description={domain.description}>
-  <main class="shell">
-    <section class="hero-panel" style={`border-top:4px solid ${accent}`}>
+  <main class="shell learn-shell" style={`--domain-accent:${accent}`}>
+    <section class="hero-panel learn-hero compact">
       <Breadcrumbs
         items={[
           { href: base, label: 'Home' },
-          { href: `${base}domains/`, label: 'Domains' },
+          { href: `${base}domains/`, label: 'Learn' },
           { label: domainName },
         ]}
       />
       <div class="kicker">{domain.id}</div>
       <h1>{domain.name}</h1>
       <p>{domain.description}</p>
+      <p class="muted practice-hero-meta">
+        {chapterCount} chapters · {docCount} docs
+      </p>
     </section>
 
-    <section class="panel chapter-map" style="padding:1rem 1.15rem;margin-bottom:1rem;">
-      <div class="kicker">Chapter map</div>
-      <h2 style="margin:0.2rem 0 0.85rem;font-size:1.15rem;">Chapters</h2>
-      <div class="chapter-map-list">
-        {domain.chapters.map((ch) => (
-          <a class="card chapter-map-card" href={`${base}domains/${domain.slug}/${ch.slug}/`}>
-            <div class="chapter-map-row">
-              <div>
-                <div class="kicker">{ch.code}</div>
-                <h3 style="margin:0;">{cleanDisplayTitle(ch.title, ch.code)}</h3>
+    <section class="practice-track" aria-label={`${domain.id} chapters`}>
+      <h2>Chapters</h2>
+      <div class="practice-item-list">
+        {domain.chapters.map((ch) => {
+          const progressHrefs = [
+            ...(ch.readme ? [ch.readme.href] : [ch.href]),
+            ...ch.documents.map((d) => d.href),
+          ];
+          // Unique keys — ch.href often equals readme.href
+          const uniqueHrefs = [...new Set(progressHrefs)];
+          return (
+            <a
+              class="card practice-item-card"
+              href={`${base}domains/${domain.slug}/${ch.slug}/`}
+              data-progress-hrefs={JSON.stringify(uniqueHrefs)}
+            >
+              <span class="progress-mark" aria-hidden="true"></span>
+              <div class="practice-item-body">
+                <span class="kicker">{ch.code}</span>
+                <strong>{cleanDisplayTitle(ch.title, ch.code)}</strong>
+                <span class="badge practice-item-badge">{ch.documents.length} docs</span>
+                <span class="muted practice-item-status" data-progress-label hidden></span>
               </div>
-              <span class="badge">{ch.documents.length} docs</span>
-            </div>
-          </a>
-        ))}
+            </a>
+          );
+        })}
       </div>
     </section>
 
@@ -82,13 +99,13 @@ if (domainReadme) {
             Optional reading — chapters above are the primary path.
           </span>
         </summary>
-        {/* Keep supporting README out of the a11y tree until expanded */}
         <div class="domain-overview-body" hidden inert>
           <article class="prose domain-overview-prose" set:html={overviewHtml} />
         </div>
       </details>
     )}
   </main>
+  <ProgressMarks />
 </BaseLayout>
 
 {overviewHtml && (

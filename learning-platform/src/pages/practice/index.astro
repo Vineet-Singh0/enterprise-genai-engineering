@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PracticeModeRail from '../../components/PracticeModeRail.astro';
+import { getPracticeGraph, listLayerArtifacts } from '../../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../../lib/interview-readiness/types';
+import { getBase } from '../../lib/base';
+
+const base = getBase();
+const graph = getPracticeGraph();
+---
+<BaseLayout title="Practice" description="Interview-readiness layers: recall, questions, hands-on, design, stories, debug.">
+  <main class="shell practice-shell">
+    <section class="hero-panel practice-hero compact">
+      <Breadcrumbs
+        items={[
+          { href: base, label: 'Home' },
+          { label: 'Practice' },
+        ]}
+      />
+      <div class="kicker">Interview readiness</div>
+      <h1>Practice</h1>
+      <p>
+        Six frozen layers for interview prep. Teaching canon stays in
+        <a href={`${base}domains/`}>Learn</a> — Practice is recall → debug.
+      </p>
+      <PracticeModeRail />
+    </section>
+
+    <section class="practice-layers" aria-label="Practice layers">
+      <div class="practice-section-head">
+        <h2>Layers</h2>
+        <p class="muted">Pick a mode and drill — bookmarks and progress work the same as Learn.</p>
+      </div>
+      <div class="practice-layer-grid">
+        {graph.layers.map((layer, i) => {
+          const count = listLayerArtifacts(layer).length;
+          const accent = PRACTICE_LAYER_META[layer.id].accent;
+          return (
+            <a
+              class="card practice-layer-card"
+              href={`${base.replace(/\/$/, '')}${layer.href}/`}
+              style={`--practice-accent:${accent}`}
+            >
+              <div class="practice-layer-card-top">
+                <span class="practice-layer-index">{String(i + 1).padStart(2, '0')}</span>
+                <span class="badge practice-mode-badge">{practiceUiLabel(layer.id)}</span>
+              </div>
+              <h3>{layer.title}</h3>
+              <p class="muted">{layer.description}</p>
+              <span class="practice-layer-count">{count} items</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

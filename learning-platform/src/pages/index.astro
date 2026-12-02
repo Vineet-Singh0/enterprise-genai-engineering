@@ -1,48 +1,83 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContinueLearning from '../components/ContinueLearning.astro';
-import DomainProgress from '../components/DomainProgress.astro';
-import { DOMAIN_ORDER, DOMAIN_META } from '../lib/curriculum/types';
+import { getPracticeGraph, listLayerArtifacts } from '../lib/interview-readiness/scan';
+import { PRACTICE_LAYER_META, practiceUiLabel } from '../lib/interview-readiness/types';
 import { getBase } from '../lib/base';
+import { getCurriculum } from '../lib/curriculum/scan';
 
 const base = getBase();
+const domainCount = getCurriculum().domains.length;
+const practiceLayers = getPracticeGraph().layers.map((layer) => ({
+  ...layer,
+  count: listLayerArtifacts(layer).length,
+  accent: PRACTICE_LAYER_META[layer.id].accent,
+  blurb:
+    layer.id === 'cheatsheets'
+      ? 'Fast recall sheets'
+      : layer.id === 'interview'
+        ? 'Question banks'
+        : layer.id === 'labs'
+          ? 'Hands-on labs'
+          : layer.id === 'system-design'
+            ? 'Timed design packs'
+            : layer.id === 'project-stories'
+              ? 'Narrate your work'
+              : 'Failure drills',
+}));
+
+const chooser = [
+  {
+    id: 'learn',
+    mode: 'Curriculum',
+    title: 'Learn',
+    blurb: 'Progress + domain chapters',
+    countLabel: String(domainCount),
+    href: `${base}domains/`,
+    accent: '#1d4ed8',
+  },
+  ...practiceLayers.map((layer) => ({
+    id: layer.id,
+    mode: practiceUiLabel(layer.id),
+    title: layer.title,
+    blurb: layer.blurb,
+    countLabel: String(layer.count),
+    href: `${base.replace(/\/$/, '')}${layer.href}/`,
+    accent: layer.accent,
+  })),
+];
 ---
 <BaseLayout title="Enterprise GenAI Engineering">
-  <main class="shell">
-    <section class="hero-panel compact">
-      <div class="kicker">Start here</div>
-      <h1>Continue the journey</h1>
-      <p>
-        Seven domains from engineering foundations to enterprise systems. Resume where you stopped — progress stays in this browser.
+  <main class="shell home-shell">
+    <ContinueLearning />
+
+    <section class="home-chooser" aria-label="What do you want to do?">
+      <div class="home-chooser-head">
+        <h1 class="home-chooser-title">Choose a track</h1>
+        <p class="muted home-chooser-lede">
+          Start with Learn for the curriculum, or jump into a Practice layer.
+        </p>
+      </div>
+      <div class="home-chooser-grid" role="list">
+        {chooser.map((item) => (
+          <a
+            class:list={['home-chooser-tile', item.id === 'learn' && 'is-learn']}
+            href={item.href}
+            style={`--practice-accent:${item.accent}`}
+            role="listitem"
+          >
+            <span class="home-chooser-mode">{item.mode}</span>
+            <strong>{item.title}</strong>
+            <span class="muted home-chooser-blurb">{item.blurb}</span>
+            <span class="home-chooser-count">{item.countLabel}</span>
+          </a>
+        ))}
+      </div>
+      <p class="home-chooser-links muted">
+        <a href={`${base}path/`}>Full learning path</a>
+        <span aria-hidden="true">·</span>
+        <a href={`${base}practice/`}>Practice overview</a>
       </p>
     </section>
-
-    <div class="grid-2 home-top">
-      <ContinueLearning />
-      <section class="card">
-        <div class="kicker">Learning Path</div>
-        <h2 style="margin:0 0 0.75rem;font-size:1.15rem;">Recommended progression</h2>
-        <ol class="path-flow" aria-label="Domain order">
-          {DOMAIN_ORDER.map((id) => (
-            <li>
-              <a
-                href={`${base}domains/${id.toLowerCase()}/`}
-                style={`--chip-accent:${DOMAIN_META[id].accent}`}
-              >
-                {id}
-              </a>
-            </li>
-          ))}
-        </ol>
-        <p class="muted" style="margin:0.85rem 0 0;font-size:0.9rem;">
-          Follow this order unless a chapter says otherwise.
-        </p>
-        <p style="margin:0.85rem 0 0;">
-          <a class="btn" href={`${base}path/`}>Open full path</a>
-        </p>
-      </section>
-    </div>
-
-    <DomainProgress />
   </main>
 </BaseLayout>

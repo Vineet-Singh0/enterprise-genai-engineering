@@ -1,0 +1,21 @@
+# Acme Global Employee Assistant — Architecture Sketch (example)
+
+```text
+[Employees] --SSO--> [Business Apps]
+                         |
+                         v
+                   [AI Gateway]
+                    /    |    \
+                   /     |     \
+            [RAG Svc] [Agent Runtime] [Approval Svc]
+               |           |               |
+          [Doc Index]  [Tools/MCP]     [Approvers]
+                           |
+                        [ITSM]
+```
+
+Trust notes:
+
+- Retrieved docs are untrusted relative to system policy.
+- High-risk tools cannot execute without Approval Svc.
+- Platform owns gateway; business owns prompts/use-cases.

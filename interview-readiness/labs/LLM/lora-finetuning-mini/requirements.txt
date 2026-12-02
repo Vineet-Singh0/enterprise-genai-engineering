@@ -1,0 +1,2 @@
+# Default path: stdlib only (CPU educational LoRA simulation).
+# Optional real PEFT/transformers path is intentionally NOT required.
