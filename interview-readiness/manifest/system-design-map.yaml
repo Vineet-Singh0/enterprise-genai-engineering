@@ -283,7 +283,7 @@ packs:
       - shared-state distributed limiting
       - accuracy vs latency trade-offs
     canonical_lessons:
-      primary: [ENG-10.01, ENG-10.03, ENG-10.07, PROD-06.02, PROD-03.02]
+      primary: [ENG-10.01, ENG-10.04, ENG-10.07, PROD-06.02, PROD-03.02]
       supporting: [ENG-06.04, PROD-06.01, PROD-07.01, ENG-07.05]
       reference_only: [PROD-05.01, ENG-03.01]
     related_labs: []
@@ -408,7 +408,7 @@ packs:
       - eviction consistency and stampede control
       - sharding and replication of cache nodes
     canonical_lessons:
-      primary: [ENG-01.03, ENG-10.03, ENG-07.05, PROD-06.02, PROD-07.01]
+      primary: [ENG-01.03, ENG-10.04, ENG-07.05, PROD-06.02, PROD-07.01]
       supporting: [ENG-10.01, ENG-10.07, PROD-06.01, PROD-05.01]
       reference_only: [ENG-03.01, ENG-06.01]
     related_labs: []
