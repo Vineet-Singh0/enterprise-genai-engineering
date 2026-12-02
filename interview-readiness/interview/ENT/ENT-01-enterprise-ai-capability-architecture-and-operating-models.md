@@ -30,7 +30,7 @@ concepts_tested:
 What is an enterprise AI capability, and how does it differ from an AI application or technical component?
 
 ### Expected Answer
-A capability is an organizational ability to deliver AI outcomes with defined boundaries and ownership. An application realizes or consumes capabilities; a component is an implementation piece. Mixing these grains causes wrong reuse, ownership, and architecture decisions.
+An enterprise AI **capability** is an organizational ability to deliver defined AI outcomes with clear boundaries, ownership, and consumers—not merely a deployed model or API. Applications realize or consume capabilities; products package them for users; components (models, indexes, services) are implementation pieces inside the capability. Mixing these grains causes wrong reuse decisions (sharing a component as if it were a capability), unclear ownership, and brittle architecture. A common misconception is “we have a capability because the model endpoint exists.” Decide grain by what outcomes, boundaries, and owners must be stable for the enterprise—then place apps and components underneath that contract.
 
 ### What the Interviewer Is Testing
 Capability grain.
@@ -57,7 +57,7 @@ Capability grain.
 Why do poorly defined capability and architectural boundaries create enterprise problems?
 
 ### Expected Answer
-Unclear begin/end lines produce overlapping ownership, hidden coupling, duplicated platforms, and blame gaps when failures cross teams. Boundaries answer what belongs inside, what is shared vs domain-specific, and where responsibility changes.
+Poorly defined capability and architectural boundaries create overlapping ownership, hidden coupling, duplicated platforms, and blame gaps when failures cross teams. Boundaries answer what belongs inside, what is shared versus domain-specific, where interfaces sit, and where responsibility changes. Without them, every change becomes a negotiation and every outage becomes an argument. The trade-off is that over-drawn boundaries slow legitimate collaboration, while under-drawn ones make “shared” mean “nobody owns it.” A misconception is that boundaries are org-chart bureaucracy rather than architecture contracts. Decide boundaries from consumers, change frequency, and failure domains—not from slogans about platforms or autonomy.
 
 ### What the Interviewer Is Testing
 Boundary necessity.
@@ -84,7 +84,7 @@ Boundary necessity.
 When would a shared AI capability be preferable to a domain-specific one, and when is the reverse true?
 
 ### Expected Answer
-Shared when reuse, consistency, and specialized central expertise dominate and domains share similar needs. Domain-specific when local workflows, data, or optimization needs diverge enough that forced sharing creates coupling and poor fit. Decide from consumers, boundaries, and trade-offs—not slogans.
+Prefer a **shared** AI capability when multiple domains have similar needs and the value of reuse, consistency, and specialized central expertise outweighs local fit costs. Prefer **domain-specific** when workflows, data sensitivity, latency, or optimization goals diverge enough that forced sharing creates coupling, queue bottlenecks, or poor product fit. The mechanism is matching capability grain to consumer similarity and change coupling—not maximizing centralization. Boundary: shared ownership of the capability does not erase domain ownership of how it is used. Misconception: “everything should be a shared platform.” Decide from consumers, interface stability, and tolerance for shared failure domains—document what remains domain-owned.
 
 ### What the Interviewer Is Testing
 Shared vs domain judgment.
@@ -111,7 +111,7 @@ Shared vs domain judgment.
 Compare centralized, federated, and hybrid AI operating models: what does each optimize, and what fails if chosen blindly?
 
 ### Expected Answer
-Centralized optimizes standardization/reuse/control but risks bottlenecks and poor domain fit. Federated optimizes autonomy/speed but risks fragmentation and uneven quality. Hybrid seeks shared platforms with domain ownership—fails when seams/decision authority stay ambiguous. Selection is contextual.
+**Centralized** operating models optimize standardization, reuse, and control, but risk bottlenecks and poor domain fit when every change waits on one team. **Federated** models optimize autonomy and speed, but risk fragmentation, duplicated stacks, and uneven quality without shared contracts. **Hybrid** seeks shared platforms with domain ownership of local capabilities—and fails when seams, decision authority, and exception paths stay ambiguous. The mechanism is distributing who builds, who owns outcomes, and who can decide at the edge. Misconception: “large enterprises must be centralized.” Select from scarce expertise, need for consistency, domain diversity, and delivery latency—make hybrid seams explicit if you choose that path.
 
 ### What the Interviewer Is Testing
 Operating-model conditions.
@@ -138,7 +138,7 @@ Operating-model conditions.
 An enterprise wants one centralized AI platform for every business unit. What architectural and operating-model questions would you ask before approving that design?
 
 ### Expected Answer
-Ask what capabilities are truly shared vs domain-specific; whether unit needs diverge; who owns platform vs domain responsibilities; standardization vs local optimization trade-offs; coupling risks; and how exceptions are handled. Do not approve on “one platform” branding alone. Governance approvals are ENT-02—here focus on structure/ops-model fitness.
+Before approving “one platform for every unit,” interrogate structure and operating-model fitness: which capabilities are truly shared versus domain-specific; how much unit needs diverge; who owns platform versus domain responsibilities; what standardization costs local optimization; what coupling and shared failure domains appear; and how exceptions are handled. Do not approve on branding alone. Trade-off: central platforms buy consistency at the cost of edge autonomy unless seams are designed. Misconception: centralization is automatically enterprise best practice. Decision: approve only when shared needs dominate and ownership/exception paths are clear. Governance approvals live in ENT-02—keep this answer on architecture and ops-model fit.
 
 ### What the Interviewer Is Testing
 Pre-approval architecture interrogation.
@@ -165,7 +165,7 @@ Immediately endorsing centralization as enterprise best practice.
 How do architecture principles, rules, and constraints differ when defending an enterprise AI design?
 
 ### Expected Answer
-Principles guide judgment; rules are more prescriptive norms; constraints are hard limits (regulatory, capacity, dependency). Defensible decisions cite which apply, what options were considered, and why—without treating preferences as constraints.
+**Principles** guide judgment when options are open; **rules** are more prescriptive norms the enterprise expects teams to follow; **constraints** are hard limits (regulatory, capacity, contractual, dependency) that remove options. Defensible architecture cites which of these apply, which options were considered, and why the chosen path fits—without elevating preferences into fake constraints. Trade-off: too many rules calcify design; too few leave decisions unreviewable. Misconception: using “principle,” “rule,” and “constraint” interchangeably. Decision: classify each force explicitly, then show how the design satisfies constraints, respects rules, and reflects principles under stated trade-offs.
 
 ### What the Interviewer Is Testing
 Decision vocabulary.
@@ -192,7 +192,7 @@ Using “principle,” “rule,” and “constraint” interchangeably.
 How would you structure the defense of an enterprise AI architecture decision in an interview?
 
 ### Expected Answer
-State the capability/problem; list options; name principles/constraints/criteria; make trade-offs explicit (reuse vs coupling, standardization vs flexibility, central control vs autonomy); state the choice and consequences; note what was deferred to other owners (governance, integration, providers). Prefer rationale over fashion.
+Structure the defense as: state the capability or problem; list credible options; name principles, constraints, and decision criteria; make trade-offs explicit (reuse vs coupling, standardization vs flexibility, central control vs autonomy); state the choice and its consequences; note what was deferred to other owners (governance ENT-02, integration ENT-06, providers ENT-07). The mechanism is comparable options under explicit criteria—not a single diagram. Trade-off: depth without absorbing neighbor chapters. Misconception: “we followed industry standard architecture.” Decision: prefer rationale and consequences over fashion, and show which criteria would reverse the choice.
 
 ### What the Interviewer Is Testing
 Decision defense method.
@@ -219,7 +219,7 @@ Decision defense method.
 How is an enterprise AI architecture decision different from an enterprise AI governance decision?
 
 ### Expected Answer
-Architecture decides what capabilities, components, boundaries, and relationships should exist and how work is operated. Governance decides who is accountable, who has decision rights, who approves, and how control persists over the lifecycle (ENT-02). They interact but answer different questions.
+An **architecture** decision (ENT-01) decides what capabilities, components, boundaries, and relationships should exist and how work is operated across the enterprise. A **governance** decision (ENT-02) decides who is accountable, who holds decision rights, who approves, and how control persists over the lifecycle. They interact—architecture shapes what must be governed; governance constrains what architecture may ship—but they answer different questions. Trade-off: conflating them produces either ungoverned platforms or approval theater without structural clarity. Misconception: “governance is architecture with approvals.” Decision: defend structure and operating-model fit in ENT-01; hand accountability, approvals, and lifecycle control to ENT-02 without re-teaching that chapter.
 
 ### What the Interviewer Is Testing
 ENT-01 ↔ ENT-02 boundary.
@@ -246,7 +246,7 @@ ENT-01 ↔ ENT-02 boundary.
 Where does ENT-01 stop and ENT-06 begin when someone proposes “shared platforms, gateways, and control planes”?
 
 ### Expected Answer
-ENT-01 may identify the need for shared capabilities and operating-model placement. ENT-06 owns enterprise integration, shared platform interfaces, interoperability, and Enterprise AI Control Architecture depth. Don’t expand ENT-01 into interface/control-architecture design.
+ENT-01 may identify the **need** for shared capabilities and where they sit in the operating model (central, domain, or hybrid). ENT-06 owns enterprise integration depth: shared platform interfaces, interoperability, gateways, and Enterprise AI Control Architecture. Stop ENT-01 once capability placement and ownership seams are clear; do not expand into interface contracts, identity-context propagation, or control-plane design. Trade-off: naming “platform” in ENT-01 without ENT-06 leaves integration ownership ambiguous. Misconception: explaining Kubernetes or API gateways as ENT-01 content. Decision: use ENT-01 for what/where/who-operates at capability grain; hand how systems integrate and coordinate to ENT-06.
 
 ### What the Interviewer Is Testing
 ENT-01 ↔ ENT-06 boundary.
@@ -273,7 +273,7 @@ Explaining Kubernetes control planes as ENT-01 content.
 A “shared AI capability” becomes a bottleneck and domains build shadow stacks. What ENT-01 failure modes are plausible?
 
 ### Expected Answer
-Over-centralization without hybrid seams; unclear shared vs domain boundaries; standardization that blocks legitimate local needs; missing operating-level decision authority at the edge. Fix by reassessing capability boundaries and operating-model fit—not only adding headcount to the central team.
+Plausible ENT-01 failure modes: over-centralization without hybrid seams; unclear shared versus domain boundaries; standardization that blocks legitimate local needs; missing operating-level decision authority at the edge. Domains build shadow stacks when the shared capability cannot meet local constraints at acceptable latency or fit. Trade-off: adding central headcount without fixing boundaries often enlarges the bottleneck. Misconception: “domains are non-compliant—force them onto the platform.” Decision: reassess which capabilities must be shared, which should be domain-owned, and where hybrid exception paths belong—then realign ownership before enforcing consolidation.
 
 ### What the Interviewer Is Testing
 Operating-model failure diagnosis.
@@ -300,7 +300,7 @@ Operating-model failure diagnosis.
 Two options: (A) one enterprise embedding/search capability used by all products; (B) each product owns its retrieval stack. What ENT-01 criteria would you use—without redesigning RET algorithms?
 
 ### Expected Answer
-Compare shared reuse/consistency vs domain-specific access patterns and coupling; clarify capability boundary (search capability vs product UX); note operating-model implications for ownership. Retrieval mechanics stay in RET; provider choice implications may touch ENT-07—keep ENT-01 on structure/ops trade-offs.
+Use ENT-01 criteria: compare shared reuse and consistency against domain-specific access patterns, data boundaries, and coupling; clarify the capability grain (enterprise search/embedding capability versus product UX); and note operating-model implications for who owns SLOs, change, and exceptions. Do not redesign RET algorithms or ANN tuning here—retrieval mechanics stay in RET. Provider lock-in implications may touch ENT-07; keep this answer on structure and ops trade-offs. Misconception: treating ANN/ranking debate as the architecture answer. Decision: choose shared when consumer needs and contracts are similar enough; choose product-owned stacks when domains diverge and shared failure domains are unacceptable.
 
 ### What the Interviewer Is Testing
 Capability decision under AI-specific context without absorbing RET.
@@ -327,7 +327,7 @@ Deep ANN/ranking debate as the architecture answer.
 Explain the trade-off between reuse and coupling in enterprise AI architecture decisions.
 
 ### Expected Answer
-Reuse reduces duplication and concentrates expertise; coupling means changes in a shared capability ripple across consumers. Good boundaries limit accidental coupling while preserving intentional reuse. Maximize reuse without unbounded shared dependencies.
+**Reuse** reduces duplication and concentrates scarce expertise; **coupling** means changes, outages, and version constraints in a shared capability ripple across consumers. Good architectural boundaries preserve intentional reuse while limiting accidental coupling—stable interfaces, clear ownership, and explicit versioning of shared contracts. Trade-off: maximizing reuse without bounding shared dependencies creates enterprise-wide blast radius. Misconception: “reuse is always good.” Decision: share where consumer needs and change rates align; keep domain-local what would force frequent cross-team negotiation or incompatible SLOs; state what coupling you accept and how you will contain it.
 
 ### What the Interviewer Is Testing
 Reuse/coupling judgment.
@@ -354,7 +354,7 @@ Reuse/coupling judgment.
 Why must an architecture decision state consequences, not only the chosen option?
 
 ### Expected Answer
-Consequences reveal what was traded away (autonomy, speed, flexibility, local optimization) and what new dependencies appear. Without consequences, “decisions” are preferences. Interview-quality defense shows awareness of follow-on impacts across teams and later ENT concerns without re-teaching those chapters.
+Stating consequences reveals what was traded away (autonomy, speed, flexibility, local optimization) and what new dependencies, failure domains, and follow-on obligations appear. Without consequences, “decisions” are preferences dressed as architecture. Interview-quality defense shows awareness of impacts across teams and later ENT concerns (governance, integration, providers, economics) without re-teaching those chapters. Trade-off: consequence analysis adds rigor but must stay proportional to the decision. Misconception: listing a diagram or vendor pattern without impacts. Decision: always pair the chosen option with what it costs, what it unlocks, and which assumptions would force a revisit.
 
 ### What the Interviewer Is Testing
 Consequence-aware architecture judgment.

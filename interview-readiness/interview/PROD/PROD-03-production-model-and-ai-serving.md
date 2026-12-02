@@ -25,7 +25,7 @@ concepts_tested:
 What is the difference between a model and a production serving system?
 
 ### Expected Answer
-A model computes predictions. A serving system exposes it through an interface and runtime, loads and manages the model, handles concurrent requests via admission/queues/scheduling, executes inference, and returns responses or streams. It makes the model usable under production traffic.
+A model computes predictions given inputs. A production serving system makes that model usable under traffic: it exposes an interface, loads and versions the model, applies admission and concurrency controls, queues and schedules work, executes inference, and returns complete or streamed responses. Serving owns the request lifecycle around the model, not just a thin HTTP wrapper. The weak answer is “wrap the model in an API.” Decision cue: if you cannot explain loading, concurrency limits, and what happens under overload, you are describing a model call—not a serving system.
 
 ### What the Interviewer Is Testing
 Serving responsibilities beyond inference.
@@ -51,7 +51,7 @@ Serving responsibilities beyond inference.
 Why does cold vs warm serving matter?
 
 ### Expected Answer
-Loading model weights into memory (and accelerator) is expensive and distinct from inference. Cold replicas add large first-request latency and delay readiness; warm replicas serve immediately. This affects restarts, version changes, replica additions, and readiness definition.
+Loading weights into memory (and onto accelerators) is a distinct, often expensive phase from running inference. Cold replicas incur large first-request or readiness latency; warm replicas can serve immediately once traffic arrives. This distinction shapes restart behavior, version rollouts, scale-out lag, and how readiness probes are defined—process up is not the same as model ready. The misconception treats cold start as “just container start.” Decision cue: for any scale or release plan, ask whether new capacity is warm enough for the latency budget before counting it as available serving capacity.
 
 ### What the Interviewer Is Testing
 Model-loading awareness.
@@ -77,7 +77,7 @@ Model-loading awareness.
 Walk through the lifecycle of one inference request in a serving system.
 
 ### Expected Answer
-Request enters the serving interface; admission and concurrency limits decide if it proceeds; it may queue; routing selects a serving target; scheduling assigns a worker, possibly batching; inference executes; response returns or streams. Stages vary by system.
+A request enters the serving interface; admission and concurrency limits decide accept versus reject or delay; it may wait in a queue; routing selects a serving target; scheduling assigns a worker and may form a batch; inference executes; the response returns as a full payload or a stream. Exact stages vary by topology, but the mental model must include admission and queuing—not only “model forward pass.” The weak answer skips everything between client and weights. Decision cue: when latency spikes, map time onto these stages before changing the model or claiming a capacity problem.
 
 ### What the Interviewer Is Testing
 End-to-end serving mental model.
@@ -103,7 +103,7 @@ End-to-end serving mental model.
 Why are unlimited concurrency and unbounded queues unsafe for inference?
 
 ### Expected Answer
-Inference consumes limited memory and compute; unlimited concurrency causes contention, memory exhaustion, and latency collapse. Unbounded queues hide overload, inflate wait time, and serve stale requests. Bounded queues and concurrency limits make pressure explicit; reliability-oriented policy lives in PROD-06.
+Inference consumes limited memory and compute; unlimited concurrency drives contention, memory exhaustion, and latency collapse as work piles onto saturated workers. Unbounded queues hide overload, inflate wait time, and may eventually serve requests that are already useless to the user. Bounded concurrency and queues make pressure visible and force an explicit policy. Detailed shedding and backpressure policy live in PROD-06; serving must still expose the limits. The weak pattern is “queue everything so nothing fails.” Decision cue: prefer early, clear rejection or delay over silent unbounded wait when resources are finite.
 
 ### What the Interviewer Is Testing
 Serving limits and admission.
@@ -129,7 +129,7 @@ Serving limits and admission.
 What do you trade when you enable dynamic batching?
 
 ### Expected Answer
-Throughput and accelerator efficiency improve by grouping compatible requests, but requests wait to form batches (latency), batch size has limits, and variable-length inputs reduce compatibility. Concurrency and batching are different mechanisms. Deep optimization belongs to PROD-08.
+Dynamic batching groups compatible in-flight requests to improve accelerator utilization and throughput, but introduces wait-for-batch latency, size limits, and reduced efficiency when inputs have incompatible shapes or lengths. Concurrency control and batching are different levers—raising concurrency is not the same as forming better batches. Deep efficiency tuning belongs to PROD-08; serving owns the mechanism and its latency trade-off. The misconception is “batching is always faster.” Decision cue: enable or tune batching only when measured throughput gains justify the added wait against the product’s latency budget and request mix.
 
 ### What the Interviewer Is Testing
 Latency–throughput trade-off.
@@ -155,7 +155,7 @@ Latency–throughput trade-off.
 What does streaming change at the serving level?
 
 ### Expected Answer
-It delivers incremental results, improving perceived responsiveness, but holds connections and worker resources longer and creates partial-failure cases. Serving must manage the lifecycle of long-lived responses. It concerns delivery mechanics, not token generation internals (LLM-05).
+Streaming delivers incremental tokens or chunks so users perceive progress sooner, but it holds connections and worker resources for the duration of generation and creates partial-failure and cancellation cases the serving layer must handle. It is a delivery and lifecycle concern, not a claim that inference math is faster, and it is distinct from token-generation internals owned by LLM-05. The weak answer equates streaming with faster inference. Decision cue: adopt streaming when perceived latency matters, and design timeouts, backpressure, and cleanup for long-lived responses rather than treating them like short request/response calls.
 
 ### What the Interviewer Is Testing
 Serving interaction pattern vs generation mechanics.
@@ -181,7 +181,7 @@ Serving interaction pattern vs generation mechanics.
 What can influence a model routing decision, and how is it different from load balancing?
 
 ### Expected Answer
-Capability, request type, model version, latency requirement, cost, and resource needs. Routing chooses *which serving target* is appropriate; load balancing distributes across equivalent replicas of the same target.
+Routing chooses *which serving target* fits the request—capability, request type, model or version, latency or cost policy, resource needs—under normal policy. Load balancing distributes work across equivalent replicas of an already chosen target. The mechanisms may share infrastructure, but the decision criteria differ: policy fit versus replica health and fairness. Treating round-robin as “routing” collapses that distinction and hides policy mistakes when backends are not equivalent. Decision cue: if two backends are not interchangeable for the request’s requirements, you need routing policy first; only then balance across healthy replicas of the selected target.
 
 ### What the Interviewer Is Testing
 Routing semantics.
@@ -207,7 +207,7 @@ Routing semantics.
 How do routing and reliability fallback differ?
 
 ### Expected Answer
-Routing selects the best target under normal conditions based on request and policy. Fallback is a reliability decision to use an alternate path when a target fails or degrades, with its own contract and quality risks (PROD-06). They can share mechanisms but have different intent and ownership.
+Routing selects the preferred target under normal conditions from request attributes and policy. Fallback is a reliability decision to switch to an alternate path when a target fails or degrades, carrying its own contract, quality, and capacity risks—owned with PROD-06. Mechanisms may look similar (another model endpoint), but intent and ownership differ: preference versus recovery. The misconception is “fallback is just routing to another model.” Decision cue: document normal routing separately from failure fallback, including what quality and SLO commitments change when fallback engages.
 
 ### What the Interviewer Is Testing
 Curriculum boundary discipline.
@@ -233,7 +233,7 @@ Curriculum boundary discipline.
 Compare embedded, dedicated, and external-provider serving.
 
 ### Expected Answer
-Embedded: simple, low network hop, couples app and model resources. Dedicated service: isolation and independent tuning/scaling, more components. External provider: low operational burden, but dependency, limited control, and quota/cost exposure. Choose by workload, control, and constraints.
+Embedded serving keeps the model in-process or co-located: simple and low hop cost, but couples app and model resource lifecycles. A dedicated serving service isolates tuning and scaling at the cost of more components and network hops. An external provider minimizes operational burden while exposing dependency, quota, cost, and limited control. Choice follows workload, control needs, and constraints—not a universal ranking. The weak answer asserts “dedicated is always best.” Decision cue: pick the topology that matches isolation and control requirements you can operate, and name the dependency risks you accept.
 
 ### What the Interviewer Is Testing
 Serving-architecture trade-offs.
@@ -259,7 +259,7 @@ Serving-architecture trade-offs.
 Latency spikes at peak: queue depth grows and workers are saturated. Which concerns stay in serving and which move to other chapters?
 
 ### Expected Answer
-Serving: concurrency limits, admission, queue behavior, batching, and routing options. Adding capacity belongs to PROD-07, shedding/backpressure policy to PROD-06, tuning efficiency to PROD-08, and signals to PROD-05. Identify the serving mechanism first, then hand off.
+Stay in serving for concurrency limits, admission, queue behavior, batching settings, and routing options that change how work is accepted and scheduled. Hand off capacity addition to PROD-07, shedding and backpressure policy to PROD-06, efficiency tuning to PROD-08, and signal design to PROD-05. Identify the serving-stage mechanism first so you do not “scale out” as a reflex. Decision cue: if workers are saturated and queues grow, decide whether to tighten admission, change batching/routing, add capacity, or shed—explicitly naming which chapter’s lever you are pulling.
 
 ### What the Interviewer Is Testing
 Boundary-aware diagnosis.
@@ -285,7 +285,7 @@ Boundary-aware diagnosis.
 An interviewer asks how you’d “serve an LLM.” How do you keep serving separate from generation mechanics?
 
 ### Expected Answer
-Describe serving concerns: interface, loading, concurrency, queues, batching, streaming, routing, topology. Reference sampling, decoding, and context handling as generation mechanics owned by LLM-05, and mention only how they affect serving (variable output length, memory) without re-teaching them.
+Answer with serving concerns: interface, model loading and readiness, concurrency and queues, batching, streaming delivery, routing, and topology. Mention sampling, decoding, and context handling only as generation mechanics owned by LLM-05, and only insofar as they affect serving (variable output length, memory pressure, long-lived streams). Do not turn the answer into a decoding lecture. Decision cue: if the discussion drifts into temperature or beam search, redirect to how those choices change serving resource lifetime and latency—then stop at the chapter boundary.
 
 ### What the Interviewer Is Testing
 Scope discipline between serving and generation.

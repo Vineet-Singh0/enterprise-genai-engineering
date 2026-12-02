@@ -30,7 +30,7 @@ concepts_tested:
 Distinguish query normalization, rewriting, and expansion, with an example of each.
 
 ### Expected Answer
-Normalization standardizes representation while preserving meaning (trimming whitespace, or mapping a documented alias). Rewriting expresses the same need in a retrieval-friendlier form (resolving "it" to `worker-v2` when context supports it). Expansion adds alternative terminology to broaden discovery (adding "process termination"). They address different problems and have different risk profiles. Keep the original query as the reference.
+Normalization standardizes representation while preserving meaning (trimming whitespace, or mapping a documented alias). Rewriting expresses the same need in a retrieval-friendlier form (resolving “it” to `worker-v2` when context supports it). Expansion adds alternative terminology to broaden discovery (adding “process termination”). Mechanism: they address different problems—consistency, intent expression, and vocabulary coverage—with different risk profiles. Trade-off/boundary: keep the original query as the reference for audit and fallback; fusion of multi-query lists is RET-08. Misconception: “all three just clean up the query.” Decision: choose the lightest transform that fixes a defined retrieval problem, and reject transforms that cannot prove need preservation.
 
 ### What the Interviewer Is Testing
 Precise vocabulary and awareness of risk differences.
@@ -57,7 +57,7 @@ Precise vocabulary and awareness of risk differences.
 Why can a rewrite keep every keyword and still change the information need?
 
 ### Expected Answer
-Meaning also lives in negation, conditions, scope, quoted text, uncertainty, relationships, and question type. "Not deployed" becoming "deployed", dropping a time range, or turning "might have caused" into "caused" changes the request. A fluent LLM rewrite can add unsupported causes. Preserve the full information need, not just terms.
+Keeping keywords does not preserve meaning: need also lives in negation, conditions, scope, quoted text, uncertainty, relationships, and question type. Mechanism: “not deployed” becoming “deployed,” dropping a time range, or turning “might have caused” into “caused” changes the request; a fluent LLM rewrite can invent unsupported causes while retaining entities. Trade-off/boundary: term overlap with the original is a weak safety check. Misconception: “as long as the entities are kept, it is fine.” Decision: validate rewrites against the full information need—including negations and constraints—and fall back to the original when preservation is uncertain.
 
 ### What the Interviewer Is Testing
 Intent preservation.
@@ -84,7 +84,7 @@ Intent preservation.
 How would you validate an LLM-generated rewrite before using it for retrieval?
 
 ### Expected Answer
-Extract entities, conditions, and constraints from the original; only rewrite when a defined ambiguity or retrieval problem exists; check the candidate for unsupported entities, causes, or changed conditions; deterministic checks for identifiers and known constraints plus optional model-assisted checks; reject uncertain rewrites and fall back to the original query. Model validation is fallible. When ambiguity matters, preserve it or ask for clarification.
+Validate LLM rewrites defensively before they become the retrieval query. Mechanism: extract entities, conditions, and constraints from the original; rewrite only when a defined ambiguity or retrieval problem exists; check the candidate for unsupported entities, causes, or changed conditions using deterministic checks (identifiers, known constraints) plus optional model-assisted review; reject uncertain rewrites and fall back to the original. Trade-off/boundary: model validation is fallible; when ambiguity matters, preserve it or ask for clarification. Misconception: “trust the model if the rewrite reads well.” Decision: gate retrieval on need-preservation checks, not fluency.
 
 ### What the Interviewer Is Testing
 Defensive handling of model output.
@@ -111,7 +111,7 @@ Defensive handling of model output.
 When would you use multi-query retrieval versus decomposition, and what risks does each add?
 
 ### Expected Answer
-Multi-query: several formulations of one need to cover vocabulary differences; risk: duplicates, drift, cost. Decomposition: distinct evidence requirements (e.g., deployment change, failure evidence, related incidents), possibly dependent; risks: lost context, lost constraints (exclusions), lost relationships, scope expansion. Do not decompose just because a query is long. Combining result lists is fusion (RET-08).
+Use multi-query for several formulations of one need to cover vocabulary differences—risks include duplicates, drift, and cost. Use decomposition when the need has distinct evidence requirements (deployment change, failure evidence, related incidents), possibly dependent—risks include lost context, lost exclusions, lost relationships, and scope expansion. Mechanism: do not decompose merely because a query is long; do not flood variants without a defined gap. Trade-off/boundary: combining result lists is fusion (RET-08). Misconception: “generate ten queries and merge them.” Decision: pick multi-query for paraphrase coverage of one need, decomposition for separable evidence goals, and require traces that prove constraints survived.
 
 ### What the Interviewer Is Testing
 Selecting techniques based on problem type.
@@ -138,7 +138,7 @@ Selecting techniques based on problem type.
 What is the difference between a hard constraint and a relevance preference? Give an example where the wording is ambiguous.
 
 ### Expected Answer
-A hard constraint defines eligibility: violators are ineligible regardless of similarity (production only, permitted tenant, exclude staging). A preference helps order eligible results (prefer recently resolved). "Prefer recent incidents" versus "only incidents from the last 30 days" differ materially; if ambiguity matters, apply a defined interpretation policy or ask. Keep mandatory predicates, preferences, and unresolved conditions in separate representations.
+A hard constraint defines eligibility: violators are ineligible regardless of similarity (production only, permitted tenant, exclude staging). A preference helps order eligible results (prefer recently resolved). Mechanism: “prefer recent incidents” versus “only incidents from the last 30 days” differ materially—if ambiguity matters, apply a defined interpretation policy or ask. Trade-off/boundary: keep mandatory predicates, preferences, and unresolved conditions in separate representations so filters never silently absorb soft language. Misconception: “turn every condition into a filter.” Decision: classify each condition as hard, preference, or unresolved before execution, and never let preferences override access or eligibility.
 
 ### What the Interviewer Is Testing
 Faithful constraint modeling.
@@ -165,7 +165,7 @@ Faithful constraint modeling.
 Compare pre-filtering and post-filtering. What does neither guarantee?
 
 ### Expected Answer
-Pre-filtering restricts candidate search to eligible records per engine semantics, helping use a candidate budget; but implementation, efficiency, and exactness vary by engine. Post-filtering retrieves first and removes ineligible records, so it can return fewer than requested (20 candidates, 12 staging, 8 left) even if more eligible records exist. Neither guarantees completeness or exact top-k over all eligible records, and post-filtering must not return ineligible records to fill the count. Vector and index mechanics belong to RET-06/RET-04.
+Pre-filtering restricts candidate search to eligible records per engine semantics, helping use a candidate budget; but implementation, efficiency, and exactness vary by engine. Post-filtering retrieves first and removes ineligible records, so it can return fewer than requested (20 candidates, 12 staging, 8 left) even if more eligible records exist. Neither guarantees completeness or exact top-k over all eligible records, and post-filtering must not return ineligible records to fill the count. Choose the path with eyes open to short or empty result sets, and document which filter mode the system uses so operators do not assume complete eligible top-k. Vector and index mechanics belong to RET-06/RET-04.
 
 ### What the Interviewer Is Testing
 Execution-aware filter reasoning.
@@ -192,7 +192,7 @@ Execution-aware filter reasoning.
 A user asks "How many production timeout incidents involving worker-v2 occurred in October?" What retrieval approach fits and why?
 
 ### Expected Answer
-This is an aggregation over authoritative structured records, so use a structured query with the production, service, and date predicates and access scope applied. A limited semantic result set is not authoritative for an exact count. Text retrieval with metadata constraints fits "find reports explaining" questions; a specific ID is direct structured lookup. Preserve access constraints in either path.
+This need is an aggregation over authoritative structured records, not a “find similar text” task. Mechanism: issue a structured query with production, service, and date predicates plus access scope, and compute the count from eligible records. A limited semantic top-k set is not authoritative for an exact count; text retrieval with metadata constraints fits “find reports explaining…” questions, while a specific ID is direct structured lookup. Trade-off/boundary: preserve access constraints in either path. Misconception: “retrieve top-k with vector search and count them.” Decision: route count/aggregation needs to structured query paths; use semantic retrieval only when the need is explanatory evidence discovery.
 
 ### What the Interviewer Is Testing
 Method selection by information need.
@@ -219,7 +219,7 @@ Method selection by information need.
 A model-generated filter omitted the tenant predicate in a hybrid retrieval setup. What went wrong in design, and what properties should hold?
 
 ### Expected Answer
-Access scope must come from trusted identity and authorization, not user text or model output. User constraints may narrow but never expand scope; model-generated filters cannot override mandatory restrictions; every retrieval path must preserve them; failure to construct a mandatory condition must not become an unrestricted query; empty results do not justify relaxing tenant restrictions. Filtering out unauthorized records at the end is weak defense because they may already have affected model context or caches. Enterprise-wide policy is ENT.
+Access scope must come from trusted identity and authorization, not user text or model output. User constraints may narrow but never expand scope; model-generated filters cannot override mandatory restrictions; every retrieval path must preserve them; failure to construct a mandatory condition must not become an unrestricted query; empty results do not justify relaxing tenant restrictions. Apply mandatory tenant/scope predicates from a trusted control plane before optional model-proposed filters so a generation miss cannot widen eligibility. Filtering out unauthorized records at the end is weak defense because they may already have affected model context or caches. Enterprise-wide policy is ENT.
 
 ### What the Interviewer Is Testing
 Security boundary at the retrieval layer.
@@ -246,7 +246,7 @@ Security boundary at the retrieval layer.
 Why is an empty result not automatically a defect, and why does "remove filters until something returns" fail?
 
 ### Expected Answer
-An empty result can be correct for a valid restrictive request (genuine absence). Silently dropping constraints changes the query meaning (for example returning staging incidents as if they met a production requirement). Any fallback must be explicit, preserve mandatory constraints, and be communicated; for example, offer a wider date range while keeping production and authorization restrictions.
+An empty result can be correct for a valid restrictive request (genuine absence of eligible evidence). Mechanism: silently dropping constraints changes the query meaning—for example returning staging incidents as if they met a production requirement—so “get something back” becomes a correctness failure. Trade-off/boundary: any fallback must be explicit, preserve mandatory constraints (including authorization), and be communicated (e.g., offer a wider date range while keeping production). Misconception: “relax filters in steps to guarantee non-empty output.” Decision: treat empty as a valid outcome unless diagnostics prove predicate/execution error; only offer user-visible, constraint-preserving widenings.
 
 ### What the Interviewer Is Testing
 Constraint integrity under pressure for results.
@@ -300,7 +300,7 @@ Structured, evidence-based triage for query/filter failures.
 Why do constraint correctness, candidate completeness, and ranking quality need separate treatment?
 
 ### Expected Answer
-Returned records can all satisfy the filter while eligible, relevant records were never discovered (approximate search, small exploration budget) and while order is poor. Do not call a result set complete because each item passed the filter. Diagnostics should show requested limit, candidate budget, candidates generated, candidates passing constraints, results returned, and whether search exhausted or hit a budget.
+Filter-correct results can still miss eligible relevants and still be poorly ordered. Mechanism: returned records may all satisfy the filter while eligible, relevant records were never discovered (approximate search, small exploration budget) and while order among eligible items is poor—so “everything passed the filter” does not imply completeness or good ranking. Trade-off/boundary: diagnostics should show requested limit, candidate budget, candidates generated, candidates passing constraints, results returned, and whether search exhausted or hit a budget. Misconception: “everything passed the filter, so retrieval is correct.” Decision: measure and debug constraint fidelity, candidate completeness, and ranking quality as separate guarantees with separate owners (RET-07/08/09).
 
 ### What the Interviewer Is Testing
 Separation of guarantees.
@@ -327,7 +327,7 @@ Separation of guarantees.
 Which concerns here belong to RET-07, and which should you hand to other chapters when a query-processing change hurts results?
 
 ### Expected Answer
-RET-07 owns query transformations, routing, constraint modeling, and filter execution/diagnostics at the query boundary. Lexical and dense behavior → RET-05/06; combining multi-query or multi-retriever results → RET-08; ordering → RET-09; measurement of the change → RET-10; broad cross-stage diagnosis and regression validation → RET-11; autonomous planning → AGT; enterprise authorization policy → ENT. Keep a transformation trace (original, variants, routing, validation, fallback) for investigation.
+RET-07 owns query transformations, routing, constraint modeling, and filter execution/diagnostics at the query boundary. Mechanism: when a query-processing change hurts results, keep a transformation trace (original, variants, routing, validation, fallback) and hand off by layer—lexical/dense behavior → RET-05/06; combining multi-query or multi-retriever results → RET-08; ordering → RET-09; measurement → RET-10; broad cross-stage diagnosis → RET-11; autonomous planning → AGT; enterprise authorization policy → ENT. Trade-off/boundary: rewriting is not a universal retrieval fix. Misconception: “query rewriting fixes any retrieval problem.” Decision: prove the transform preserved need and constraints; escalate elsewhere once the query boundary is verified.
 
 ### What the Interviewer Is Testing
 Ownership-aware scoping.

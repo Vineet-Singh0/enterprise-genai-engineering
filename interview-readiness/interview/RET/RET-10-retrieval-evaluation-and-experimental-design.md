@@ -32,7 +32,7 @@ concepts_tested:
 Why should retrieval evaluation begin with evaluation questions rather than choosing a metric?
 
 ### Expected Answer
-Metrics answer specific claims under assumptions. Starting with “what decision/claim must evidence support?” determines populations, query design, judgment policy, and which metric is fit. Metric-first evaluation often measures something convenient rather than something decision-relevant.
+Metrics answer specific claims under assumptions; they are not self-justifying goals. Mechanism: starting with “what decision/claim must evidence support?” determines populations, query design, judgment policy, and which metric is fit for that claim. Without that claim, teams often optimize the wrong cutoff or population and ship with misleading confidence in a convenient score. Trade-off/boundary: metric-first evaluation often measures something convenient rather than something decision-relevant, producing tidy numbers with weak shipping implications. Misconception: “we always report nDCG@10.” Decision: write the evaluation question and success claim first, then select metrics, cutoffs, and query strata that can support or refute that claim.
 
 ### What the Interviewer Is Testing
 Claim-driven experimental framing.
@@ -59,7 +59,7 @@ Claim-driven experimental framing.
 Why is a production query log not automatically a representative evaluation set, and how would you combine workload and coverage selection?
 
 ### Expected Answer
-Logs reflect observed traffic (often dominated by easy/common queries) and can miss rare but critical scenarios, privacy-restricted cases, or underrepresented failure modes. Use a workload track for production-like claims and a coverage track for critical strata—without conflating membership counts or overstating claims.
+Logs reflect observed traffic—often dominated by easy/common queries—and can miss rare but critical scenarios, privacy-restricted cases, or underrepresented failure modes. Mechanism: use a workload track for production-like claims and a coverage track for critical strata, without conflating membership counts or overstating population claims. Trade-off/boundary: a pure log sample can look “real” while systematically under-testing high-cost failures. Misconception: “random sample from logs is enough for everything.” Decision: design dual tracks with explicit membership rules so workload realism and critical coverage are both evidenced.
 
 ### What the Interviewer Is Testing
 Sampling/representativeness judgment.
@@ -86,7 +86,7 @@ Sampling/representativeness judgment.
 Why is relevance a query–document relationship rather than a property of a document, and when would you prefer binary vs graded judgments?
 
 ### Expected Answer
-The same document can satisfy one information need and fail another (scope, locale, constraints). Binary suits clear accept/reject tasks; graded suits ranking usefulness differences. If using binary metrics on graded labels, define the threshold up front and apply it consistently.
+Relevance is a query–document relationship because the same document can satisfy one information need and fail another (scope, locale, constraints). Mechanism: binary suits clear accept/reject tasks; graded suits ranking usefulness differences; if using binary metrics on graded labels, define the threshold up front and apply it consistently. Trade-off/boundary: corpus “goodness” is not a label. Misconception: “relevant documents are the good ones in the corpus.” Decision: define the judgment unit as (query, document) under a rubric, then choose binary vs graded to match the product decision being measured.
 
 ### What the Interviewer Is Testing
 Judgment design literacy.
@@ -113,7 +113,7 @@ Judgment design literacy.
 Why is an unjudged document not equivalent to a non-relevant document, and how can judgment pooling bias system comparisons?
 
 ### Expected Answer
-Unjudged means unknown under the current pool—not proven irrelevant. Pooling concentrates labels on documents retrieved by participating systems, which can favor those systems and under-credit methods that surface novel relevant docs outside the pool. Incomplete coverage requires explicit policy and caution in claims.
+Unjudged means unknown under the current pool—not proven irrelevant. Mechanism: pooling concentrates labels on documents retrieved by participating systems, which can favor those systems and under-credit methods that surface novel relevant docs outside the pool. When a system retrieves outside the pool, schedule additional judgments or report incomplete-label bias explicitly rather than silently treating unknowns as zeros. Trade-off/boundary: incomplete coverage requires explicit policy and caution in claims. Misconception: “if it’s not labeled relevant, treat it as zero.” Decision: state pooling/coverage policy in the report, avoid silent zero-filling of unjudged docs, and qualify comparisons when novel retrievals are systematically under-labeled.
 
 ### What the Interviewer Is Testing
 Judgment-coverage pitfalls.
@@ -140,7 +140,7 @@ Judgment-coverage pitfalls.
 When would you choose Precision@K vs Recall@K vs MRR vs nDCG, and what claim does each support?
 
 ### Expected Answer
-Precision@K: purity among top-K. Recall@K: fraction of known relevants recovered in top-K. MRR: how soon the first relevant appears. nDCG: graded usefulness with position discount. Choose based on the product decision (e.g., “first hit matters” vs “coverage of all policies”). Conflicting moves across metrics are informative, not a bug.
+Choose metrics by the product claim they support. Mechanism: Precision@K measures purity among top-K; Recall@K measures fraction of known relevants recovered in top-K; MRR measures how soon the first relevant appears; nDCG measures graded usefulness with position discount. Trade-off/boundary: conflicting moves across metrics are informative, not a bug—map each to a decision (“first hit matters” vs “coverage of all policies”). Misconception: listing formulas without decision mapping. Decision: pick the metric set that can refute or support the stated evaluation question, and report disagreements rather than averaging them away.
 
 ### What the Interviewer Is Testing
 Metric–claim fit.
@@ -167,7 +167,7 @@ Listing formulas without decision mapping.
 Why can MRR improve while Recall@K stays unchanged? What does that tell you about the system change?
 
 ### Expected Answer
-MRR can rise if the first relevant moves earlier without increasing how many known relevants appear within K. That suggests ordering/early-rank improvement more than broader coverage of the relevant set. Do not market it as a recall win.
+MRR can rise if the first relevant moves earlier without increasing how many known relevants appear within K. Mechanism: that pattern suggests ordering/early-rank improvement more than broader coverage of the relevant set. Trade-off/boundary: do not market an MRR-only lift as a recall or coverage win; diagnose whether the change mainly reordered already-present relevants. Misconception: “all metrics moved, so everything improved” (or treating any single metric as universal quality). Decision: interpret metric disagreement as evidence about which failure mode changed, and pair claims with the matching metric construct.
 
 ### What the Interviewer Is Testing
 Interpreting metric disagreement.
@@ -194,7 +194,7 @@ Interpreting metric disagreement.
 What is the difference between ANN recall and relevance recall, and why must they not be conflated in an experiment report?
 
 ### Expected Answer
-ANN recall measures recovery of exact-neighbor sets under approximation (RET-06 fidelity). Relevance recall measures recovery of judged relevant items. A system can have high ANN recall and poor relevance, or vice versa depending on embedding quality and labels. Reports must name which construct was measured.
+ANN recall measures recovery of exact-neighbor sets under approximation (RET-06 fidelity). Relevance recall measures recovery of judged relevant items. Mechanism: a system can have high ANN recall and poor relevance, or the reverse, depending on embedding quality and labels. Trade-off/boundary: reports must name which construct was measured; RET-10 owns relevance constructs, while ANN fidelity remains a RET-06 diagnostic. Misconception: using “recall” without saying of what. Decision: label every recall claim as ANN-vs-exact or relevance-vs-judgments, and never treat neighbor fidelity as task success.
 
 ### What the Interviewer Is Testing
 Construct validity across RET-06/10 boundary.
@@ -221,7 +221,7 @@ Using “recall” without saying of what.
 Why can a reranker not recover a document missing from the candidate set, and which chapter owns fixing membership vs measuring the failure?
 
 ### Expected Answer
-Rerankers reorder provided candidates (RET-09). Missing membership is a candidate-generation failure (RET-08; possibly RET-05/06/07 upstream). RET-10 owns measuring/comparing coverage and quality claims; it does not replace fixing assembly. Diagnosis workflows deepen in RET-11.
+Rerankers reorder provided candidates (RET-09); they cannot invent IDs absent from the pool. Mechanism: missing membership is a candidate-generation failure (RET-08; possibly RET-05/06/07 upstream). Eval can surface recall@k or coverage gaps that prove the ID never entered the pool, but the fix still belongs to candidate generation or upstream stages—not to a different metric. Trade-off/boundary: RET-10 owns measuring/comparing coverage and quality claims; it does not replace fixing assembly—diagnosis workflows deepen in RET-11. Misconception: “better eval metrics will make missing docs appear.” Decision: measure coverage separately from ranking quality, attribute missing IDs to membership owners, and use RET-10 to evidence the failure—not to “score” it away.
 
 ### What the Interviewer Is Testing
 Cross-chapter attribution with eval ownership preserved.
@@ -248,7 +248,7 @@ Cross-chapter attribution with eval ownership preserved.
 Why is a production baseline necessary even if a simple baseline already exists, and what goes wrong if you change multiple components at once?
 
 ### Expected Answer
-Simple baselines show basic competitiveness; production baselines answer whether the change improves the system you operate. Changing multiple components without a design that separates effects destroys attribution—you cannot defensibly assign the metric delta to one intervention.
+Simple baselines show basic competitiveness; production baselines answer whether the change improves the system you operate. Mechanism: changing multiple components without a design that separates effects destroys attribution—you cannot defensibly assign the metric delta to one intervention. If multiple changes are unavoidable, use planned ablations or factorials against a frozen production baseline so interactions are measured rather than guessed after the fact. Trade-off/boundary: beating BM25 is not the same as beating today’s serving stack. Misconception: “any improvement over BM25 is enough to ship.” Decision: always compare against the production baseline under controlled single-factor (or planned factorial) changes so shipping claims are attributable.
 
 ### What the Interviewer Is Testing
 Baseline purpose + confound control.
@@ -275,7 +275,7 @@ Baseline purpose + confound control.
 How would you ablate a hybrid retrieval channel without confounding fusion weights or score calibration?
 
 ### Expected Answer
-Disable/enable the channel under controlled fusion settings: keep weights, normalization, disabled-channel behavior, and fallback policy explicit and constant unless those are the factors under test. Separately testing “channel presence” vs “relative influence” prevents false attribution. Record empty-result handling consistently.
+Ablate a hybrid channel under controlled fusion settings. Mechanism: disable/enable the channel while keeping weights, normalization, disabled-channel behavior, and fallback policy explicit and constant unless those are the factors under test; separately testing “channel presence” vs “relative influence” prevents false attribution. Trade-off/boundary: record empty-result handling consistently so disabled channels do not silently change semantics. Misconception: turning a channel off while also retuning RRF weights “to be fair.” Decision: change one factor family at a time and document the held-constant fusion contract for the ablation.
 
 ### What the Interviewer Is Testing
 Ablation hygiene for hybrid systems (RET-08 measured by RET-10).
@@ -302,7 +302,7 @@ Turning a channel off while also retuning RRF weights “to be fair.”
 Why is an offline metric improvement insufficient by itself for production adoption?
 
 ### Expected Answer
-Offline sets may miss live workload mix, user behavior, shared-resource effects, latency/cost constraints, and operational failure modes. Offline evidence supports shipping readiness claims only with stated limitations; online/shadow studies and ops guardrails address different evidence types (PROD owns runtime ops concerns).
+Offline metric gains are necessary evidence for many shipping decisions but insufficient alone. Mechanism: offline sets may miss live workload mix, user behavior, shared-resource effects, latency/cost constraints, and operational failure modes. Trade-off/boundary: offline evidence supports readiness claims only with stated limitations; online/shadow studies and ops guardrails address different evidence types (PROD owns runtime ops concerns). Misconception: “nDCG went up 2% so we deploy.” Decision: pair offline wins with explicit limitation statements and the additional live/ops evidence your adoption risk requires.
 
 ### What the Interviewer Is Testing
 Limits of offline eval.
@@ -329,7 +329,7 @@ Limits of offline eval.
 A teammate says fixed-seed deterministic ranking of log queries creates a statistically random sample. What is missing?
 
 ### Expected Answer
-Deterministic reproducibility ≠ probability sampling. A fixed seed makes selection repeatable; it does not by itself establish a probability design, unbiased estimator, or valid population inference. Claims of statistical randomness need an explicit sampling design and evidence—not just checksum-stable ranking.
+Deterministic reproducibility is not probability sampling. Mechanism: a fixed seed makes selection repeatable; it does not by itself establish a probability design, unbiased estimator, or valid population inference from the log. Trade-off/boundary: checksum-stable ranking is good for re-runs, but claims of statistical randomness need an explicit sampling design and evidence. Misconception: equating “seeded shuffle” with “random representative sample.” Decision: document the sampling design separately from reproducibility controls, and only claim randomness or representativeness when that design actually supports the population inference.
 
 ### What the Interviewer Is Testing
 Reproducibility vs sampling validity (RET-10.01).
@@ -356,7 +356,7 @@ Equating “seeded shuffle” with “random representative sample.”
 What must a reproducible retrieval benchmark report include so another engineer can re-run and interpret the same comparison?
 
 ### Expected Answer
-Evaluation questions/claims; query set + strata/membership; corpus snapshot; judgment rubric/labels + pooling policy; metrics + cutoffs/thresholds; system configs/versions; baselines and controls; operational measurements if claimed; limitations and non-claims. Without these, metric tables are not engineering evidence.
+A reproducible benchmark report must make the comparison re-runnable and interpretable. Mechanism: include evaluation questions/claims; query set plus strata/membership; corpus snapshot; judgment rubric/labels and pooling policy; metrics plus cutoffs/thresholds; system configs/versions; baselines and controls; operational measurements if claimed; limitations and non-claims. Name corpus/index snapshot IDs and judgment versions so re-runs can detect silent drift, and state what the comparison does not claim. Trade-off/boundary: without these, metric tables are not engineering evidence. Misconception: a screenshot of a leaderboard score. Decision: treat the report checklist as a gate—do not accept comparative claims that omit the elements needed to reproduce or bound them.
 
 ### What the Interviewer Is Testing
 Reproducible reporting completeness (RET-10.04).
@@ -383,7 +383,7 @@ A screenshot of a leaderboard score.
 How does RET-10 differ from AGT-10 evaluation, and when would you reference AGT-10 instead of expanding a retrieval benchmark?
 
 ### Expected Answer
-RET-10 evaluates retrieval quality, judgments, metrics, and retrieval experiments. AGT-10 owns agent behavioral evaluation/testing. If the failure is tool-use loops, autonomy bounds, or agent task success, reference AGT-10 rather than forcing agent outcomes into retrieval metrics. RAG answer quality also needs LLM-side context/generation considerations beyond retrieval metrics alone.
+RET-10 evaluates retrieval quality, judgments, metrics, and retrieval experiments; AGT-10 owns agent behavioral evaluation/testing. Mechanism: if the failure is tool-use loops, autonomy bounds, or agent task success, reference AGT-10 rather than forcing agent outcomes into retrieval metrics. Trade-off/boundary: RAG answer quality also needs LLM-side context/generation considerations beyond retrieval metrics alone. Misconception: treating “eval” as one universal dashboard. Decision: keep retrieval claims under RET-10 and escalate agent/behavior claims to AGT-10 with a clear hand-off of what was already measured about retrieval.
 
 ### What the Interviewer Is Testing
 Domain boundary discipline.
@@ -410,7 +410,7 @@ Treating “eval” as one universal dashboard.
 Constraint correctness (e.g., tenant isolation) improved in tests, but relevance metrics are flat. What conclusions are and are not supported?
 
 ### Expected Answer
-You may conclude constraint behavior improved under the tested cases; you may not claim relevance quality improved. A reproducible benchmark report must keep constructs separate, state each claim’s evidence scope, and list explicit non-claims—metric tables alone do not license a broader “quality” conclusion. Offline retrieval metrics also do not establish full answer quality.
+You may conclude constraint behavior improved under the tested cases; you may not claim relevance quality improved. Mechanism: a reproducible benchmark report must keep constructs separate, state each claim’s evidence scope, and list explicit non-claims—metric tables alone do not license a broader “quality” conclusion. Trade-off/boundary: offline retrieval metrics also do not establish full answer quality. Misconception: “quality is up because filters work.” Decision: report constraint and relevance results as separate claims with separate evidence, and refuse to conflate security/eligibility wins with relevance wins.
 
 ### What the Interviewer Is Testing
 Report-backed claim discipline and construct separation (RET-10.04).

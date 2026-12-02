@@ -36,7 +36,7 @@ concepts_tested:
 What is the difference between a program and a process?
 
 ### Expected Answer
-A program is a passive set of instructions and data stored on disk. A process is a running instance: it has an address space, CPU state, open resources, and an OS-managed lifecycle. One program can back many processes, each with independent state.
+A program is a passive artifact: instructions and data residing on storage. A process is a live execution of that program under OS control—own address space, CPU register state, open handles, and a lifecycle from creation through termination. One program can spawn many processes, each with independent memory and resources, so bugs or state in one need not affect another. The common misconception is treating “program” and “process” as synonyms; that blurs static vs running entities. When diagnosing crashes, leaks, or “the app won’t start,” reason about process state and OS management, not merely the binary on disk. Concurrency correctness inside a process is ENG-10’s concern, not ENG-01’s.
 
 ### What the Interviewer Is Testing
 Precision on static vs running entities.
@@ -63,7 +63,7 @@ Precision on static vs running entities.
 Describe how a CPU executes an instruction, and why registers and caches matter.
 
 ### Expected Answer
-The CPU fetches an instruction, decodes it, executes it, and writes results back, repeating continuously. Registers hold operands immediately; caches keep recently used memory close so the CPU avoids slow trips to RAM. Throughput depends heavily on how often data is found nearby.
+The CPU repeatedly fetches an instruction, decodes it, executes it, and writes results back. Registers sit at the top of the hierarchy and hold operands and control state with the lowest latency; caches keep recently or nearby memory contents close so most accesses avoid slow trips to main memory. Throughput therefore depends as much on data locality as on arithmetic. The boundary: a correct instruction stream still stalls if working sets thrash caches. The misconception is “the CPU just runs lines of code”—that skips the memory path that often dominates wall time. When performance matters, ask whether the bottleneck is compute or data movement before rewriting algorithms.
 
 ### What the Interviewer Is Testing
 Basic CPU execution model and the link to memory speed.
@@ -90,7 +90,7 @@ Basic CPU execution model and the link to memory speed.
 Why does a memory hierarchy exist instead of using one large, fast memory?
 
 ### Expected Answer
-Fast memory is expensive and small; large memory is cheaper but slower. A hierarchy exploits locality—programs reuse nearby and recently used data—so most accesses hit fast levels while capacity and cost stay practical. It is an economic and physical compromise, not an accident.
+Fast memory is physically costly and capacity-limited; large memory is cheaper per bit but slower. A hierarchy—registers, caches, RAM, secondary storage—exploits temporal and spatial locality so most accesses hit fast levels while overall capacity and cost stay practical. It is an economic and physical compromise, not an arbitrary layering. The trade-off: miss rates and page faults can erase the benefit when locality is poor. Listing layer names without explaining locality is the weak answer. Decision cue: design and measure for locality first; only then consider buying more RAM or changing storage tiers.
 
 ### What the Interviewer Is Testing
 Understanding the reason behind the design, not just the layers.
@@ -117,7 +117,7 @@ Listing registers, cache, RAM, disk with no reason for the layering.
 Two loops do identical arithmetic over the same large array, but one traverses it sequentially and the other jumps around. Why might their speeds differ sharply?
 
 ### Expected Answer
-Sequential access exhibits spatial locality: cache lines fetched once serve several elements. Scattered access causes frequent cache misses and slow memory fetches. The instruction count is the same; time differs because data movement dominates.
+Sequential traversal exhibits spatial locality: a cache line fetched once serves several consecutive elements, so most accesses hit. Scattered access causes frequent cache and TLB misses and forces repeated trips to slower memory, so wall time diverges even when instruction counts match. Data movement, not arithmetic, dominates. The misconception—“same work means same time”—ignores the hierarchy. Boundary: microbenchmarks that fit in cache can hide this until production data sizes grow. Decision: prefer contiguous layouts and sequential access patterns when performance is I/O- or memory-bound; profile miss behavior before blaming the algorithm’s flop count.
 
 ### What the Interviewer Is Testing
 Applying locality to explain performance, not just defining it.
@@ -144,7 +144,7 @@ Applying locality to explain performance, not just defining it.
 Trace what happens from launching a program to its first instruction running.
 
 ### Expected Answer
-The OS locates the executable, creates a process and address space, loads code/data (often lazily), sets up stack and initial state, and schedules it on a CPU. Execution begins at the entry point; on exit the OS reclaims memory and handles. Each step involves the OS, not just the CPU.
+The OS locates the executable, creates a process and virtual address space, maps or loads code and data (often lazily via demand paging), initializes stack and registers, and schedules the process onto a CPU. Execution begins at the entry point; on exit the OS reclaims memory and file descriptors. Every step involves OS mediation—not “the CPU just loads the file.” The boundary: details of loaders and dynamic linking vary by platform, but the process model is shared. Misconception: treating launch as a single opaque “run” step. When startups fail, distinguish missing binaries, mapping/permission errors, and post-entry crashes; environment and shell tooling deepen in ENG-05.
 
 ### What the Interviewer Is Testing
 End-to-end execution model and OS role.
@@ -171,7 +171,7 @@ End-to-end execution model and OS role.
 What are the main responsibilities of an operating system, and why can’t applications just access hardware directly?
 
 ### Expected Answer
-The OS manages CPU scheduling, memory, files, devices, and isolation. Direct hardware access by every application would allow conflicts, corruption, and security violations. The OS arbitrates shared resources and exposes safer abstractions such as files and processes.
+The OS manages CPU scheduling, memory allocation and protection, filesystems, device access, and isolation between programs. If every application touched hardware directly, concurrent use would cause conflicts, corruption, and security breaches—no trusted arbiter for shared resources. The OS therefore exposes safer abstractions (processes, files, sockets) and mediates privileged operations. Trade-off: mediation adds overhead and policy constraints versus raw hardware control. Misconception: equating the OS with a GUI or app store. Decision: when debugging resource or permission failures, ask which OS abstraction and policy is involved before blaming application logic alone.
 
 ### What the Interviewer Is Testing
 Resource management and protection as the OS purpose.
@@ -198,7 +198,7 @@ Resource management and protection as the OS purpose.
 Compare processes and threads. When would you prefer each?
 
 ### Expected Answer
-Processes have separate address spaces: strong isolation and fault containment, but costlier creation and communication. Threads share an address space: cheaper and easy to share data, but a bug or unsynchronized access affects siblings. Prefer processes for isolation and independence; threads for lightweight cooperation on shared data, accepting ENG-10’s correctness burden.
+Processes own separate address spaces: strong isolation and fault containment, but higher creation and IPC cost. Threads share a process address space: cheaper context and easy shared-memory cooperation, but unsynchronized access or a fatal fault can corrupt or kill siblings. Prefer processes when isolation, independent lifecycle, or separate resource limits matter; prefer threads for lightweight parallelism over shared in-memory structures—accepting ENG-10’s synchronization burden. Misconception: “threads are always faster, so always use threads.” Decision: choose isolation vs sharing from failure domains and communication needs, not from a default fashion.
 
 ### What the Interviewer Is Testing
 Trade-off reasoning and awareness of shared-state risk.
@@ -225,7 +225,7 @@ Trade-off reasoning and awareness of shared-state risk.
 Why can one thread crash an entire process, but one process crashing usually does not crash others?
 
 ### Expected Answer
-Threads share the process’s address space and resources, so memory corruption or an unhandled fatal fault in one can bring down the whole process. Processes are isolated by the OS, which contains the failure to that process. This is the isolation-vs-sharing trade-off in practice.
+Threads share one address space and process-wide resources, so memory corruption, an unhandled fatal signal, or resource exhaustion in one thread can tear down the whole process. Distinct processes are isolated by the OS: separate address spaces and resource accounting contain a crash to that process (barring shared external resources). This is the isolation-versus-sharing trade-off in practice. Misconception: “threads are inherently less stable”—stability follows the sharing model, not mystique. Decision: when failure containment matters more than cheap shared memory, favor process boundaries; when sharing is required, invest in ENG-10-style synchronization and fault handling inside the process.
 
 ### What the Interviewer Is Testing
 Isolation model understanding.
@@ -252,7 +252,7 @@ Isolation model understanding.
 What does a filesystem provide on top of raw storage?
 
 ### Expected Answer
-It maps human-meaningful names and hierarchies to data blocks, tracks metadata (size, permissions, timestamps), manages allocation and free space, and offers file operations. Storage devices only expose blocks; the filesystem gives them structure and meaning.
+Raw devices expose addressable blocks; a filesystem maps hierarchical names to those blocks, tracks metadata (size, permissions, timestamps, ownership), manages allocation and free space, and offers file and directory operations. It turns opaque storage into a structured, permissioned namespace applications can reason about. Trade-off: filesystem policy and journaling add overhead and failure modes (corruption, mount issues) beyond bare block I/O. Misconception: “the filesystem is just where files sit on disk”—that skips the abstraction layer. Decision: when diagnosing missing files or permission errors, separate path/namespace issues from device capacity and block-level health; Linux path tooling lives in ENG-05.
 
 ### What the Interviewer Is Testing
 Abstraction layer comprehension.
@@ -279,7 +279,7 @@ Abstraction layer comprehension.
 What does buffered I/O gain, and what risk does it introduce?
 
 ### Expected Answer
-Buffering batches data to reduce expensive device interactions, improving throughput. The risk is that data accepted by a write call may not be durable yet, so a crash or power loss can lose it, and other readers may see stale data. Durability-critical code must flush or sync explicitly.
+Buffering batches small reads and writes into fewer, larger device operations, cutting syscall and device overhead and often improving throughput. The risk: a successful write call may only update a buffer—data is not yet durable—so crashes or power loss can lose recent writes, and other processes may read stale views until flush. Durability-critical paths must `flush`/`fsync` (or equivalent) deliberately. Misconception: “buffering is always faster with no downside.” Decision: choose buffering for throughput-sensitive bulk I/O; force sync at commit points for crash consistency. Database durability mechanisms deepen in ENG-07, not here.
 
 ### What the Interviewer Is Testing
 I/O cost awareness and durability caution.
@@ -306,7 +306,7 @@ I/O cost awareness and durability caution.
 A program is slow but CPU usage is low. How do you reason about the cause using ENG-01 concepts?
 
 ### Expected Answer
-Low CPU suggests the program is waiting: on disk, network, or other devices (I/O-bound), blocked on memory pressure/paging, or waiting for another process or thread. Check where time is spent and whether the process is blocked, rather than optimizing computation. Measurement tooling belongs to ENG-08.
+Low CPU with high latency usually means the process is waiting: blocked on disk or network I/O, stalled under memory pressure and paging, or waiting on another process/thread or lock. Attribute the bottleneck—compute versus waiting on the hierarchy or devices—before rewriting algorithms. Measurement tooling and profiling practice belong to ENG-08; ENG-01 supplies the mental model. Misconception: immediately “optimize the algorithm” when the CPU is idle. Decision: confirm whether the process is runnable or blocked, identify which resource it awaits, then optimize that path (I/O batching, locality, reducing waits)—not speculative CPU micro-optimizations.
 
 ### What the Interviewer Is Testing
 Bottleneck attribution before optimization.
@@ -333,7 +333,7 @@ Bottleneck attribution before optimization.
 A machine has plenty of free disk but processes are being killed or slowing sharply. Which ENG-01 distinctions help explain this?
 
 ### Expected Answer
-RAM and storage are different resources. Exhausted memory can trigger paging/swapping (very slow) or OS termination of processes, regardless of free disk space. The OS manages memory per process, so diagnosis requires looking at memory use and limits, not storage capacity.
+RAM and disk are different resources. Exhausted physical memory can force heavy swapping (orders-of-magnitude slowdown) or trigger the OS to terminate processes, even when disk free space is abundant. The OS accounts memory per process and may enforce limits independent of storage capacity. Misconception: “free disk means resources are fine.” Boundary: disk-full failures look different (write errors, failed creates); do not conflate them with OOM. Decision: inspect memory use, swap activity, and process limits first; only then consider storage. Database buffer/cache behavior is ENG-07; Linux tooling for inspection is ENG-05.
 
 ### What the Interviewer Is Testing
 Distinguishing memory from storage and OS resource management.

@@ -32,7 +32,8 @@ concepts_tested:
 What is a representation in ML, and why can two models trained on the “same data” behave differently because of it?
 
 ### Expected Answer
-A representation is how real-world objects are encoded as model-usable inputs. Different feature constructions or learned embeddings expose different information/structure, so learning dynamics and errors diverge even with the same raw corpus.
+A representation is how real-world objects are encoded as model-usable inputs—features, embeddings, or other encodings. Different feature constructions or learned embeddings expose different information and structure, so learning dynamics and errors diverge even with the same raw corpus. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “representation just means the dataset.” Decision cue: when models disagree on the same corpus, compare how inputs were encoded before swapping algorithms; the representation may be the real design choice.
+
 
 ### What the Interviewer Is Testing
 Representation as a first-class design choice.
@@ -59,7 +60,8 @@ Representation as a first-class design choice.
 When is hand-crafted feature engineering preferable to learned representations, and when is the reverse true?
 
 ### Expected Answer
-Prefer engineered features when domain constraints must be explicit, auditable, and data is limited. Prefer learned representations when latent structure is hard to hand-specify and there is enough data/objective signal to learn useful features—accepting opacity and objective-mismatch risk.
+Prefer engineered features when domain constraints must be explicit, auditable, and data is limited. Prefer learned representations when latent structure is hard to hand-specify and there is enough data and objective signal to learn useful features—accepting opacity and objective-mismatch risk. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “embeddings always replace feature engineering.” Decision cue: start from constraints and data volume; keep engineered features where auditability matters, and learn representations where hand specs fail and evidence shows lift.
+
 
 ### What the Interviewer Is Testing
 Engineering vs learning trade-off.
@@ -86,7 +88,8 @@ Engineering vs learning trade-off.
 What is an embedding as a distributed representation, and why don’t individual dimensions usually have simple names?
 
 ### Expected Answer
-An embedding maps an object to a vector where meaning is distributed across dimensions shaped by the training objective. Dimensions are typically latent coordinates, not hand-labeled attributes—interpreting dim *i* as “topic X” without evidence is a trap.
+An embedding maps an object to a vector where meaning is distributed across dimensions shaped by the training objective. Dimensions are typically latent coordinates, not hand-labeled attributes—interpreting dim *i* as “topic X” without evidence is a trap. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “each dimension is a feature like in a spreadsheet.” Decision cue: evaluate embeddings by task behavior and geometry under a chosen metric, not by inventing names for axes without measurement.
+
 
 ### What the Interviewer Is Testing
 Distributed representation literacy.
@@ -113,7 +116,8 @@ Distributed representation literacy.
 Why can geometric proximity in embedding space be useful yet still fail as a measure of factual equivalence or causality?
 
 ### Expected Answer
-Training objectives pull related items closer under that objective’s notion of similarity—not truth, entailment, or causal structure. Neighbors can be topically related but factually wrong or spuriously correlated. Task validation is required before trusting neighbors as answers.
+Training objectives pull related items closer under that objective’s notion of similarity—not truth, entailment, or causal structure. Neighbors can be topically related but factually wrong or spuriously correlated. Task validation is required before trusting neighbors as answers. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “nearest neighbor in embedding space is the correct answer.” Decision cue: treat proximity as a retrieval/ranking signal under the trained objective; verify facts and decisions with task labels, not geometry alone.
+
 
 ### What the Interviewer Is Testing
 Geometry ≠ truth.
@@ -140,7 +144,8 @@ Geometry ≠ truth.
 When would you prefer cosine similarity over Euclidean distance for comparing embeddings, and when could that be the wrong choice?
 
 ### Expected Answer
-Cosine focuses on direction and is common when magnitude is dominated by length artifacts and directional alignment matters. Wrong when magnitude carries task signal you need, or when vectors aren’t comparable without consistent normalization/scaling assumptions. Metric choice follows representation properties and task—not habit.
+Cosine focuses on direction and is common when magnitude is dominated by length artifacts and directional alignment matters. It is wrong when magnitude carries task signal you need, or when vectors are not comparable without consistent normalization and scaling assumptions. Metric choice follows representation properties and task—not habit. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “always cosine for embeddings.” Decision cue: inspect whether norms carry meaning; if not, prefer angular measures with consistent normalization; if yes, do not discard magnitude casually.
+
 
 ### What the Interviewer Is Testing
 Metric selection judgment.
@@ -167,7 +172,8 @@ Metric selection judgment.
 How do dimensionality, magnitude, and direction each affect how you should interpret vectors in a representation space?
 
 ### Expected Answer
-Dimensionality sets capacity vs noise/estimation burden. Magnitude can reflect length/scale effects; direction encodes orientation used by angular measures. Ignoring any of the three leads to misuse—e.g., comparing unnormalized vectors with a magnitude-sensitive metric, or assuming more dimensions always help.
+Dimensionality sets capacity versus noise and estimation burden. Magnitude can reflect length or scale effects; direction encodes orientation used by angular measures. Ignoring any of the three leads to misuse—comparing unnormalized vectors with a magnitude-sensitive metric, or assuming more dimensions always help. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: only citing “high-dimensional spaces are weird” without engineering implications. Decision cue: state which geometric property your metric uses, then verify norms and dimensionality against task evidence before scaling the space up.
+
 
 ### What the Interviewer Is Testing
 Geometric literacy without formula dump.
@@ -194,7 +200,8 @@ Only citing “high-dimensional spaces are weird” without engineering implicat
 You reuse embeddings trained for one objective on a different task and neighbors look “semantic” but product metrics don’t improve. What went wrong?
 
 ### Expected Answer
-Objective mismatch: the geometry encodes the old task’s similarities. Cosmetic semantic clusters ≠ task-relevant quality. Re-evaluate with task labels/metrics; consider fine-tuning or different features. Don’t equate visual/neighbor intuition with representation quality.
+Objective mismatch: the geometry encodes the old task’s similarities. Cosmetic semantic clusters are not task-relevant quality. Re-evaluate with task labels and metrics; consider fine-tuning or different features. Don’t equate visual or neighbor intuition with representation quality. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “embeddings are universal; tune the threshold only.” Decision cue: if neighbors look nice but the decision metric is flat, stop threshold-tuning and revisit the training objective or feature set for the actual task.
+
 
 ### What the Interviewer Is Testing
 Representation quality vs vibes.
@@ -221,7 +228,8 @@ Representation quality vs vibes.
 An engineer says dense retrieval is failing “because cosine is wrong” and wants to change only the distance function. What AIF-05 questions should precede RET-06 tuning?
 
 ### Expected Answer
-Ask whether embeddings match the task objective, whether normalization/scaling assumptions hold, and whether quality was measured with task-relevant labels. Distance choice matters, but it won’t fix incompatible representations. RET-06 owns retrieval/ANN system behavior after the representation contract is sane.
+Ask whether embeddings match the task objective, whether normalization and scaling assumptions hold, and whether quality was measured with task-relevant labels. Distance choice matters, but it will not fix incompatible representations. RET-06 owns retrieval and ANN system behavior after the representation contract is sane. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: jumping straight into ANN parameter sweeps as representation theory. Decision cue: validate the embedding contract and task metrics first; only then hand off to RET-06 for search-engine tuning.
+
 
 ### What the Interviewer Is Testing
 AIF-05 ↔ RET-06 boundary under a realistic failure story.
@@ -248,7 +256,8 @@ Jumping straight into ANN parameter sweeps as representation theory.
 Where does AIF-05 stop and LLM-04 begin when discussing “embeddings” in a language-model product?
 
 ### Expected Answer
-AIF-05 owns foundational representation/embedding/similarity concepts. LLM-04 owns embedding systems as interfaces inside language-model stacks. Use AIF-05 to reason about vectors and metrics; use LLM-04 for model embedding contracts/interfaces—don’t merge them into one chapter answer.
+AIF-05 owns foundational representation, embedding, and similarity concepts. LLM-04 owns embedding systems as interfaces inside language-model stacks. Use AIF-05 to reason about vectors and metrics; use LLM-04 for model embedding contracts and interfaces—don’t merge them into one chapter answer. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: explaining tokenizer/model APIs as representation learning foundations. Decision cue: if the question is about geometry and quality of vectors, stay in AIF-05; if it is about LM embedding APIs and contracts, hand off to LLM-04.
+
 
 ### What the Interviewer Is Testing
 AIF ↔ LLM ownership clarity.
@@ -275,7 +284,8 @@ Explaining tokenizer/model APIs as representation learning foundations.
 Cosine similarities are all extremely high and uninformative after a pipeline change. What representation issues do you inspect first?
 
 ### Expected Answer
-Check accidental near-duplicate inputs, collapsed representations, broken normalization, constant vectors, or preprocessing that destroyed variance. Inspect vector norms/distributions and a few nearest-neighbor qualitative cases before blaming the metric library.
+Check accidental near-duplicate inputs, collapsed representations, broken normalization, constant vectors, or preprocessing that destroyed variance. Inspect vector norms and distributions and a few nearest-neighbor qualitative cases before blaming the metric library. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: only swapping cosine for dot product without inspecting vectors. Decision cue: plot or summarize norms and pairwise scores on known distinct items; if everything is near 1, fix the representation pipeline before changing the similarity function.
+
 
 ### What the Interviewer Is Testing
 Degenerate geometry diagnosis.
@@ -302,7 +312,8 @@ Only swapping cosine for dot product without inspecting vectors.
 Why is choosing a distance/similarity measure part of representation quality, not a cosmetic detail?
 
 ### Expected Answer
-The measure defines which differences count. A mismatched metric can invert rankings relative to the task even with good embeddings. Quality evaluation must include the comparison operator under the same assumptions as deployment.
+The measure defines which differences count. A mismatched metric can invert rankings relative to the task even with good embeddings. Quality evaluation must include the comparison operator under the same assumptions as deployment. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “any similarity function is fine if embeddings are good.” Decision cue: evaluate representation + metric as one system; change either only with task-labeled evidence, not aesthetics.
+
 
 ### What the Interviewer Is Testing
 Metric as part of the system.
@@ -329,7 +340,8 @@ Metric as part of the system.
 How would you argue that a representation is “good enough” for a task without claiming universal semantic understanding?
 
 ### Expected Answer
-Define task labels/decisions, choose metrics aligned to that decision, compare against baselines (including engineered features), inspect failure cases/biases, and state limitations. Good enough means evidence on the task—not that the space “understands meaning.”
+Define task labels and decisions, choose metrics aligned to that decision, compare against baselines (including engineered features), inspect failure cases and biases, and state limitations. Good enough means evidence on the task—not that the space “understands meaning.” Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: showing a t-SNE plot as proof. Decision cue: present task metrics, baselines, and failure analysis; refuse universal-understanding claims that outrun the evidence.
+
 
 ### What the Interviewer Is Testing
 Task-bounded quality claims.
@@ -356,7 +368,8 @@ Showing a t-SNE plot as proof.
 How do dense and sparse representations differ in practice, and what trade-off should an engineer articulate?
 
 ### Expected Answer
-Sparse reps concentrate nonzero signal in few coordinates (often more interpretable/explicit); dense embeddings distribute information across many dimensions. Trade interpretability/control vs compact learned similarity capacity—choice depends on task and constraints, not denseness fashion.
+Sparse representations concentrate nonzero signal in few coordinates and are often more interpretable or explicit; dense embeddings distribute information across many dimensions for compact learned similarity. Trade interpretability and control against compact learned similarity capacity—choice depends on task and constraints, not denseness fashion. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “dense is modern; sparse is obsolete.” Decision cue: pick sparse when explicit features and auditability dominate; pick dense when learned similarity capacity wins on measured task metrics.
+
 
 ### What the Interviewer Is Testing
 Dense vs sparse judgment.

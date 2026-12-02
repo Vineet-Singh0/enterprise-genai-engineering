@@ -33,7 +33,7 @@ concepts_tested:
 What is production AI observability, and how does it differ from merely collecting telemetry?
 
 ### Expected Answer
-Observability is designing **sufficient operational evidence** to understand system behavior and support diagnosis/decisions. Telemetry is the raw emitted signals. Collection alone is not observability if signals lack diagnostic value, correlation, quality, or coverage of AI-specific failure modes.
+Production AI observability is designing **sufficient operational evidence** so responders can understand system behavior and make diagnosis or operational decisions under real traffic. Telemetry is the raw emitted data—logs, metrics, traces, and AI-specific events. Collection alone is not observability when signals lack diagnostic value, correlation, quality, coverage of AI failure modes, or sustainable cost. Dashboards without reconstructability are a common false comfort. Decision cue: ask whether a typical AI incident could be localized and explained from existing signals; if not, improve evidence design before adding more charts.
 
 ### What the Interviewer Is Testing
 Evidence-first definition vs tooling-first definition.
@@ -60,7 +60,7 @@ Evidence-first definition vs tooling-first definition.
 Why do production AI systems often need signals beyond classic service latency/error metrics?
 
 ### Expected Answer
-AI paths add behaviors that infra RED metrics miss: model/version changes, token/usage patterns, provider/routing outcomes, queue/inference stalls, tool-call failures, retrieval misses, guardrail outcomes. Without AI-specific signals, teams can see “HTTP 200” while the AI behavior is wrong or degraded.
+AI request paths introduce behaviors that classic RED/USE metrics miss: model and version changes, token and usage patterns, provider or routing outcomes, queue and inference stalls, tool-call failures, retrieval misses, and guardrail or refusal outcomes. A service can return HTTP 200 while the AI behavior is wrong, empty, or degraded. Without AI-specific signals, teams declare health incorrectly. “More dashboards because AI is complex” is not a design. Decision cue: list the AI failure modes you care about and ensure each has at least one diagnosable signal with correlation to the request.
 
 ### What the Interviewer Is Testing
 Motivation for AI-specific operational signals.
@@ -87,7 +87,7 @@ Motivation for AI-specific operational signals.
 How would you use logs, metrics, and traces differently when diagnosing a single failed AI request?
 
 ### Expected Answer
-**Metrics** show aggregate symptoms (error rate, latency). **Traces/spans** show where time and dependency failures occur across the request path. **Logs/events** provide contextual detail (error class, identifiers, stage). You correlate them with shared IDs; no single signal type is usually enough.
+**Metrics** show aggregate symptoms—error rate, latency percentiles, saturation—and whether the failure is widespread. **Traces/spans** locate where time and dependency failures occur along one request path. **Logs/events** supply contextual detail: error class, stage, identifiers, and AI-specific fields. Correlate them with shared request/trace IDs; no single signal type usually suffices. “Just look at logs” loses trend and path structure. Decision cue: start from the symptom in metrics, open the failing request’s trace, then read structured events at the failing span—not the other way around unless you already have the ID.
 
 ### What the Interviewer Is Testing
 Complementary roles of the three signal types.
@@ -114,7 +114,7 @@ Complementary roles of the three signal types.
 You can keep high-cardinality labels (user, prompt-hash, model-params) on every metric. What do you trade?
 
 ### Expected Answer
-Finer diagnosis vs cardinality cost, query degradation, storage growth, and possible privacy risk. Prefer purposeful labels with diagnostic value; push ultra-high-cardinality detail into sampled logs/traces when needed. Signal design is an engineering cost decision, not “more is better.”
+High-cardinality labels buy finer slicing for diagnosis but raise storage cost, slow queries, risk metric explosion, and can create privacy exposure when labels encode user or content identity. Prefer purposeful labels with clear diagnostic value; push ultra-high-cardinality detail into sampled logs or traces. Signal design is an engineering cost and privacy decision, not “more is better.” Decision cue: keep low-cardinality dimensions on metrics for alerting; attach detailed identity and content-derived fields only where retention and access controls match the sensitivity.
 
 ### What the Interviewer Is Testing
 Cardinality/cost/privacy trade-offs.
@@ -141,7 +141,7 @@ Cardinality/cost/privacy trade-offs.
 p95 latency rose, but CPU/memory look fine. Which observability signals would you inspect first for an AI inference path, and what distinctions do they support?
 
 ### Expected Answer
-Inspect request traces for queue wait vs model inference vs downstream dependencies; metrics for provider latency, timeouts, saturation/queue depth; AI signals for model/version/routing shifts; logs for error classes. Goal: distinguish infra health from AI-path stalls/provider/routing issues. Observability supplies the evidence; performance optimization actions belong to PROD-08 once the failing stage is characterized.
+Inspect traces for queue wait versus model inference versus downstream dependency time; metrics for provider latency, timeouts, saturation, and queue depth; AI signals for model, version, and routing shifts; logs for error classes and stage failures. The goal is to distinguish healthy infra resources from AI-path stalls, provider slowness, or routing changes. Observability characterizes the failing stage; performance remediation belongs to PROD-08 once evidence is clear. Jumping to “scale” or “optimize the model” without stage evidence is the weak move. Decision cue: name the dominant latency stage from traces before choosing a fix chapter.
 
 ### What the Interviewer Is Testing
 Signal-driven diagnosis while staying in observability scope (hand-off to PROD-08, not absorbing it).
@@ -168,7 +168,7 @@ Signal-driven diagnosis while staying in observability scope (hand-off to PROD-0
 After a model-version rollout, user complaints rise while HTTP success rate stays flat. What telemetry gaps would you suspect?
 
 ### Expected Answer
-Missing/weak AI-specific signals: model/version not on requests, no quality/refusal/guardrail outcomes, no token/usage anomalies, no correlation from request → generation stage. Classic availability metrics can hide behavioral regressions. Fix evidence design first so the change is diagnosable.
+Suspect missing or weak AI-specific evidence: model/version not attached to requests, no quality/refusal/guardrail outcomes, no token or usage anomalies, and no correlation from request to generation stage. Classic availability metrics can stay green during behavioral regressions. Fix evidence design so the change is diagnosable before arguing about model quality methodology. “Users are wrong; metrics say healthy” is the failure mode. Decision cue: verify that every model or prompt rollout is accompanied by versioned signals and enough post-change visibility to confirm or refute behavioral impact.
 
 ### What the Interviewer Is Testing
 Observability gaps vs “the model got worse” speculation.
@@ -195,7 +195,7 @@ Observability gaps vs “the model got worse” speculation.
 Sketch the observability pipeline from instrumentation to decisions. Where do sampling and correlation belong?
 
 ### Expected Answer
-Instrumentation → telemetry generation → collection/processing → correlation → storage/query → analysis → operational decisions. Sampling/aggregation often sit in generation/collection/processing to control cost; aggressive sampling can drop the rare failure you need. Correlation needs stable identifiers across signals. Architecture must keep evidence trustworthy and sustainable.
+Flow: instrumentation → telemetry generation → collection/processing → correlation → storage/query → analysis → operational decisions. Sampling and aggregation often sit in generation or collection to control cost; aggressive sampling can drop the rare failure you need most. Correlation requires stable identifiers across logs, metrics, and traces. Architecture must keep evidence trustworthy and financially sustainable. “App emits metrics to a vendor UI” skips design. Decision cue: place sampling where you understand loss risk, and require correlation IDs before claiming end-to-end observability.
 
 ### What the Interviewer Is Testing
 PROD-05.03 mental model including sampling trade-offs.
@@ -222,7 +222,7 @@ PROD-05.03 mental model including sampling trade-offs.
 You have rich metrics but cannot reconstruct one bad request end-to-end. What failed in the observability design?
 
 ### Expected Answer
-Likely missing correlation identifiers / trace context, insufficient structured event context, or over-aggressive sampling that dropped the critical spans/logs. Aggregate metrics without reconstructability are a classic observability gap—not a “need more charts” problem.
+Likely missing correlation identifiers or trace context propagation, insufficient structured event context on spans, or over-aggressive sampling that dropped critical spans or logs for the failing request. Aggregate metrics without reconstructability are a classic gap—not solved by more dashboard panels. Tracing is useful beyond microservice fashion statements whenever a request crosses stages or dependencies. Without shared identifiers, even rich aggregates cannot answer what happened to one user. Decision cue: pick a known bad request ID and attempt reconstruction end-to-end; whatever breaks that path is the observability design defect to fix first.
 
 ### What the Interviewer Is Testing
 Correlation and completeness.
@@ -249,7 +249,7 @@ Correlation and completeness.
 How is PROD-05 observability different from evaluation (PROD-11 / AGT-10), and how does that differ again from agent reliability/safety (AGT-11)?
 
 ### Expected Answer
-Observability designs production **operational evidence** of what the system is doing. Evaluation (PROD-11; agent behavioral eval in AGT-10; domain methodology in LLM-08 / RET-10 where those chapters own it) defines whether AI behavior meets quality/acceptance criteria and how to measure that trustworthily—telemetry may *support* evaluation but does not own rubrics, datasets, or judge methodology. AGT-11 owns agent reliability/safety strategy; PROD-05 may emit related operational signals but does not own those controls. Do not collapse “we have dashboards” into “we evaluated quality” or “we made the agent safe.”
+Observability designs production **operational evidence** of what the system is doing under live traffic. Evaluation (PROD-11; agent behavioral eval in AGT-10; domain methodology in LLM-08 / RET-10 where those chapters own it) defines whether AI behavior meets quality/acceptance criteria and how to measure that trustworthily—telemetry may *support* evaluation but does not own rubrics, datasets, or judge methodology. AGT-11 owns agent reliability/safety strategy; PROD-05 may emit related operational signals but does not own those controls. Do not collapse “we have dashboards” into “we evaluated quality” or “we made the agent safe.” Decision cue: separate evidence of runtime behavior from acceptance of quality and from safety strategy, then wire hand-offs explicitly.
 
 ### What the Interviewer Is Testing
 PROD-05 ↔ PROD-11 / AGT-10 eval boundary and PROD-05 ↔ AGT-11 safety hand-off without re-teaching those chapters.
@@ -276,7 +276,7 @@ PROD-05 ↔ PROD-11 / AGT-10 eval boundary and PROD-05 ↔ AGT-11 safety hand-of
 Product wants full prompt/response logging for every request. What observability concerns do you raise?
 
 ### Expected Answer
-Privacy/PII exposure, retention risk, access control, and cost/noise. Prefer privacy-aware signal design: redact/minimize, sample carefully, separate sensitive payloads from operational metadata, retain only what diagnosis requires. Observability must remain sustainable and safe.
+Full prompt/response capture raises privacy and PII exposure, retention and legal risk, access-control burden, storage cost, and noise that can bury operational signals. Prefer privacy-aware design: redact or minimize, sample carefully, separate sensitive payloads from operational metadata, and retain only what diagnosis and compliance require. “Log everything; security can filter later” fails both privacy and usability. Decision cue: define the minimum fields needed for incident reconstruction and quality sampling, then require explicit justification, access controls, and retention limits for any full-content logging.
 
 ### What the Interviewer Is Testing
 Privacy-aware telemetry design.
@@ -303,7 +303,7 @@ Privacy-aware telemetry design.
 For a tool-using AI service, which AI-specific operational signals would you prioritize and why?
 
 ### Expected Answer
-Prioritize signals that diagnose the AI path: tool-call success/failure/latency, tool identity, timeouts, model/version/routing, token/usage, queue/inference timing, and correlation IDs tying request → tool spans. Choose by diagnostic value, privacy, cardinality, and cost—not by copying a vendor checklist.
+Prioritize signals that diagnose the AI path: tool-call success/failure/latency, tool identity, timeouts, model/version/routing, token/usage, queue versus inference timing, and correlation IDs tying request → tool spans. Selection should follow diagnostic value, privacy, cardinality, and cost—not a vendor checklist of every available instrument. Enabling all instrumentation without purpose creates noise and expense. Decision cue: walk a failed tool-using request and list the fields you actually needed; instrument those first, then expand only where remaining blind spots clearly justify the added cost.
 
 ### What the Interviewer Is Testing
 Purposeful AI signal selection.
@@ -330,7 +330,7 @@ Purposeful AI signal selection.
 Telemetry shows rising inference latency and queue depth, and an SLO looks at risk of breach. When do you stay in observability vs hand off to reliability, performance, or incident work—and what does observability *not* own?
 
 ### Expected Answer
-Stay in observability until evidence is sufficient to locate the failing stage and characterize the symptom (which signals, which span, which model/version/routing). Then hand off: **PROD-06** owns reliability policy (SLIs/SLOs/error budgets, timeouts/retries/degradation)—observability can evidence an SLO risk without defining the SLO. **PROD-08** owns performance/cost optimization actions. **PROD-10** owns incident detection/response/runbooks once ops escalation is warranted. Observability owns evidence design; it does not own remediation discipline.
+Stay in observability until evidence is sufficient to locate the failing stage and characterize the symptom—which signals, spans, model/version/routing. Then hand off: **PROD-06** owns reliability policy (SLIs/SLOs/error budgets, timeouts/retries/degradation)—observability can evidence SLO risk without defining the SLO. **PROD-08** owns performance/cost optimization actions. **PROD-10** owns incident detection/response/runbooks once ops escalation is warranted. Observability owns evidence design; it does not own remediation discipline. Decision cue: stop when you can brief another owner with a stage-localized symptom; do not absorb their fix into “more telemetry.”
 
 ### What the Interviewer Is Testing
 PROD-05 ↔ PROD-06 / PROD-08 / PROD-10 boundaries without re-teaching those chapters.
@@ -348,5 +348,3 @@ PROD-05 ↔ PROD-06 / PROD-08 / PROD-10 boundaries without re-teaching those cha
 ### Tags
 - type: `boundary`
 - origin: `new-ir`
-
----

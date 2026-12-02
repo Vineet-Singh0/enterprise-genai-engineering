@@ -38,7 +38,7 @@ concepts_tested:
 What is the difference between an IP address, a port, and a socket, and why does an API client need all three concepts?
 
 ### Expected Answer
-An IP address identifies a host on a network; a port identifies an application endpoint on that host; a socket is the combination used as a communication endpoint. Clients need the destination host and the process/service port to form a usable endpoint—knowing “the server’s IP” alone does not specify which service.
+An IP address names a host (or interface) on a network; a port selects an application endpoint on that host; a socket is the local/remote addressing combination used as a communication endpoint (commonly address + port, plus protocol). An API client must resolve or know the host and target the correct process port—knowing “the server’s IP” alone does not say which service should answer. Misconception: using the three terms interchangeably as “where the server is.” Boundary: NAT and load-balancer topology deepen in ops domains. Decision: when connectivity fails, verify host reachability and listening port separately before blaming application code.
 
 ### What the Interviewer Is Testing
 Addressing precision.
@@ -65,7 +65,7 @@ Using the three terms interchangeably as “where the server is.”
 When would you choose UDP over TCP, and what failure mode makes that choice inappropriate?
 
 ### Expected Answer
-Choose UDP when low overhead and datagram semantics matter more than transport-level reliability/ordering (e.g., some real-time/streaming cases where the app handles loss). Inappropriate when correctness requires reliable, ordered delivery and the application cannot economically reinvent those guarantees—TCP’s state/overhead is then justified.
+Choose UDP when low overhead and datagram semantics matter more than transport-level reliability and ordering—e.g., some real-time or streaming cases where the application tolerates or repairs loss. TCP’s connection state, retransmission, and ordering cost latency and complexity that are justified when correctness requires reliable ordered delivery and reinventing those guarantees in the app is uneconomical. Misconception: “TCP is always better because it’s reliable.” Decision: pick UDP only with an explicit loss/ordering story; otherwise prefer TCP and keep reliability in the transport. Deep WAN tuning and QoS are outside ENG-06 ownership.
 
 ### What the Interviewer Is Testing
 Transport trade-off judgment.
@@ -92,7 +92,7 @@ Transport trade-off judgment.
 Why can DNS caching improve performance yet cause hard-to-debug outages after an endpoint change?
 
 ### Expected Answer
-Caches/TTL reduce repeated lookups, but stale records can send clients to old addresses after migrations until TTL expires or caches refresh. Symptoms look like “random” connectivity to wrong hosts. Diagnosis must include resolution results, not only HTTP status.
+Caches and TTLs avoid repeated lookups, cutting latency and DNS load for stable names. After a migration, stale cached records can keep sending clients to old addresses until TTLs expire or caches are flushed—symptoms look like intermittent or “random” connectivity to the wrong host while HTTP clients appear broken. Misconception: “DNS just maps names; caching doesn’t matter.” Decision: include live resolution results (`dig`/equivalent) and TTL awareness in post-change diagnosis; lower TTLs before planned cutovers when policy allows. Do not start by rewriting application retries alone.
 
 ### What the Interviewer Is Testing
 DNS freshness vs efficiency.
@@ -119,7 +119,7 @@ DNS freshness vs efficiency.
 A client cannot reach an HTTPS API. How do you distinguish DNS failure, TCP connect failure, TLS failure, and HTTP application failure?
 
 ### Expected Answer
-Check name resolution separately; then TCP reachability to host:port; then TLS handshake/certificate trust; then HTTP status/body. Each stage failing points to a different boundary. “Network is down” is not a diagnosis.
+Isolate layers in order: resolve the name independently; test TCP reachability to host:port; inspect TLS handshake and certificate trust; then evaluate HTTP status and body. Each failing stage points to a different owner—wrong name, blocked port, cert/trust mismatch, or application error. “Network is down” is not a diagnosis. Misconception: only retrying the HTTP client library with no per-layer evidence. Decision: stop at the first broken layer and fix that; do not jump to payload or business-logic changes until the channel is proven. Production network ops runbooks are PROD territory.
 
 ### What the Interviewer Is Testing
 Layered troubleshooting discipline.
@@ -146,7 +146,7 @@ Only retrying the HTTP client library with no evidence per layer.
 How do HTTP and HTTPS differ for an application engineer, without diving into deep cryptography?
 
 ### Expected Answer
-Both exchange HTTP messages; HTTPS wraps the channel in TLS so data is encrypted/authenticated in transit and identity of the server can be verified via certificates. Application methods/status semantics remain HTTP’s, but handshake/trust failures become new failure modes.
+Both carry HTTP methods, headers, status codes, and bodies; HTTPS wraps that exchange in TLS so data is encrypted and integrity-protected in transit and the server’s identity can be verified via certificates. Application semantics remain HTTP’s, but new failure modes appear: handshake failures, expired or untrusted certs, and hostname mismatches. Misconception: “HTTPS is a different API style than HTTP.” Decision: treat TLS errors as transport/trust problems, not as REST design issues; fix trust stores and certs before changing API contracts. Deep crypto design is out of ENG-06 scope.
 
 ### What the Interviewer Is Testing
 Secure transport vs message protocol.
@@ -173,7 +173,7 @@ Secure transport vs message protocol.
 Why isn’t every HTTP JSON endpoint automatically “RESTful”?
 
 ### Expected Answer
-REST is a set of architectural constraints (resources, uniform interface, statelessness, etc.). Exposing JSON over HTTP can be RPC-style or ad hoc without resource modeling. Calling something REST requires more than transport+payload format.
+REST is a set of architectural constraints—resource-oriented identification, a uniform interface, stateless interactions, and related ideas—not merely “JSON over HTTP.” An endpoint can be RPC-style (`/doThing`) or ad hoc while still using GET/POST and JSON. Calling something REST requires resource modeling and constraint adherence, not transport plus payload format alone. Misconception: “if it uses GET/POST and JSON, it’s REST.” Decision: describe the API honestly (HTTP+JSON, RPC, or REST-ish) and design URLs and methods from resources when you claim REST; don’t inflate the label for interview polish.
 
 ### What the Interviewer Is Testing
 REST vs generic HTTP API.
@@ -200,7 +200,7 @@ REST vs generic HTTP API.
 Trace a client request to a remote API at a high level: which stages should an engineer be able to name in order?
 
 ### Expected Answer
-Resolve name (if used) → establish transport to address:port → secure channel if HTTPS → send HTTP request with headers/body → server processes → response returns → client deserializes. Latency/errors can accrue at any stage, including downstream dependencies on the server side.
+Resolve the name if a hostname is used; establish transport to address:port; complete a secure channel if HTTPS; send the HTTP request with headers and body; the server processes (including possible downstream calls); the response returns; the client deserializes. Latency and errors can accrue at any stage. Misconception: jumping from “URL” straight to business logic. Decision: when debugging, name the last successful stage and the first failing one—that scopes owners. Server-side dependency waits matter for latency attribution even when the edge accept is fast.
 
 ### What the Interviewer Is Testing
 End-to-end lifecycle mental model.
@@ -227,7 +227,7 @@ Jumping straight from “URL” to “business logic” with no intermediate sta
 Why should downstream dependencies be included when reasoning about request latency?
 
 ### Expected Answer
-A service may accept a connection quickly yet spend most of the time waiting on databases, other APIs, or model providers. Client-observed latency includes those dependency waits. Optimizing only the edge HTTP handler misses the real critical path.
+A service can accept a TCP connection and start HTTP handling quickly yet spend most of the client-visible time waiting on databases, other APIs, queues, or model providers. Observed latency is the sum of local work plus dependency waits along the critical path. Optimizing only the edge handler or blaming “the network RTT” misses where time actually goes. Misconception: assuming latency is only first-hop network delay. Decision: instrument or log per-dependency timings before rewriting serialization or adding retries; escalate to production tracing practices when the path crosses many services (PROD), after ENG-06’s lifecycle model is clear.
 
 ### What the Interviewer Is Testing
 Distributed latency attribution.
@@ -254,7 +254,7 @@ Assuming latency is only network RTT to the first hop.
 What trade-offs do serialization format choices create between services?
 
 ### Expected Answer
-Formats trade human readability, payload size, parsing cost, schema strictness, and compatibility. Verbose text helps debugging; compact/binary may cut cost/latency; schemaful formats improve compatibility but add evolution burden. Choose from constraints, not fashion.
+Formats trade human readability, payload size, parse/serialize CPU, schema strictness, and evolution/compatibility story. Verbose text (e.g., JSON) eases debugging and broad tooling; compact or binary formats can reduce bandwidth and CPU at the cost of opacity; schemaful contracts improve compatibility but add versioning burden. Choose from constraints—debuggability, throughput, ecosystem—not fashion. Misconception: “always use JSON because everyone knows it.” Decision: default to a widely supported text format unless measured size/CPU pressure and shared schema tooling justify binary; version payloads deliberately either way. No fabricated benchmark claims.
 
 ### What the Interviewer Is Testing
 Serialization engineering judgment.
@@ -281,7 +281,7 @@ Serialization engineering judgment.
 TCP connectivity succeeds and HTTP returns 200, but the client still “fails” business-wise. What classes of issues remain, and what does that tell you about blaming “the network”?
 
 ### Expected Answer
-Remaining issues include wrong payload/schema, application-level error encoded as 200, partial success, authz logic, or incorrect deserialization. The transport path worked; the failure is above the network. “Network” is the wrong owner unless evidence points to a layer there.
+Remaining failures include wrong or incomplete payloads, application errors encoded as HTTP 200, partial success semantics, authorization logic that returns “empty success,” or client deserialization mismatches. Mechanism-wise, TCP and HTTP status only prove the channel and envelope worked—not that the business contract was met. The transport path worked; ownership sits above the network layers. Misconception: restarting networks or load balancers first. Trade-off: treating every client “failure” as networking burns ops time while the real bug is schema or app logic. Decision: inspect response body/schema and application logs; treat “network” as cleared unless new evidence implicates a layer there. Hand off to domain/app debugging once connectivity and HTTP success are proven.
 
 ### What the Interviewer Is Testing
 Connectivity ≠ application correctness.
@@ -308,7 +308,7 @@ Restarting networks/load balancers as the first step.
 An LLM provider call times out intermittently from a backend. Which ENG-06 questions do you ask before escalating into model-quality debugging (LLM) or production incident process (PROD)?
 
 ### Expected Answer
-Verify DNS/target stability, TCP/TLS success rates, timeouts vs provider SLA, serialization of requests, and whether retries amplify load. Establish whether the failure is communication-path vs provider/application. Model output quality (LLM) and ops runbooks (PROD) come after the communication boundary is characterized.
+Ask whether DNS/targets are stable, whether TCP/TLS succeed when timeouts occur, how client timeouts compare to provider expectations, whether request serialization/size is unusual, and whether retries amplify load (thundering herd). Characterize the failure as communication-path versus provider/application before touching prompts or models—timeouts can be local deadline, stall, or remote overload. Misconception: immediately swapping models or rewriting prompts. Boundary: model quality is LLM-owned; incident command is PROD—ENG-06 stops once the communication boundary is evidenced. Decision: capture timeout histograms and layer success rates, then escalate with that evidence rather than speculative GenAI changes.
 
 ### What the Interviewer Is Testing
 Boundary-aware diagnosis without GenAI inflation.
@@ -335,7 +335,7 @@ Immediately swapping models or rewriting prompts.
 What problem does networking solve for applications, and why do client–server communication and protocol layers matter at a basic level?
 
 ### Expected Answer
-Networking lets independent systems exchange information so an application can reach remote services (databases, APIs, peers) without sharing a machine. Client–server describes roles: a client initiates requests; a server listens and responds. Protocol layers separate concerns (reachability, transport reliability, application messages) via encapsulation so each layer can evolve without rewriting everything above. Running local code correctly is not the same as successfully communicating with another host.
+Networking lets independent systems exchange information so an application can reach remote services—databases, APIs, peers—without sharing a machine. Client–server roles separate initiation (client requests) from listening/response (server). Protocol layers separate concerns such as reachability, transport reliability, and application messages via encapsulation, so each layer can evolve without rewriting everything above. Running local code correctly is not the same as successfully communicating with another host. Misconception: “networking is just IP addresses and Wi-Fi.” Decision: when remote calls fail, reason layer by layer from addressing up to application messages rather than treating “the network” as a black box.
 
 ### What the Interviewer Is Testing
 Networking purpose, client–server model, and layered protocols.

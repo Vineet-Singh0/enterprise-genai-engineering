@@ -38,7 +38,7 @@ concepts_tested:
 What makes a good unit test, and what is a “unit” in unit testing?
 
 ### Expected Answer
-A unit is a small piece of behavior—often a function or class—tested in isolation. A good unit test is fast, deterministic, independent of other tests, checks observable behavior rather than internals, and fails for one clear reason with a readable name.
+A unit is a small piece of behavior—typically a function, method, or class collaboration—tested in isolation from slow or external dependencies. A good unit test is fast, deterministic, independent of other tests’ order, asserts observable outcomes rather than private internals, and fails for one clear reason under a readable name. Trade-off: extreme isolation can miss integration bugs (covered by other test levels). Misconception: “a test that calls a function and checks it doesn’t crash.” Decision: write the test that would catch the regression you fear; if setup requires half the system, reconsider whether this belongs at unit level.
 
 ### What the Interviewer Is Testing
 Test quality criteria beyond “it passes.”
@@ -65,7 +65,7 @@ Test quality criteria beyond “it passes.”
 How do unit tests and integration tests differ, and how would you balance them?
 
 ### Expected Answer
-Unit tests verify isolated logic quickly; integration tests verify that real components—such as application code and a database—work together across boundaries. Use many unit tests for logic and fewer integration tests for contracts and wiring, accepting slower, heavier checks where interactions matter.
+Unit tests verify isolated logic quickly with minimal dependencies; integration tests exercise real component boundaries—application code with a database, queue, or HTTP peer—so wiring and contracts are proven. Prefer many cheap unit tests for branching logic and fewer, slower integration tests where interactions matter. Misconception: “integration tests are just bigger unit tests.” Trade-off: too few integration tests leave contract bugs; too many make the suite slow and flaky. Decision: place each risk at the cheapest level that can catch it; keep CI feedback fast by not duplicating every unit scenario as an integration case. Full CI/CD design is out of ENG-08 ownership.
 
 ### What the Interviewer Is Testing
 Test-strategy judgment.
@@ -92,7 +92,7 @@ Test-strategy judgment.
 When does mocking help, and when does it make tests worse?
 
 ### Expected Answer
-Mocks isolate code from slow, nondeterministic, or hard-to-trigger dependencies and let you assert interactions. Overuse couples tests to implementation, makes refactoring painful, and lets tests pass while the real integration is broken. Prefer fakes or real components when cheap; mock at true boundaries.
+Mocks (and other doubles) isolate code from slow, nondeterministic, or hard-to-trigger dependencies and let you assert interactions at true boundaries. Overuse couples tests to call sequences and internals, makes refactors brittle, and lets suites pass while real integrations are broken. Prefer fakes or real components when they are cheap and stable; mock where the cost of the real dependency outweighs the risk of over-specification. Misconception: “mock every dependency so tests are pure.” Decision: mock at architectural boundaries you own; do not mock the unit under test’s close collaborators into a script of the implementation.
 
 ### What the Interviewer Is Testing
 Nuance about test doubles.
@@ -119,7 +119,7 @@ Nuance about test doubles.
 Distinguish a stub, a fake, and a mock.
 
 ### Expected Answer
-A stub returns canned responses; a fake is a simplified working implementation (such as an in-memory store); a mock records and verifies interactions such as calls and arguments. Choose by what the test needs: state, behavior, or interaction verification.
+A stub returns canned responses so the unit can proceed without caring how. A fake is a simplified working implementation—such as an in-memory repository—that behaves enough like the real thing for tests. A mock records interactions and verifies calls, arguments, or ordering. Choose by need: state setup, behavioral stand-in, or interaction verification. Misconception: using the three terms interchangeably. Boundary: naming varies by framework, but the roles remain. Decision: start with the simplest double that expresses the contract; escalate to mocks only when the interaction itself is the requirement under test.
 
 ### What the Interviewer Is Testing
 Test-double precision.
@@ -146,7 +146,7 @@ Using the three terms interchangeably.
 Describe your process for debugging an intermittent failure you cannot reproduce on demand.
 
 ### Expected Answer
-Gather evidence (logs, inputs, environment, frequency), look for correlating conditions, narrow the reproduction, form one hypothesis at a time and test it, and verify the fix addresses the root cause. If timing or shared state is suspected, escalate to ENG-10 analysis. Avoid random edits.
+Gather evidence first—logs, inputs, environment, frequency, and last known-good—then look for correlating conditions and narrow reproduction. Form one hypothesis at a time, change one variable, and verify whether the failure mode matches. Confirm the fix addresses root cause, not just a symptom. If timing or shared mutable state is suspected, escalate analysis to ENG-10. Misconception: scattering prints and rerunning until something fails. Decision: instrument for observability of the suspected path before random edits; treat “cannot reproduce” as incomplete evidence, not absence of a bug. Production incident process is PROD-owned.
 
 ### What the Interviewer Is Testing
 Systematic method.
@@ -173,7 +173,7 @@ Systematic method.
 Why is fixing the symptom different from fixing the root cause, and how does a regression test help?
 
 ### Expected Answer
-A symptom fix hides the failure (for example, catching an error) while the underlying defect remains and resurfaces elsewhere. Establishing the root cause lets you correct the actual flaw. A regression test pins the failing scenario so it cannot silently return.
+A symptom fix hides the failure—e.g., catching and swallowing an error or retrying blindly—while the underlying defect remains and resurfaces under different inputs or timing. Root-cause analysis identifies the actual broken invariant or logic and corrects it. A regression test encodes the failing scenario so the defect cannot return silently. Misconception: “if the error stops appearing, it’s fixed.” Decision: before merging a mitigation, ask what still must be true; add a test that fails without the real fix. Symptom mitigations may be temporary if labeled and paired with a follow-up root-cause task.
 
 ### What the Interviewer Is Testing
 Root-cause thinking.
@@ -200,7 +200,7 @@ Root-cause thinking.
 What makes application logs useful, and what should never be logged?
 
 ### Expected Answer
-Useful logs have appropriate levels, timestamps, stable structure, and context such as request or correlation IDs, and they record meaningful events and errors with causes. Avoid secrets, credentials, and unnecessary personal data. Too much noise buries signal and increases cost.
+Useful logs use appropriate levels, timestamps, stable structure, and correlation/request IDs, and they record meaningful events and errors with enough cause context to act. Mechanism: without correlation and stable fields, you cannot reconstruct a single request across components. Avoid secrets, credentials, tokens, and unnecessary personal data—logs leak. Excessive debug noise buries signal and raises storage cost. Misconception: “log everything at debug.” Boundary: production observability platforms deepen outside ENG-08; here the discipline is what developers emit. Decision: log decisions and failures at boundaries; sample or omit high-volume success paths; scrub sensitive fields by default.
 
 ### What the Interviewer Is Testing
 Logging discipline and data-safety awareness.
@@ -227,7 +227,7 @@ Logging discipline and data-safety awareness.
 An endpoint is slow. Before changing any code, what do you do?
 
 ### Expected Answer
-Measure: reproduce under representative conditions, profile to find where time goes (CPU, I/O, dependencies), and identify the dominant bottleneck. Optimize that, then re-measure to confirm improvement. Guessing risks effort on parts that are not the bottleneck.
+Measure first: reproduce under representative load and data, profile or time where wall-clock goes—CPU, I/O, locks, or downstream calls—and name the dominant bottleneck. Only then optimize that path and re-measure to confirm improvement. Guessing (cache everything, rewrite languages) wastes effort on non-bottlenecks and can add complexity without gain. Misconception: jumping to a fashionable optimization. Trade-off: measurement takes time up front but prevents thrashing. Decision: establish a baseline latency/throughput number, change one thing, compare. Distributed tracing in production is PROD; ENG-08 owns the measurement-before-change habit for developers.
 
 ### What the Interviewer Is Testing
 Measurement before optimization.
@@ -254,7 +254,7 @@ Measurement before optimization.
 How do static analysis, linting, and formatting differ?
 
 ### Expected Answer
-Formatting mechanically normalizes code layout. Linting checks code against rules and suspicious patterns. Static analysis examines code without running it, often more deeply (types, data flow, possible defects). They overlap in tooling but answer different questions.
+Formatting mechanically normalizes layout so diffs stay about meaning. Linting applies style and smell rules—unused imports, suspicious patterns—often with auto-fixes. Static analysis examines code without executing it, often more deeply (types, data-flow, possible nulls or unreachable paths). Tools overlap in practice but answer different questions. Misconception: “they all just check style.” Decision: run a formatter universally; enable lints the team will enforce; add deeper static checks where defect classes justify noise. Wire them into the local/dev workflow; CI ownership of gates is adjacent but not ENG-08’s full domain.
 
 ### What the Interviewer Is Testing
 Clean boundaries between code-quality tools.
@@ -281,7 +281,7 @@ Clean boundaries between code-quality tools.
 A team’s linter reports hundreds of warnings and developers have started ignoring it. What do you do?
 
 ### Expected Answer
-Triage: separate real defect-class rules from stylistic noise, fix or auto-fix what is cheap, tune or disable rules with justification, and enforce the agreed set consistently so signal is trusted. Blanket suppression or ignoring output wastes the tool’s value.
+Triage the backlog: separate defect-class rules from stylistic noise, auto-fix or batch-fix cheap items, tune or disable low-value rules with written justification, and enforce the agreed subset so output is trusted again. Mechanism: once developers learn that warnings are ignored, real defects hide in the noise. Ignoring or turning the tool off wastes signal; drowning in unowned warnings does the same. Misconception: “turn the linter off.” Decision: ratchet—fail new violations while retiring old ones—or baseline and pay down by directory. Ownership of the rule set must be explicit or noise returns.
 
 ### What the Interviewer Is Testing
 Pragmatic tool adoption.
@@ -308,7 +308,7 @@ Pragmatic tool adoption.
 Distinguish latency from throughput, and explain why improving one can hurt the other.
 
 ### Expected Answer
-Latency is time to complete one operation; throughput is operations completed per unit time. Batching can raise throughput while increasing per-item latency; reducing queueing for low latency may waste capacity. State which matters for the use case before optimizing.
+Latency is the time to complete one operation; throughput is how many operations complete per unit time. Batching or deeper queues can raise throughput while increasing per-item wait; shrinking queues for low latency can under-utilize capacity and cut throughput. They are related but not synonyms for “speed.” Misconception: treating both as the same metric. Decision: state which SLO matters for the use case (interactive p99 latency vs batch jobs per hour) before optimizing, and measure both so a “win” on one does not silently regress the other. No fabricated numeric claims.
 
 ### What the Interviewer Is Testing
 Performance vocabulary and trade-offs.
@@ -335,7 +335,7 @@ Performance vocabulary and trade-offs.
 All tests pass and coverage is 95%, yet a bug reaches users. What does this say about test suites and coverage metrics?
 
 ### Expected Answer
-Coverage shows which lines executed, not whether behavior was asserted or the right cases were chosen. Gaps include missing edge cases, weak assertions, over-mocking that hides integration failures, and untested interactions. Treat coverage as a diagnostic signal, not a quality guarantee.
+Line coverage shows which statements executed, not whether behavior was asserted, whether oracles were strong, or whether the right scenarios—including edge cases and integrations—were chosen. Gaps include weak asserts, over-mocking that hides broken real wiring, and untested cross-component paths. Coverage is a diagnostic signal, not a quality certificate. Misconception: “we need 100% coverage.” Decision: after a production bug, add a regression test that would have failed, then ask which suite level should own that risk—don’t just chase the coverage percentage.
 
 ### What the Interviewer Is Testing
 Healthy skepticism about metrics.

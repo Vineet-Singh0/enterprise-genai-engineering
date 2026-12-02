@@ -31,7 +31,7 @@ concepts_tested:
 What is dense retrieval, and what must be true about query and document vectors for similarity search to be a valid retrieval operation?
 
 ### Expected Answer
-Dense retrieval encodes queries and documents into continuous vectors and retrieves candidates by comparing those vectors under a configured similarity or distance function. Validity requires an **embedding contract**: compatible model/revision, encoding procedure, dimensions/types, normalization, and similarity semantics so that scores reflect the intended retrieval space—not merely that a nearest-neighbor call returns IDs.
+Dense retrieval encodes queries and documents into continuous vectors and retrieves candidates by comparing those vectors under a configured similarity or distance function. Mechanism: validity requires an **embedding contract**—compatible model/revision, encoding procedure, dimensions/types, normalization, and similarity semantics—so scores reflect the intended retrieval space, not merely that a nearest-neighbor call returns IDs. Trade-off/boundary: lexical matching (RET-05) and hybrid fusion (RET-08) are separate channels; RET-06 owns the dense representation and vector-search contract. Misconception: “we convert text to vectors and find nearest neighbors” with no compatibility story. Decision: treat model identity, encoding path, and score semantics as first-class index contracts before tuning ANN or claiming dense quality.
 
 ### What the Interviewer Is Testing
 Dense retrieval as a representation contract, not “vectors magic.”
@@ -58,7 +58,7 @@ Dense retrieval as a representation contract, not “vectors magic.”
 Why can two 768-dimensional vectors be mathematically comparable yet useless for dense retrieval?
 
 ### Expected Answer
-Dimensional match is not semantic compatibility. Independently trained models (or mismatched query/document encoding paths, prefixes, pooling, or normalization) can share shape while encoding different coordinate systems. Dot products then execute without error but do not rank for the intended task. Compatibility checks must include model identity/revision and encoding procedure, not only `d`.
+Dimensional match is not semantic compatibility. Mechanism: independently trained models—or mismatched query/document encoding paths, prefixes, pooling, or normalization—can share shape while encoding different coordinate systems, so dot products execute without error but do not rank for the intended task. Trade-off/boundary: shape checks are necessary but insufficient; the embedding contract must include model identity/revision and encoding procedure, not only `d`. Misconception: “if the shapes match, the vectors are compatible.” Decision: refuse to compare or serve vectors across unverified encoding contracts, and validate compatibility before attributing failures to ANN or ranking.
 
 ### What the Interviewer Is Testing
 Dimensional vs semantic compatibility.
@@ -85,7 +85,7 @@ Dimensional vs semantic compatibility.
 A knowledge base was indexed with embedding model revision A. The app is upgraded to revision B, but only queries are re-encoded. Dimensions match and the vector database returns results. Retrieval quality collapses. What should you investigate first, and why?
 
 ### Expected Answer
-Investigate the **embedding contract** first: query and document vectors may no longer share a compatible representation space. Same dimensionality does not imply revision compatibility. Treat model revision and encoding configuration as part of the index data contract; a query-only upgrade typically requires corpus re-embedding or an explicit compatibility assessment—not immediate ANN parameter changes.
+Investigate the **embedding contract** first: query and document vectors may no longer share a compatible representation space after a query-only model upgrade. Mechanism: same dimensionality does not imply revision compatibility, so nearest-neighbor APIs can return confident but meaningless neighbors. Trade-off/boundary: treat model revision and encoding configuration as part of the index data contract—typically requiring corpus re-embedding or an explicit compatibility assessment—before touching ANN parameters. Misconception: “tune `efSearch` / increase candidates first.” Decision: freeze ANN knobs, confirm query vs document model/encoding identity, and re-embed or dual-index until the contract is restored.
 
 ### What the Interviewer Is Testing
 Production compatibility failure diagnosis order.
@@ -112,7 +112,7 @@ Production compatibility failure diagnosis order.
 When are cosine similarity, dot product, and Euclidean distance rankings equivalent for dense retrieval, and when do they diverge?
 
 ### Expected Answer
-For nonzero **unit-normalized** vectors, maximizing cosine, maximizing dot product, and minimizing Euclidean distance produce equivalent rankings (via the identity relating squared Euclidean distance to dot product). Without unit normalization, rankings can diverge—dot product can favor large-magnitude vectors while cosine ignores magnitude. Choose the metric from the model’s intended scoring behavior and verify score direction (similarity vs distance).
+For nonzero **unit-normalized** vectors, maximizing cosine, maximizing dot product, and minimizing Euclidean distance produce equivalent rankings (via the identity relating squared Euclidean distance to dot product). Mechanism: without unit normalization, rankings diverge—dot product can favor large-magnitude vectors while cosine ignores magnitude—so “same model, different metric” can reorder results. Trade-off/boundary: choose the metric from the embedding model’s intended scoring behavior and verify score direction (similarity vs distance) as part of the contract. Misconception: “cosine is always better than dot product” without normalization conditions. Decision: lock normalization + metric to the model’s training/serving contract and validate ranking equivalence assumptions before comparing systems.
 
 ### What the Interviewer Is Testing
 Scoring semantics and normalization coupling.
@@ -139,7 +139,7 @@ Scoring semantics and normalization coupling.
 What does exact nearest-neighbor search guarantee in a dense-retrieval system, and what does it *not* guarantee?
 
 ### Expected Answer
-Exact NN guarantees the true nearest neighbors for a **defined search problem**: the current indexed collection, eligibility/filters, configured similarity/distance, numerical representation, and requested \(k\) (including tie handling). It does **not** guarantee semantic relevance—if embeddings fail the information need, exact search faithfully returns the wrong documents. Exactness is a reference for the vector-search objective, not a substitute for relevance judgment.
+Exact NN guarantees the true nearest neighbors for a **defined search problem**: the current indexed collection, eligibility/filters, configured similarity/distance, numerical representation, and requested \(k\) (including tie handling). Mechanism: exactness is relative to that mathematical objective—if embeddings fail the information need, exact search faithfully returns the wrong documents. Trade-off/boundary: exactness is a reference for the vector-search objective and ANN validation, not a substitute for relevance judgment (RET-01/10). Misconception: “exact search always returns the correct documents for the user.” Decision: use exact search as the neighbor-quality baseline and separately judge semantic relevance against task criteria.
 
 ### What the Interviewer Is Testing
 Exactness boundaries vs relevance.
@@ -193,7 +193,7 @@ Scale-driven exact↔ANN decision with evidence mindset.
 Why can ANN improve retrieval latency without guaranteeing the exact nearest neighbors, and how should that affect quality claims?
 
 ### Expected Answer
-ANN reduces search work by exploring promising regions, using compressed representations, or both—so returned neighbors may differ from the exact set. Latency gains come from incomplete exploration relative to exact search, not from better embeddings. Therefore quality claims for ANN configurations must compare approximate results to an exact-search reference (ANN recall) and separately judge semantic relevance. Do not equate “fast” with “correct neighbors” or with “relevant.”
+ANN reduces search work by exploring promising regions, using compressed representations, or both—so returned neighbors may differ from the exact set. Mechanism: latency gains come from incomplete exploration relative to exact search, not from better embeddings or higher relevance. Trade-off/boundary: quality claims for ANN configurations must compare approximate results to an exact-search reference (ANN recall) and separately judge semantic relevance. Misconception: “ANN always returns the nearest vector, just faster.” Decision: publish ANN configs with measured ANN-vs-exact recall and latency, and never equate “fast” with “correct neighbors” or with “relevant.”
 
 ### What the Interviewer Is Testing
 ANN mechanism vs guarantee; ANN recall ≠ relevance.
@@ -220,7 +220,7 @@ ANN mechanism vs guarantee; ANN recall ≠ relevance.
 Exact search ranks a known-relevant document highly, but ANN consistently misses it under the same query vector, filters, and \(k\). What class of problem is this, and what do you check next?
 
 ### Expected Answer
-This pattern points to an **index/search-execution** problem (approximation, index construction, or inconsistent execution), not a primary representation failure—because exact neighbors already place the document correctly in the configured vector space. Next: verify equivalent inputs/constraints between exact and ANN paths, then inspect ANN index build vs query-time parameters (exploration depth, candidate counts, refinement) and index freshness. Do not start by swapping embedding models.
+This pattern points to an **index/search-execution** problem (approximation, index construction, or inconsistent execution), not a primary representation failure—because exact neighbors already place the document correctly in the configured vector space. Mechanism: next verify equivalent inputs/constraints between exact and ANN paths, then inspect ANN index build vs query-time parameters (exploration depth, candidate counts, refinement) and index freshness. Trade-off/boundary: swapping embedding models confuses layers when the representation already ranks correctly under exact search. Misconception: “the embedding model is bad—retrain first.” Decision: hold the embedding contract fixed and repair ANN build/query consistency until ANN recovers the exact neighbors.
 
 ### What the Interviewer Is Testing
 Representation vs search-execution split using exact as reference.
@@ -247,7 +247,7 @@ Representation vs search-execution split using exact as reference.
 A semantically relevant document exists in the corpus but is missing from top-\(k\) dense results under both exact and ANN search. What would you inspect first?
 
 ### Expected Answer
-Treat this as a likely **representation/scoring/corpus** problem: embedding compatibility (model/revision/encoding), vector construction content, similarity semantics/score direction, and whether the document’s vector is present and eligible in the active collection. Increasing ANN search effort will not fix a broken embedding contract. Establish the retrieval contract (query vector, index snapshot, filters, \(k\), parameters) before parameter thrashing.
+Treat this as a likely **representation/scoring/corpus** problem when both exact and ANN miss the document. Mechanism: inspect embedding compatibility (model/revision/encoding), vector construction content, similarity semantics/score direction, and whether the document’s vector is present and eligible in the active collection. Trade-off/boundary: increasing ANN search effort will not fix a broken embedding contract or a missing/ineligible vector. Misconception: “lower latency always means better retrieval” or blaming the LLM first. Decision: establish the retrieval contract (query vector, index snapshot, filters, \(k\), parameters) and fix representation/eligibility before thrashing ANN knobs.
 
 ### What the Interviewer Is Testing
 Diagnostic ordering when exact and ANN both fail.
@@ -274,7 +274,7 @@ Diagnostic ordering when exact and ANN both fail.
 If recall against an exact reference drops after changing ANN search parameters, how do you decide whether the issue is index configuration, query-time exploration, embedding quality, or candidate depth \(k\)?
 
 ### Expected Answer
-Hold the embedding contract fixed and compare under a recorded retrieval contract. If exact search still recovers the document but ANN does not, focus on ANN index-construction vs query-time exploration/refinement—not embeddings. If exact also fails, investigate representation/scoring before ANN knobs. Separately check whether requested \(k\) or filters exclude the document even when neighbors are correct. Change one layer at a time and measure ANN-vs-exact recall, latency, and resource use so correlation is not mistaken for causation.
+Hold the embedding contract fixed and compare under a recorded retrieval contract. If exact search still recovers the document but ANN does not, focus on ANN index-construction vs query-time exploration/refinement—not embeddings. If exact also fails, investigate representation/scoring before ANN knobs. Separately check whether requested \(k\) or filters exclude the document even when neighbors are correct. Keep filters, corpus snapshot, and scoring contract constant across the comparison so an ANN parameter change is not confounded with a different eligible set. Change one layer at a time and measure ANN-vs-exact recall, latency, and resource use so correlation is not mistaken for causation.
 
 ### What the Interviewer Is Testing
 Layered diagnosis across index, query params, representation, and \(k\).

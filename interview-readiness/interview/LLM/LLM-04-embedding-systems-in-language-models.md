@@ -35,7 +35,7 @@ concepts_tested:
 What is an embedding lookup, and why can’t a model just use token ID numbers as inputs?
 
 ### Expected Answer
-A token ID indexes a row of a learned embedding matrix, returning a vector. IDs identify vocabulary entries; their numeric values and distances do not express meaning, so feeding them as measurements would impose false structure. A sequence of \(L\) IDs gives \(L\) vectors.
+A token ID indexes a row of a learned embedding matrix, returning a vector. IDs identify vocabulary entries; their numeric values and distances do not express meaning, so feeding them as measurements would impose false structure. A sequence of \(L\) IDs gives \(L\) vectors. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Embedding converts a word to a number. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 ID vs learned representation.
@@ -62,7 +62,7 @@ ID vs learned representation.
 For vocabulary \(V\), embedding width \(d\), and \(b\) bytes per value, how do you size the embedding table, and what shape does a batch of token IDs produce?
 
 ### Expected Answer
-Shape \((V,d)\); parameters \(V \times d\); raw storage ≈ \(V \times d \times b\) bytes. A batch-first ID tensor \((B,L)\) commonly yields \((B,L,d)\). Raw tensor storage is not total runtime memory; verify actual shapes and tokenizer/model compatibility.
+Shape \((V,d)\); parameters \(V \times d\); raw storage ≈ \(V \times d \times b\) bytes. A batch-first ID tensor \((B,L)\) commonly yields \((B,L,d)\). Raw tensor storage is not total runtime memory; verify actual shapes and tokenizer/model compatibility. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Multiplying by batch size or sequence length when counting parameters. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Shape and parameter accounting.
@@ -89,7 +89,7 @@ Multiplying by batch size or sequence length when counting parameters.
 An embedding lookup crashes or silently misbehaves on some inputs. What do you check?
 
 ### Expected Answer
-Validate that token IDs fall within the table’s range—indexing behavior for invalid IDs differs across libraries, so check explicitly. Confirm tokenizer/model compatibility, then inspect shapes, padding handling (padding gives common length but is not automatically ignored by every operation), and indexing dimensions.
+Validate that token IDs fall within the table’s range—indexing behavior for invalid IDs differs across libraries, so check explicitly. Confirm tokenizer/model compatibility, then inspect shapes, padding handling (padding gives common length but is not automatically ignored by every operation), and indexing dimensions. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Reinstall the library or “pad it more. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Shape/indexing debugging.
@@ -116,7 +116,7 @@ Shape/indexing debugging.
 How do embedding parameters get learned, and why can a gradient exist without an update?
 
 ### Expected Answer
-Embedding rows are trainable parameters; the training objective supplies a signal through computations that use them, backpropagation produces a gradient (same shape as the matrix), and the optimizer applies updates. Rows for tokens that appear receive contributions; unused rows generally receive no direct lookup-derived gradient from that batch. A gradient being present does not guarantee an update (e.g., frozen or non-updated parameters).
+Embedding rows are trainable parameters; the training objective supplies a signal through computations that use them, backpropagation produces a gradient (same shape as the matrix), and the optimizer applies updates. Rows for tokens that appear receive contributions; unused rows generally receive no direct lookup-derived gradient from that batch. A gradient being present does not guarantee an update (e.g., frozen or non-updated parameters). Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Embeddings are pre-defined word meanings. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Parameter, objective, gradient, update distinction.
@@ -143,7 +143,7 @@ Parameter, objective, gradient, update distinction.
 Contrast input token embeddings, contextual hidden states, and retrieval embeddings.
 
 ### Expected Answer
-Input token embeddings are rows from the model’s input embedding parameters, retrieved by ID. Contextual hidden states are produced as the model processes a token within a sequence. Retrieval embeddings are produced or selected for tasks like query–document matching and are owned by RET; being vectors does not make them interchangeable with internal token embeddings.
+Input token embeddings are rows from the model’s input embedding parameters, retrieved by ID. Contextual hidden states are produced as the model processes a token within a sequence. Retrieval embeddings are produced or selected for tasks like query–document matching and are owned by RET; being vectors does not make them interchangeable with internal token embeddings. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “They’re all just embeddings. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Representation taxonomy and RET boundary.
@@ -170,7 +170,7 @@ Representation taxonomy and RET boundary.
 Trace representation flow from token IDs to logits, and note where positional information appears.
 
 ### Expected Answer
-IDs → input embeddings, typically \((B,L,d)\); positional information is distinct from token identity and is incorporated in implementation-dependent ways; Transformer components transform these into contextual hidden states; an output projection maps hidden states to vocabulary-sized logits. Logits are scores, not probabilities or embeddings. Attention mechanics are AIF-07.
+IDs → input embeddings, typically \((B,L,d)\); positional information is distinct from token identity and is incorporated in implementation-dependent ways; Transformer components transform these into contextual hidden states; an output projection maps hidden states to vocabulary-sized logits. Logits are scores, not probabilities or embeddings. Attention mechanics are AIF-07. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Embeddings go into attention and out comes text. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 End-to-end flow without re-teaching transformers.
@@ -197,7 +197,7 @@ End-to-end flow without re-teaching transformers.
 What is weight tying, and what trade-offs should you consider?
 
 ### Expected Answer
-Input embeddings and the output projection may share weights (tied) or be separate; tying reduces parameters but depends on architecture and configuration. Don’t assume—investigate with architecture-aware diagnostics. Also note framework storage orientation can differ from mathematical matrix orientation.
+Input embeddings and the output projection may share weights (tied) or be separate; tying reduces parameters but depends on architecture and configuration. Don’t assume—investigate with architecture-aware diagnostics. Also note framework storage orientation can differ from mathematical matrix orientation. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “All LLMs tie them. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Architecture-aware judgment.
@@ -224,7 +224,7 @@ Architecture-aware judgment.
 When do cosine similarity and Euclidean distance disagree, and what does normalization change?
 
 ### Expected Answer
-Cosine measures directional alignment independent of positive magnitude scaling; Euclidean distance is sensitive to magnitude as well as direction, so they can disagree. Normalization changes how magnitude affects comparisons. Neither proves semantic equivalence; choose a metric for the question and record assumptions.
+Cosine measures directional alignment independent of positive magnitude scaling; Euclidean distance is sensitive to magnitude as well as direction, so they can disagree. Normalization changes how magnitude affects comparisons. Neither proves semantic equivalence; choose a metric for the question and record assumptions. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Higher cosine means same meaning. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Geometry literacy with caution.
@@ -251,7 +251,7 @@ Geometry literacy with caution.
 A colleague shows plausible nearest neighbors and one “gender dimension” to argue the embeddings are high quality. How do you respond?
 
 ### Expected Answer
-Nearest-neighbor lists are exploratory evidence, not proof of quality; individual dimensions often lack simple universal meaning since information can be distributed across coordinates. Geometric diagnostics don’t establish task-specific quality, and biases are a consideration. Use task-specific evaluation (LLM-08) and record assumptions.
+Nearest-neighbor lists are exploratory evidence, not proof of quality; individual dimensions often lack simple universal meaning since information can be distributed across coordinates. Geometric diagnostics don’t establish task-specific quality, and biases are a consideration. Use task-specific evaluation (LLM-08) and record assumptions. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “The neighbors look right, so it’s good. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Interpretation limits.
@@ -278,7 +278,7 @@ Interpretation limits.
 You must inspect a model’s embedding system for a design review. What do you verify and record?
 
 ### Expected Answer
-Record model identity and environment; inspect the actual embedding component rather than assuming structure; verify token-to-vector lookup and shapes; estimate parameter count versus raw storage versus total memory; inspect contextual hidden states; investigate weight tying; run only bounded geometric checks. Report observations separately from conclusions, with limitations.
+Record model identity and environment; inspect the actual embedding component rather than assuming structure; verify token-to-vector lookup and shapes; estimate parameter count versus raw storage versus total memory; inspect contextual hidden states; investigate weight tying; run only bounded geometric checks. Report observations separately from conclusions, with limitations. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Print the embedding matrix and look at it. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Reproducible inspection workflow.
@@ -305,7 +305,7 @@ Reproducible inspection workflow.
 A team wants to reuse a model’s internal token embeddings for document search, or swap in another model’s embeddings because both are 768-wide. What do you say?
 
 ### Expected Answer
-Internal token embeddings aren’t automatically retrieval embeddings; retrieval embedding models and search design are RET’s domain. Equal dimensionality does not imply compatibility—it depends on representation spaces, training objectives, and intended use. Evaluate against the actual task rather than relying on vector size.
+Internal token embeddings aren’t automatically retrieval embeddings; retrieval embedding models and search design are RET’s domain. Equal dimensionality does not imply compatibility—it depends on representation spaces, training objectives, and intended use. Evaluate against the actual task rather than relying on vector size. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Same dimension, so they’re interchangeable. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 LLM-04 ↔ RET boundary and compatibility reasoning.
@@ -332,7 +332,7 @@ LLM-04 ↔ RET boundary and compatibility reasoning.
 Route these: how BPE merges are learned, how attention mixes tokens, how vector databases index, how decoding picks a token. Which are LLM-04?
 
 ### Expected Answer
-None as primary topics. BPE/tokenization → LLM-03; attention/transformer mechanics → AIF-07; vector indexing and retrieval → RET; decoding → LLM-05. LLM-04 owns embedding lookup, matrices and shapes, how embeddings are learned, representation flow, weight tying, geometry limits, and inspection.
+None as primary topics. BPE/tokenization → LLM-03; attention/transformer mechanics → AIF-07; vector indexing and retrieval → RET; decoding → LLM-05. LLM-04 owns embedding lookup, matrices and shapes, how embeddings are learned, representation flow, weight tying, geometry limits, and inspection. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Treating “embeddings” as one undifferentiated topic. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Ownership map.

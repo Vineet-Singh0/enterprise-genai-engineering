@@ -37,7 +37,7 @@ concepts_tested:
 What is the software development lifecycle, and why are feedback loops part of it?
 
 ### Expected Answer
-It is the set of activities that carry a change from understanding the need through specification, planning, implementation, validation, and delivery. Feedback loops matter because new information—failed validation, discovered constraints, changed requirements—sends work back to earlier stages; treating it as strictly linear hides that.
+The software development lifecycle is the set of activities that carry a change from understanding need through specification, planning, implementation, validation, and delivery (and often operation/feedback). Feedback loops matter because failed validation, discovered constraints, or changed requirements send work back to earlier stages—treating the process as a single forward pass hides reality. Misconception: “requirements → code → test → deploy, once.” Boundary: ENG-09 owns the workflow mindset; Git mechanics are ENG-04 and CI/CD platforms are elsewhere. Decision: design work so each stage can fail cheaply and return with evidence rather than pushing uncertainty downstream.
 
 ### What the Interviewer Is Testing
 Lifecycle as iterative system.
@@ -64,7 +64,7 @@ Lifecycle as iterative system.
 What is the difference between a requirement and an acceptance criterion?
 
 ### Expected Answer
-A requirement states what the change must achieve; acceptance criteria are specific, verifiable conditions that determine when it is done. Criteria turn intent into something testable and reduce disagreement about completion.
+A requirement states what the change must achieve—the intent and constraints in stakeholder language. Acceptance criteria are specific, verifiable conditions that decide when that requirement is done, turning intent into checks you can demo or automate. Without criteria, “done” stays political. Misconception: treating them as the same feature list. Trade-off: overly vague criteria invite rework; overly narrow ones miss the real need. Decision: refuse to start implementation until at least a draft of measurable acceptance exists, and refine criteria when exploration reveals better measures. Testing how you verify them deepens in ENG-08.
 
 ### What the Interviewer Is Testing
 Precision about “done.”
@@ -91,7 +91,7 @@ Precision about “done.”
 You are asked to “make search faster.” How do you turn that into work you can start?
 
 ### Expected Answer
-Clarify what “faster” means (which operation, current baseline, target, who is affected), define measurable acceptance criteria, identify constraints and unknowns, and ask or document assumptions. Only then break down tasks. Starting to code against an unmeasurable request invites rework.
+Clarify what “faster” means: which operation or user path, current baseline, target, and who is affected; write measurable acceptance criteria; list constraints (correctness, cost) and unknowns; document assumptions explicitly. Only then break into tasks. Coding against an unmeasurable slogan invites thrashing because “done” cannot be checked. Misconception: “optimize the obvious slow parts” immediately. Boundary: profiling technique is ENG-08; here the skill is turning ambiguity into a contract. Decision: if stakeholders cannot name a metric, propose one (e.g., p95 latency for a named endpoint) and get agreement before spending implementation capacity.
 
 ### What the Interviewer Is Testing
 Handling ambiguity.
@@ -118,7 +118,7 @@ Handling ambiguity.
 How do you break a feature into tasks, and what makes a task well-formed?
 
 ### Expected Answer
-Decompose by outcome into small, independently verifiable steps; identify dependencies and order; surface risky or unknown items early. A good task has a clear result, bounded size, and a way to check completion. Avoid tasks like “implement backend” that hide uncertainty.
+Decompose by outcome into small, independently verifiable steps; map dependencies and order; pull risky or unknown items forward so learning happens early. A well-formed task has a clear result, bounded size, and an explicit check for completion—not “implement backend.” Misconception: listing every file you might edit as a plan. Trade-off: tasks too large hide risk; tasks too tiny create overhead. Decision: if you cannot state how you will know a task is done, split or clarify it before starting. Track dependencies so blocked work is visible.
 
 ### What the Interviewer Is Testing
 Decomposition and dependency awareness.
@@ -145,7 +145,7 @@ Decomposition and dependency awareness.
 Why implement incrementally instead of writing the whole feature and then testing?
 
 ### Expected Answer
-Small steps give fast feedback, so a failure points to the latest small change. Big-bang changes combine many unknowns, making failures hard to localize and rollback costly. Incremental work keeps the system runnable and progress visible.
+Small increments yield fast feedback: a failure points at the latest small change, making localization and rollback cheap. Big-bang delivery combines many unknowns so failures are hard to attribute and costly to reverse. Incremental work keeps the system closer to runnable and makes progress visible to reviewers. Misconception: “both end the same.” Boundary: test design is ENG-08; commit/PR size discipline is ENG-04—ENG-09 owns the implementation rhythm. Decision: ship thin vertical slices that meet a slice of acceptance criteria rather than horizontal layers that cannot be validated until the end.
 
 ### What the Interviewer Is Testing
 Feedback-loop reasoning.
@@ -172,7 +172,7 @@ Feedback-loop reasoning.
 You join a team and must change behavior in a codebase you have never seen. What is your approach?
 
 ### Expected Answer
-Run it first, find the entry point for the behavior, trace the path through code, read relevant tests, and locate the narrowest sensible change point. Confirm understanding with a small experiment or test before editing. Don’t try to read everything.
+Run the system first; find the entry point for the target behavior; trace the call path; read nearby tests and docs; locate the narrowest sensible change point. Confirm understanding with a small experiment or failing test before editing broadly. Do not attempt to read the entire repository. Misconception: “read everything first” or “search-and-edit the first match.” Decision: time-box exploration, write down the path you found, and validate with a teammate if ownership is unclear. Environment setup to even run the app is ENG-05; exploration strategy is ENG-09.
 
 ### What the Interviewer Is Testing
 Targeted exploration strategy.
@@ -199,7 +199,7 @@ Targeted exploration strategy.
 A change looks correct and tests pass, but it breaks an unrelated feature after merge. How could exploring the codebase differently have prevented that?
 
 ### Expected Answer
-Tracing callers and shared code before editing would reveal hidden consumers and shared state. Searching usages, reading tests around the area, and running the broader suite expose side effects. The failure came from changing code without understanding who depends on it.
+Impact analysis before edit—tracing callers, shared helpers, and global/config state—would have revealed hidden consumers. Searching usages, reading tests around shared modules, and running a broader suite expose side effects that unit tests of the edited function miss. The failure came from changing a shared contract without mapping dependents. Misconception: “bad luck; just add more tests next time” without changing exploration habits. Decision: for shared code, require a usage search and targeted regression coverage of known callers before merge; prefer narrow, local changes when possible.
 
 ### What the Interviewer Is Testing
 Impact analysis.
@@ -226,7 +226,7 @@ Impact analysis.
 What is the difference between dependency resolution and a build, and why do both matter for a runnable result?
 
 ### Expected Answer
-Dependency resolution determines and obtains the exact libraries and versions required; a build transforms source plus dependencies into a runnable artifact. Undeclared or drifting dependencies make builds unrepeatable even when the source is unchanged.
+Dependency resolution determines and fetches the exact libraries and versions the project declares (often via lock files). A build transforms source plus those dependencies into a runnable artifact (compile, bundle, package). Undeclared or drifting dependencies make builds unrepeatable even when source is unchanged; a correct resolve with a broken build step still yields nothing runnable. Misconception: “build means compile; deps are whatever is installed.” Decision: commit lockfiles where the ecosystem supports them, and treat resolve + build as one reproducible pipeline. Environment isolation details deepen in ENG-05.
 
 ### What the Interviewer Is Testing
 Build workflow understanding.
@@ -253,7 +253,7 @@ Build workflow understanding.
 A project builds on your machine but fails on a teammate’s. How do you investigate from a workflow perspective?
 
 ### Expected Answer
-Compare declared versus actual inputs: tool and dependency versions, lock files, configuration, build steps, and platform. Find what is undeclared or differs, then declare it so builds are repeatable. Environment setup specifics are owned by ENG-05.
+Compare declared versus actual inputs: toolchain and dependency versions, lock files, configuration, build commands, and OS/platform. Find what is undeclared or differs, then encode it so the next machine matches. “Works on my machine” is a missing declaration, not a personal talent—the workflow failed to capture an input. Misconception: “tell them to reinstall.” Boundary: hands-on env tooling is ENG-05; ENG-09 frames the reproducibility diagnosis in the workflow. Decision: reproduce on a clean environment, diff inputs, then update docs/lockfiles/scripts so both machines share one recipe and the failure cannot recur silently.
 
 ### What the Interviewer Is Testing
 Reproducibility diagnosis.
@@ -280,7 +280,7 @@ Reproducibility diagnosis.
 Why does documentation need to change with the code, and what is change traceability?
 
 ### Expected Answer
-Stale documentation misleads readers and loses intent. Traceability links a change to its reason (requirement or issue), its implementation, and affected docs, so later engineers can understand why it exists. Updating docs is part of finishing the change, not an afterthought.
+Stale docs mislead readers and erase design intent; updating documentation is part of finishing the change, not optional cleanup. Change traceability links a modification to its reason (requirement or issue), its implementation (commits/PRs), and affected docs so later engineers can reconstruct why something exists. Misconception: “code is self-documenting.” Decision: require issue links and doc touchpoints in the definition of done for non-trivial changes. Git/PR mechanics that carry those links are ENG-04; ENG-09 owns why the linkage matters in the workflow.
 
 ### What the Interviewer Is Testing
 Maintenance mindset.
@@ -307,7 +307,7 @@ Maintenance mindset.
 How do you decide whether a repetitive task is worth automating?
 
 ### Expected Answer
-Compare frequency, manual effort, and error risk against the cost of building and maintaining automation. Ensure the process is understood and stable first; otherwise you automate a bad process. Automation needs clear failure handling, logging, and ownership. Full CI/CD design is outside this scope.
+Weigh frequency, manual effort, and human error risk against the cost to build and maintain automation. Automate only after the process is understood and stable—otherwise you encode a bad process and make it harder to change. Automation needs clear failure handling, logging, and an owner who will fix it when it breaks. Misconception: “automate everything as early as possible.” Boundary: full CI/CD pipeline design and deployment platforms are outside ENG-09. Decision: automate high-frequency, error-prone, well-specified steps first; leave rare exploratory work manual until patterns stabilize and the ROI is clear.
 
 ### What the Interviewer Is Testing
 Automation judgment.
@@ -334,7 +334,7 @@ Automation judgment.
 Walk through how you would carry a non-trivial change from request to completion, naming where you loop back.
 
 ### Expected Answer
-Clarify requirements and acceptance criteria; break into tasks; explore affected code; implement incrementally with validation; resolve dependency or build issues as they appear; update docs and records; automate repetitive steps. Loop back when exploration reveals wrong assumptions, validation fails, or requirements change.
+Clarify requirements and acceptance criteria; break into tasks; explore affected code; implement in increments with validation; resolve dependency/build issues as they appear; update docs and traceability records; automate only stable repetitive steps. Loop back when exploration falsifies assumptions, validation fails, or requirements change—do not push forward on a broken premise. Misconception: a purely linear checklist with no feedback. Boundary: hand off Git review detail to ENG-04, tests to ENG-08, env to ENG-05, and deployment CI to other domains. Decision: stop and re-plan at each failed gate rather than accumulating debt until release.
 
 ### What the Interviewer Is Testing
 Integrated workflow reasoning.

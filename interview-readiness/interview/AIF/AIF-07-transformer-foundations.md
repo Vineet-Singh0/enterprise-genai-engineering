@@ -33,7 +33,8 @@ concepts_tested:
 Explain attention in terms of queries, keys, and values.
 
 ### Expected Answer
-Each position forms a query, compared with keys of positions it may attend to. Those compatibility scores are normalized into weights, which combine value vectors into a context-aware output. Queries and keys determine the weights; values supply the information. In self-attention all three come from the same sequence.
+Each position forms a query, compared with keys of positions it may attend to. Those compatibility scores are normalized into weights, which combine value vectors into a context-aware output. Queries and keys determine the weights; values supply the information. In self-attention all three come from the same sequence. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “attention finds the important words” without the Q/K/V mechanism. Decision cue: explain the three roles first; only then discuss which positions are allowed to attend under masking.
+
 
 ### What the Interviewer Is Testing
 Core mechanism in plain terms.
@@ -60,7 +61,8 @@ Core mechanism in plain terms.
 Why are attention scores scaled before the softmax, and why not trust attention weights as a full explanation?
 
 ### Expected Answer
-Scaling keeps score magnitudes from growing with dimension, which would push softmax toward saturated, near one-hot weights. Weights show how values were combined in one operation, not the model’s whole reasoning; heads, layers, and later transformations also shape outputs.
+Scaling keeps score magnitudes from growing with dimension, which would push softmax toward saturated, near one-hot weights and weaken useful soft combinations. Weights show how values were combined in one operation, not the model’s whole reasoning; heads, layers, and later transformations also shape outputs. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: treating scaling as a minor normalization detail or treating weights as a complete explanation. Decision cue: mention scale-for-stability, then refuse to over-interpret a single attention map as the model’s full decision process.
+
 
 ### What the Interviewer Is Testing
 Mechanism intuition and interpretability caution.
@@ -87,7 +89,8 @@ Mechanism intuition and interpretability caution.
 What does multi-head attention add over single-head attention, and how does it differ from adding layers?
 
 ### Expected Answer
-Multiple heads use separate learned projections to compute attention in parallel, then concatenate and project the results. They offer multiple learned views but not guaranteed specialists. Layers repeat transformations in depth; heads operate side by side within a layer.
+Multiple heads use separate learned projections to compute attention in parallel, then concatenate and project the results. They offer multiple learned views but not guaranteed specialists. Layers repeat transformations in depth; heads operate side by side within a layer. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “each head learns a different concept” as a certainty. Decision cue: describe heads as parallel subspaces within a block; do not confuse width-of-attention with depth-of-stacking.
+
 
 ### What the Interviewer Is Testing
 Heads versus depth.
@@ -114,7 +117,8 @@ Heads versus depth.
 Why does a transformer need positional information, and what are the main options?
 
 ### Expected Answer
-Attention alone compares content and does not inherently encode order, so shuffled tokens would look alike. Positional signals fix that: fixed sinusoidal, learned absolute embeddings, or relative approaches that encode relationships between positions. Choices affect length handling and behavior at long context.
+Attention alone compares content and does not inherently encode order, so shuffled tokens would look alike. Positional signals fix that: fixed sinusoidal encodings, learned absolute embeddings, or relative approaches that encode relationships between positions. Choices affect length handling and behavior at long context. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “transformers read left to right” by default. Decision cue: if order matters for the task, name how position is injected; do not assume content attention alone preserves sequence order.
+
 
 ### What the Interviewer Is Testing
 Order handling in attention.
@@ -141,7 +145,8 @@ Order handling in attention.
 Walk through one transformer block and the role of each part.
 
 ### Expected Answer
-Attention mixes information across permitted positions; the position-wise feed-forward network transforms each position’s features with shared parameters; residual connections give direct additive paths; normalization stabilizes activations and training. Blocks stack to repeatedly refine representations at higher cost.
+Attention mixes information across permitted positions; the position-wise feed-forward network transforms each position’s features with shared parameters; residual connections give direct additive paths; normalization stabilizes activations and training. Blocks stack to repeatedly refine representations at higher cost. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “attention does everything; the rest is plumbing.” Decision cue: describe the block as attend → transform → residual/norm, and note that depth multiplies both capacity and compute.
+
 
 ### What the Interviewer Is Testing
 Information flow through components.
@@ -168,7 +173,8 @@ Information flow through components.
 A decoder trained for next-token prediction scores surprisingly well, then fails at generation. What mask-related bug could explain it?
 
 ### Expected Answer
-Missing or incorrect causal masking lets positions see future target tokens during training—information leakage—so training looks easy but generation, which has no future, collapses. Verify mask correctness and target alignment.
+Missing or incorrect causal masking lets positions see future target tokens during training—information leakage—so training looks easy but generation, which has no future, collapses. The mechanism of the bug is train-time access that inference never has. Verify mask correctness and target alignment. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: calling it plain overfitting. Decision cue: if train metrics are unrealistically high for next-token prediction, audit causal masks before changing capacity or data volume.
+
 
 ### What the Interviewer Is Testing
 Masks as information-flow constraints.
@@ -195,7 +201,8 @@ Masks as information-flow constraints.
 Compare encoder-only, encoder-decoder, and decoder-only architectures, and how you would choose.
 
 ### Expected Answer
-Encoder-only uses bidirectional context to build input representations; encoder-decoder encodes a source then generates with cross-attention to it; decoder-only uses causal attention for autoregressive generation. Choose from the task’s information-access needs, sequence lengths, and compute/latency constraints; architecture and training objective go together.
+Encoder-only uses bidirectional context to build input representations; encoder-decoder encodes a source then generates with cross-attention to it; decoder-only uses causal attention for autoregressive generation. Choose from the task’s information-access needs, sequence lengths, and compute/latency constraints; architecture and training objective go together. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “decoder-only is simply the modern one.” Decision cue: pick by whether you need bidirectional encoding, conditioned generation from a source, or open-ended autoregression—and match the training objective to that access pattern.
+
 
 ### What the Interviewer Is Testing
 Requirement-driven selection.
@@ -222,7 +229,8 @@ Requirement-driven selection.
 What is cross-attention and when is it used?
 
 ### Expected Answer
-Cross-attention lets one sequence draw on another: in encoder-decoder models, decoder queries attend to encoder outputs, conditioning generation on the source. It differs from self-attention, which mixes information within one sequence.
+Cross-attention lets one sequence draw on another: in encoder-decoder models, decoder queries attend to encoder outputs, conditioning generation on the source. It differs from self-attention, which mixes information within one sequence. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: treating cross-attention as another name for multi-head attention. Decision cue: if generation must condition on a separate encoded source, explain cross-attention; if everything is one causal stream, stay with decoder-only self-attention.
+
 
 ### What the Interviewer Is Testing
 Self- versus cross-attention.
@@ -249,7 +257,8 @@ Treating cross-attention as another name for multi-head attention.
 Why can training process many positions in parallel while generation is sequential?
 
 ### Expected Answer
-In training with teacher forcing, the true tokens are known, so causal masking lets all positions be predicted at once. At inference, each next token depends on the previously chosen one, so generation proceeds token by token. Training objective and generation procedure are different regimes.
+In training with teacher forcing, the true tokens are known, so causal masking lets all positions be predicted at once. At inference, each next token depends on the previously chosen one, so generation proceeds token by token. Training objective and generation procedure are different regimes. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “the model is faster at training because of GPUs” as the whole explanation. Decision cue: separate teacher-forced parallel training from autoregressive decode; do not expect training throughput patterns to describe generation latency.
+
 
 ### What the Interviewer Is Testing
 Training versus inference.
@@ -276,7 +285,8 @@ Training versus inference.
 What does the KV cache save, what does it cost, and who owns the serving details?
 
 ### Expected Answer
-It reuses previously computed keys and values so earlier tokens are not recomputed at each step, speeding generation, at the price of memory that grows with sequence length and concurrency. AIF-07 owns the intuition; serving and memory management are PROD, and decoding behavior is LLM-05.
+It reuses previously computed keys and values so earlier tokens are not recomputed at each step, speeding generation, at the price of memory that grows with sequence length and concurrency. AIF-07 owns the intuition; serving and memory management are PROD, and decoding behavior is LLM-05. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “it makes the model faster for free.” Decision cue: explain the compute-vs-memory trade-off here, then hand ops and memory management to PROD rather than inventing serving guidance from foundations alone.
+
 
 ### What the Interviewer Is Testing
 Cost intuition with correct scoping.
@@ -303,7 +313,8 @@ Cost intuition with correct scoping.
 Does a longer context window or a bigger model reliably improve a product, and what grows with each?
 
 ### Expected Answer
-Not reliably. Standard full attention scales poorly with sequence length in compute and memory, hurting latency; model size adds capacity and cost with diminishing, non-proportional returns. Decide with task-quality measurements and workload constraints, not parameter counts.
+Not reliably. Standard full attention scales poorly with sequence length in compute and memory, hurting latency; model size adds capacity and cost with diminishing, non-proportional returns. Decide with task-quality measurements and workload constraints, not parameter counts. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “bigger is always better.” Decision cue: measure quality under real latency/memory budgets; expand context or size only when evidence shows lift that clears those costs.
+
 
 ### What the Interviewer Is Testing
 Scaling realism.
@@ -330,7 +341,8 @@ Scaling realism.
 A candidate says “transformers produce embeddings, so that is how semantic retrieval works.” How do you separate the concerns?
 
 ### Expected Answer
-AIF-07 owns how a transformer builds contextual representations internally. Embedding meaning, geometry, and similarity are AIF-05; retrieval pipelines and ranking are RET. Do not re-teach embeddings inside transformer answers or claim internal states equal a retrieval system.
+AIF-07 owns how a transformer builds contextual representations internally. Embedding meaning, geometry, and similarity are AIF-05; retrieval pipelines and ranking are RET. Do not re-teach embeddings inside transformer answers or claim internal states equal a retrieval system. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: explaining vector search as part of attention. Decision cue: acknowledge transformers can emit vectors, then hand geometry/quality to AIF-05 and retrieval systems to RET.
+
 
 ### What the Interviewer Is Testing
 AIF-07 ↔ AIF-05/RET boundary.
@@ -357,7 +369,8 @@ Explaining vector search as part of attention.
 You are asked how to quantize, batch, and serve a transformer at scale. What do you cover from AIF-07, and what do you defer?
 
 ### Expected Answer
-From AIF-07: why generation is sequential, what attention and the KV cache cost in compute and memory. Defer GPU optimization, quantization, serving, and reliability to PROD, and model APIs, tokenization, and decoding systems to LLM.
+From AIF-07: why generation is sequential, and what attention and the KV cache cost in compute and memory. Defer GPU optimization, quantization, serving, and reliability to PROD, and model APIs, tokenization, and decoding systems to LLM. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: improvising serving advice from foundations alone. Decision cue: give the compute/memory intuition, then explicitly hand off implementation and ops to PROD/LLM rather than guessing deployment recipes.
+
 
 ### What the Interviewer Is Testing
 Foundations versus production scope.

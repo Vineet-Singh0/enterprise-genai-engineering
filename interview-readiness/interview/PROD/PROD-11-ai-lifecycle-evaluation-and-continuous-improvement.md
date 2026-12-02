@@ -25,7 +25,7 @@ concepts_tested:
 What changes make up an AI system’s lifecycle, and why isn’t “model version” enough?
 
 ### Expected Answer
-Model, application, configuration (including prompts), retrieval configuration, dependency, and infrastructure/runtime changes can each alter behavior. A model name or “latest” alias isn’t a stable reference; a unified system version with immutable references enables traceability and rollback.
+Lifecycle changes include model, application code, configuration (including prompts), retrieval configuration, dependencies, and infrastructure/runtime changes—each can alter behavior independently. A model name or mutable "latest" alias is not a stable system reference. A unified system version with immutable references to these parts enables traceability and rollback when quality regresses. "Just version the model" misses prompt and retrieval drift. Prefer digests or immutable tags over floating aliases in every environment. Decision cue: when behavior changes, ask which lifecycle component moved; require immutable IDs for every component that can affect outputs.
 
 ### What the Interviewer Is Testing
 Whole-system lifecycle view.
@@ -51,7 +51,7 @@ Whole-system lifecycle view.
 Why should prompt and retrieval changes be treated as lifecycle changes?
 
 ### Expected Answer
-They independently alter behavior as much as code or model changes but are often mutable and edited casually. Treating them as configuration with versioning, qualification, and controlled release prevents uncontrolled regressions.
+Prompt and retrieval configuration can alter behavior as much as code or model changes, yet they are often edited casually and left mutable in production. Treating them as configuration with versioning, qualification, and controlled release prevents uncontrolled regressions and enables rollback. Calling them "just text edits" is how production quality silently moves without a paper trail. Store who changed what and why so regressions can be attributed quickly. Decision cue: put prompts and retrieval settings under the same change-control expectations as application releases—identity, review, evaluation evidence, and promotion.
 
 ### What the Interviewer Is Testing
 Configuration lifecycle discipline.
@@ -77,7 +77,7 @@ Configuration lifecycle discipline.
 Why is operational health not AI quality, and what signals address quality in production?
 
 ### Expected Answer
-A service can be fast and error-free while giving worse answers. Quality needs baselines and signals: AI quality measures, behavioral signals, business outcomes, and human feedback. Multiple signals are stronger than one.
+A service can meet latency and error SLOs while producing worse answers. Quality needs baselines and dedicated signals: AI quality measures, behavioral indicators, business outcomes, and human feedback. Multiple signals are stronger than any single score and reduce gaming. "If errors are low, quality is fine" confuses reliability with quality. Wire quality alerts to owners the same way you wire latency alerts. Decision cue: maintain separate operational health and quality views; escalate quality regressions through evaluation and change control even when reliability dashboards are green.
 
 ### What the Interviewer Is Testing
 Separation of reliability from quality.
@@ -103,7 +103,7 @@ Separation of reliability from quality.
 Distinguish regression, drift, and behavioral degradation.
 
 ### Expected Answer
-Regression: quality worsens relative to a baseline, often after a change but not necessarily a model change. Drift: inputs, outputs, tasks, behavior, configuration, or environment shift over time. Degradation: observed decline in behavior. Drift isn’t automatically failure, and no detected drift doesn’t prove quality.
+Regression means quality worsens relative to a baseline, often after a change but not necessarily a model change. Drift means inputs, outputs, tasks, behavior, configuration, or environment shift over time—detected change, not automatically failure. Behavioral degradation is observed decline in behavior that may stem from regression, drift, or both. Equating all three with "the model got worse" loses diagnostic precision. Name the baseline and time window whenever you claim regression or drift. Decision cue: classify the observation (worse vs baseline, distribution shift, or perceived decline), then choose investigation and gates accordingly.
 
 ### What the Interviewer Is Testing
 Conceptual precision.
@@ -129,7 +129,7 @@ Conceptual precision.
 Quality drops with no model change and no deployment. What could explain it?
 
 ### Expected Answer
-Input drift or task drift, provider-side model behavior change, configuration or retrieval-data changes, dependency/environment drift, or data staleness. Compare against baselines and correlate with change records; treat as hypothesis-driven investigation with evidence.
+Candidates include input or task drift, provider-side model behavior change, configuration or retrieval-data changes outside the app deploy, dependency or environment drift, and data staleness. Compare against baselines and correlate with change records; investigate with hypotheses and evidence rather than anecdotes. "Users are asking harder questions" may be task drift—but it still needs measurement before you accept it. Prefer a short hypothesis list with owners over a single speculative narrative. Decision cue: expand the change lens beyond your deploy pipeline; check provider, data, and config lineage before concluding nothing changed.
 
 ### What the Interviewer Is Testing
 Regression without a deploy.
@@ -155,7 +155,7 @@ Regression without a deploy.
 What role do quality baselines play, and what are their risks?
 
 ### Expected Answer
-They provide a reference for comparison and regression detection. Risks: a stale or unrepresentative baseline, or one that normalizes gradual decay. Baselines must be revisited deliberately, not treated as permanent truth.
+Baselines provide a reference for comparison and regression detection so teams can say "worse than what." Risks include stale or unrepresentative baselines and baselines that quietly normalize gradual decay if never refreshed with intent. Setting a baseline once at launch and never revisiting it creates false confidence as the product evolves. Schedule baseline review as an explicit lifecycle task, not an afterthought. Decision cue: revisit baselines when product tasks, data, or acceptance criteria change—and document why the current baseline remains valid.
 
 ### What the Interviewer Is Testing
 Baseline judgment.
@@ -181,7 +181,7 @@ Baseline judgment.
 What is an evaluation gate, and how does it differ from a deployment gate?
 
 ### Expected Answer
-An evaluation gate qualifies a change using evidence against acceptance criteria (absolute and relative); a deployment gate controls release mechanics and operational readiness (PROD-04). Both inform release; PROD-11 answers “acceptable?”, PROD-04 “how to release?”.
+An evaluation gate qualifies a change using evidence against acceptance criteria—absolute and relative to baseline. A deployment gate (PROD-04) controls release mechanics and operational readiness. Both inform whether to ship, but PROD-11 answers "is the AI change acceptable?" while PROD-04 answers "how do we release safely?" Calling any CI check "a gate" without this split loses clarity. Fail closed on missing evaluation evidence for high-blast-radius AI changes. Decision cue: require evaluation evidence before progressive exposure for quality-affecting changes, and keep operational gates distinct but both mandatory for risky releases.
 
 ### What the Interviewer Is Testing
 Gate boundary clarity.
@@ -207,7 +207,7 @@ Gate boundary clarity.
 An aggregate quality score improves, but one user segment regresses. Do you ship?
 
 ### Expected Answer
-Improvement isn’t enough: check segment and failure-mode regressions and guardrails, since multidimensional quality can hide harm. Decide using acceptance criteria, change scope and reversibility, possibly limiting exposure or fixing before shipping.
+Aggregate improvement is not enough: check segment and failure-mode regressions and guardrails, because multidimensional quality can hide concentrated harm. Decide using acceptance criteria, change scope, reversibility, and possibly limited exposure or a fix-before-ship path. Shipping because "the average went up" is a classic quality-governance failure. Write the segment criteria into the gate so averages cannot quietly override them. Decision cue: if a protected or high-severity segment regresses beyond criteria, block or narrowly canary; do not let a global mean override segment acceptance rules.
 
 ### What the Interviewer Is Testing
 Multidimensional acceptance reasoning.
@@ -233,7 +233,7 @@ Multidimensional acceptance reasoning.
 When would you use shadow, canary, or A/B validation for an AI change?
 
 ### Expected Answer
-Shadow: compare behavior on real traffic without user impact. Canary: limited real exposure with monitoring. A/B: controlled comparison of outcomes. Choose by change risk, reversibility, and evidence needed; confidence depends on sample size and signal quality.
+Shadow compares candidate behavior on real traffic without user-facing impact—good for risk discovery. Canary exposes a limited cohort with monitoring—good when you need real outcomes with bounded blast radius. A/B provides controlled comparison of outcomes when you need statistical confidence on product metrics. Choose by change risk, reversibility, and evidence needed; confidence depends on sample size and signal quality. Running A/B for everything is wasteful. Decision cue: match method to the evidence gap—shadow for silent diffs, canary for limited live risk, A/B when decision quality needs comparative outcomes.
 
 ### What the Interviewer Is Testing
 Evidence maturity for qualification.
@@ -259,7 +259,7 @@ Evidence maturity for qualification.
 A performance optimization shipped, latency improved, and complaints rose. What process failed?
 
 ### Expected Answer
-The change wasn’t qualified for quality: no before/after evaluation, no regression gate, or insufficient guardrails. Performance or cost gains don’t equal improvement if required quality declines; change classification and gating should have required evidence.
+The change was not qualified for quality: missing before/after evaluation, no regression gate, or insufficient guardrails. Performance or cost gains are not improvements if required quality declines; change classification should have required quality evidence before promotion. Dismissing complaints as "noise" doubles the process failure and teaches the wrong lesson. Treat quality-affecting perf changes as releases that need the same qualification trail. Decision cue: classify optimizations that can alter outputs as quality-affecting changes and block them on the same evaluation gates as model updates.
 
 ### What the Interviewer Is Testing
 Change qualification.
@@ -285,7 +285,7 @@ Change qualification.
 How does PROD-11 differ from LLM-08, RET-10, and AGT-10 evaluation content, and from AGT-11?
 
 ### Expected Answer
-Those chapters own evaluation methodology—metrics, datasets, judges, and domain-specific evaluation. PROD-11 integrates evidence into lifecycle decisions: baselines, drift, gates, qualification, and improvement loops. Agent safety (AGT-11) is separate from quality; don’t collapse safety into generic quality scores. Telemetry collection remains PROD-05.
+LLM-08, RET-10, and AGT-10 own evaluation methodology—metrics, datasets, judges, and domain-specific evaluation design. PROD-11 integrates evidence into lifecycle decisions: versioning, baselines, drift detection, gates, qualification, and improvement loops. Agent safety (AGT-11) is separate from quality; do not collapse safety into generic quality scores. Telemetry collection remains PROD-05. Treating PROD-11 as “where you learn to build evals” misses its integration role. Decision cue: borrow methodology from domain chapters; use PROD-11 to decide whether and how a change may enter production based on that evidence.
 
 ### What the Interviewer Is Testing
 Boundary discipline.

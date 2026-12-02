@@ -30,7 +30,7 @@ concepts_tested:
 Distinguish symptom, failure mode, contributing factor, and root cause using the example "the right document is missing from the final results."
 
 ### Expected Answer
-The symptom is the observable behavior. The failure mode is how the system fails, for example the document is absent from the candidate set. A contributing factor makes that more likely (a restrictive candidate limit). A root cause is an underlying reason established by evidence, such as an incorrect metadata constraint consistently excluding the document. A contributing factor is not automatically the root cause; several can coexist.
+The symptom is the observable behavior (the right document is missing from final results). The failure mode is how the system fails—for example the document is absent from the candidate set. A contributing factor makes that more likely (a restrictive candidate limit). A root cause is an underlying reason established by evidence, such as an incorrect metadata constraint consistently excluding the document. Mechanism: these layers prevent collapsing “what we saw” into “why it happened.” Trade-off/boundary: a contributing factor is not automatically the root cause; several can coexist. Misconception: “the root cause is that retrieval is broken.” Decision: name symptom → mode → factors → evidenced cause separately before proposing a fix.
 
 ### What the Interviewer Is Testing
 Precise diagnostic vocabulary.
@@ -57,7 +57,7 @@ Precise diagnostic vocabulary.
 What does initial triage produce, and what should it not do?
 
 ### Expected Answer
-Triage describes the symptom without a presumed cause, determines scope (queries, segments, documents, languages, filtered vs unfiltered), maps plausible stages from the taxonomy, collects focused initial evidence, checks severity/escalation requirements, and orders ordinary work by priority. It produces a handoff record. It does not assert a root cause, and the priority heuristic must not override severity or mandatory response.
+Initial triage produces a handoff record, not a root-cause verdict. Mechanism: describe the symptom without a presumed cause; determine scope (queries, segments, documents, languages, filtered vs unfiltered); map plausible stages from the taxonomy; collect focused initial evidence; check severity/escalation requirements; and order ordinary work by priority. Trade-off/boundary: triage must not assert a root cause, and the priority heuristic must not override severity or mandatory response. Misconception: “find the bug and fix it” during triage. Decision: exit triage with scoped hypotheses and evidence requests, then enter layered diagnosis before changing production knobs.
 
 ### What the Interviewer Is Testing
 Separation of triage and diagnosis.
@@ -111,7 +111,7 @@ Taxonomy-guided stage mapping and triage direction (RET-11.01).
 Why does "quality dropped after the new embedding model" not prove the model is at fault?
 
 ### Expected Answer
-The release may also have changed chunking, rebuilt the index, altered a filter, or changed candidate limits; correlation is not causation. Form competing hypotheses and run focused checks that isolate the suspected mechanism, for instance document and query representations produced by incompatible model versions. Evidence of reproducibility, expected intermediate differences, and ruled-out alternatives supports causality. Record limits when isolation isn't possible.
+Timing correlation is not causation. Mechanism: the same release may also have changed chunking, rebuilt the index, altered a filter, or changed candidate limits—so the embedding model is only one competing hypothesis. Form competing hypotheses and run focused checks that isolate the suspected mechanism (e.g., incompatible query/document model versions), seeking reproducibility, expected intermediate differences, and ruled-out alternatives. Trade-off/boundary: record limits when isolation isn’t possible rather than over-claiming. Misconception: “the timing matches, so it’s the model.” Decision: withhold root-cause assignment until isolating evidence supports one mechanism over confounded co-changes.
 
 ### What the Interviewer Is Testing
 Causal reasoning.
@@ -138,7 +138,7 @@ Causal reasoning.
 What makes a diagnostic check useful, and how do observational, comparative, controlled, and intervention checks differ?
 
 ### Expected Answer
-A useful check states the evidence collected, which hypothesis it tests, what would support or weaken it, what must remain comparable, and its type. Observational checks inspect existing evidence; comparative checks compare artifacts or executions; controlled tests isolate a condition in an authorized test scope; interventions change the system and belong to optimization. Avoid changing multiple components during diagnosis.
+A useful diagnostic check states the evidence collected, which hypothesis it tests, what would support or weaken it, what must remain comparable, and its type. Mechanism: observational checks inspect existing evidence; comparative checks compare artifacts or executions; controlled tests isolate a condition in an authorized test scope; interventions change the system and belong to optimization. Trade-off/boundary: avoid changing multiple components during diagnosis—that turns diagnosis into uncontrolled experimentation. Misconception: “try changes until results improve.” Decision: design each check to confirm or weaken one hypothesis under stated comparability constraints before authorizing interventions.
 
 ### What the Interviewer Is Testing
 Experimental hygiene in diagnosis.
@@ -165,7 +165,7 @@ Experimental hygiene in diagnosis.
 Exact-term queries work but paraphrased queries fail. How do you investigate?
 
 ### Expected Answer
-Compare the paths: did both queries use the same transformation, and did the paraphrase lose entities or conditions? Compare lexical and dense candidate outputs for the target document, then candidate combination and ranking evidence. If the transformation dropped a concept, that supports a query-processing hypothesis; if intent is preserved but the document is missing only from the dense candidates, move to dense-retrieval evidence. Segment comparison is a diagnostic technique; formal segmentation and metrics are RET-10.
+Investigate paraphrase failures by comparing paths, not by immediately “adding keywords.” Mechanism: check whether both queries used the same transformation and whether the paraphrase lost entities or conditions; compare lexical and dense candidate outputs for the target document; then inspect candidate combination and ranking evidence. If transformation dropped a concept, that supports a query-processing hypothesis; if intent is preserved but the document is missing only from dense candidates, move to dense-retrieval evidence. Trade-off/boundary: segment comparison is a diagnostic technique; formal segmentation and metrics are RET-10. Misconception: “dense retrieval is weak; add keywords.” Decision: follow the first diverging stage with isolating evidence before changing channels or fusion.
 
 ### What the Interviewer Is Testing
 Segment-aware diagnosis.
@@ -192,7 +192,7 @@ Segment-aware diagnosis.
 A retrieved chunk has the amount but not the eligibility condition. Evidence shows extraction preserved both, chunking separated them, and the condition chunk never appeared in candidates. What do you conclude?
 
 ### Expected Answer
-Two contributing causes with different confidence: a context-preservation defect (strongly supported by chunk inspection) and a candidate-generation failure to retrieve the condition chunk (established as a failure, but the mechanism is unresolved). Extraction is weakened as a hypothesis; ranking is not implicated because the chunk never entered it. Record each conclusion separately with its own confidence rather than one label for the incident.
+Conclude two contributing causes with different confidence rather than one incident label. Mechanism: a context-preservation defect is strongly supported by chunk inspection; a candidate-generation failure to retrieve the condition chunk is established as a failure, but its mechanism is unresolved. Extraction is weakened as a hypothesis; ranking is not implicated because the chunk never entered it. Trade-off/boundary: collapsing both into “chunking is the root cause” loses unresolved candidate-generation work. Misconception: “the chunking is the root cause. Done.” Decision: record each conclusion separately with its own confidence and next evidence needed.
 
 ### What the Interviewer Is Testing
 Multi-cause reasoning and calibrated claims.
@@ -246,7 +246,7 @@ Causal alignment of fixes.
 How do you validate that an optimization worked without introducing regressions, and what is the relationship to RET-10?
 
 ### Expected Answer
-Write a problem statement with observed behavior, scope, supported cause, desired and protected behavior. Change one logical variable. Reuse the existing RET-10 baseline, judgments, and evaluation set under comparable conditions. Check target behavior, protected segments, constraints independently, latency, resources, and stability; distinguish regression from noise (or classify as inconclusive). Don't create a second evaluation methodology; RET-10 owns how to measure.
+Validate optimizations with a problem statement and reused RET-10 measurement, not ad-hoc demos. Mechanism: write observed behavior, scope, supported cause, desired and protected behavior; change one logical variable; reuse the existing RET-10 baseline, judgments, and evaluation set under comparable conditions; check target behavior, protected segments, constraints independently, latency, resources, and stability; distinguish regression from noise (or classify as inconclusive). Trade-off/boundary: don’t create a second evaluation methodology—RET-10 owns how to measure. Misconception: “re-run a few queries and compare.” Decision: accept only when target and protected criteria pass under the established RET-10 setup.
 
 ### What the Interviewer Is Testing
 Validation discipline and reuse of RET-10.
@@ -273,7 +273,7 @@ Validation discipline and reuse of RET-10.
 A change improves the aggregate quality metric but introduces invalid candidates in compliance queries with strict metadata constraints. Accept or reject?
 
 ### Expected Answer
-Reject or revise. Hard acceptance gates (authorization, tenant isolation, required filtering) cannot be traded for quality gains, and aggregates dominated by general queries can hide critical-segment regressions. Define gates and segment-level criteria before running the candidate, validate constraints independently of quality metrics, and don't move criteria after seeing results. A narrower intervention for the affected segment may rescue the idea.
+Reject or revise—hard acceptance gates cannot be traded for aggregate quality gains. Mechanism: authorization, tenant isolation, and required filtering are gates; aggregates dominated by general queries can hide critical-segment regressions. Define gates and segment-level criteria before running the candidate, validate constraints independently of quality metrics, and don’t move criteria after seeing results. Trade-off/boundary: a narrower intervention for the affected segment may rescue the idea. Misconception: “the overall number improved, ship it.” Decision: fail closed on gate violations even when headline metrics improve.
 
 ### What the Interviewer Is Testing
 Gates versus objectives.
@@ -300,7 +300,7 @@ Gates versus objectives.
 What are the possible decision outcomes for an optimization, and what is rollback's role?
 
 ### Expected Answer
-Accept (target improved, protected behavior and gates intact, evidence sufficient), revise (promising but correctable regression or cost), reject (doesn't address cause, bad side effects, unproven benefit, or a better alternative exists). Rollback is an operational action after deployment, when a regression, gate violation, or SLO breach appears. Use staged rollout, post-deployment comparison with the validated candidate, and rollback triggers. Offline results don't guarantee production behavior. Production monitoring platforms are PROD.
+Optimization decisions are accept, revise, or reject—not a binary “works.” Mechanism: accept when the target improved, protected behavior and gates remain intact, and evidence is sufficient; revise when promising but a correctable regression or cost remains; reject when it doesn’t address the cause, has bad side effects, unproven benefit, or a better alternative exists. Rollback is an operational action after deployment when a regression, gate violation, or SLO breach appears—using staged rollout, post-deployment comparison, and rollback triggers. Trade-off/boundary: offline results don’t guarantee production behavior; production monitoring platforms are PROD. Misconception: “either it works or it doesn’t.” Decision: separate offline accept/revise/reject from production rollback readiness.
 
 ### What the Interviewer Is Testing
 Decision framework and operational awareness.
@@ -327,7 +327,7 @@ Decision framework and operational awareness.
 How do RET-11, RET-10, and RET-12 divide responsibility, and how do you separate retrieval from generation failures?
 
 ### Expected Answer
-RET-10 defines how to measure and compare (metrics, judgments, baselines); RET-11 investigates why behavior occurs and what to do next; RET-12 applies diagnostics inside an integrated application without reproducing this framework. Retrieval versus generation: if the correct evidence is missing from retrieval output, investigate retrieval; if it is present but omitted or misrepresented downstream, investigate the application or generation layer. Production observability platforms are PROD.
+RET-10 defines how to measure and compare (metrics, judgments, baselines); RET-11 investigates why behavior occurs and what to do next; RET-12 applies diagnostics inside an integrated application without reproducing this framework. Mechanism for retrieval vs generation: if the correct evidence is missing from retrieval output, investigate retrieval; if it is present but omitted or misrepresented downstream, investigate the application or generation layer. Trade-off/boundary: production observability platforms are PROD. Misconception: “a bad answer always means a retrieval problem.” Decision: separate measurement (RET-10), diagnosis/optimization (RET-11), and integration application (RET-12), and split answer failures by whether retrieval delivered the evidence.
 
 ### What the Interviewer Is Testing
 Ownership-aware scoping.

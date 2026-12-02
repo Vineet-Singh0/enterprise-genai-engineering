@@ -32,7 +32,7 @@ concepts_tested:
 Why design retrieval as a consumer-independent capability instead of embedding it in a RAG application?
 
 ### Expected Answer
-Several consumers (RAG assistant, search UI, lookup API, research tool) would otherwise each reimplement query handling, filtering, ranking, and provenance, causing inconsistent behavior and duplicated effort. A stable contract lets retrieval be tested and evaluated independently of generation or presentation. Retrieval owns finding, ordering where applicable, and returning evidence; the consumer owns what to do with it.
+Design retrieval as a consumer-independent capability because multiple consumers (RAG assistant, search UI, lookup API, research tool) would otherwise each reimplement query handling, filtering, ranking, and provenance. Mechanism: that duplication causes inconsistent behavior and duplicated effort; a stable contract lets retrieval be tested and evaluated independently of generation or presentation. Trade-off/boundary: retrieval owns finding, ordering where applicable, and returning evidence; the consumer owns what to do with it. Misconception: “RAG is the only use case, so it’s fine to couple.” Decision: expose a versioned retrieval contract and keep generation/presentation outside that boundary.
 
 ### What the Interviewer Is Testing
 Architectural separation of concerns.
@@ -59,7 +59,7 @@ Architectural separation of concerns.
 What belongs inside the online retrieval boundary, and what stays upstream or downstream?
 
 ### Expected Answer
-Inside: request validation, config resolution, stage execution, structured constraint enforcement, candidate generation and (if needed) combination, optional ranking, result normalization, identity/provenance, and execution status. Upstream: corpus preparation and indexing (RET-02–RET-04) and not necessarily in the request path. Downstream: presentation, generation, business workflows. Logical responsibilities need not be separate services.
+Inside the online retrieval boundary: request validation, config resolution, stage execution, structured constraint enforcement, candidate generation and (if needed) combination, optional ranking, result normalization, identity/provenance, and execution status. Mechanism: upstream corpus preparation and indexing (RET-02–RET-04) are not necessarily in the request path; downstream presentation, generation, and business workflows consume evidence. Trade-off/boundary: logical responsibilities need not be separate services, but contracts must still be clear. Misconception: “everything from ingestion to the LLM answer.” Decision: draw the online boundary at evidence delivery with status, and keep preparation upstream and consumption downstream.
 
 ### What the Interviewer Is Testing
 Boundary clarity.
@@ -86,7 +86,7 @@ Boundary clarity.
 How would you define the response contract so a consumer can tell what was actually executed?
 
 ### Expected Answer
-Per result: stable `document_id`/`chunk_id`, source ID, rank, score with score type, and provenance. Per response: request ID, status, executed stages, and constraint outcomes (applied, unsupported, skipped, relaxed) with requested versus executed. The consumer must not assume a requested constraint was enforced. Rank and score are not interchangeable; scores from different sources shouldn't be compared without a justified policy. Version the contract.
+Define a response contract that makes execution transparent. Mechanism: per result include stable `document_id`/`chunk_id`, source ID, rank, score with score type, and provenance; per response include request ID, status, executed stages, and constraint outcomes (applied, unsupported, skipped, relaxed) with requested versus executed. Trade-off/boundary: the consumer must not assume a requested constraint was enforced; rank and score are not interchangeable; scores from different sources shouldn’t be compared without a justified policy—version the contract. Misconception: “return a list of texts and scores.” Decision: ship contract fields that distinguish requested vs executed behavior so consumers can fail safely.
 
 ### What the Interviewer Is Testing
 Contract design and transparency.
@@ -113,7 +113,7 @@ Contract design and transparency.
 A mandatory constraint can't be enforced by the selected source and there's no other trusted enforcement point. What should the system return, and why not partial results?
 
 ### Expected Answer
-Fail closed: don't return candidates that might violate the constraint, don't skip/relax/downgrade it, return a defined constraint-enforcement failure that names the constraint, and keep the failure distinct from a successful empty result. Partial results aren't an acceptable fallback because they'd still be unverified for eligibility. Authorization constraints are never relaxable preferences. Detailed predicate and filter semantics are RET-07.
+Fail closed when a mandatory constraint cannot be enforced and no trusted enforcement point exists. Mechanism: don’t return candidates that might violate the constraint; don’t skip/relax/downgrade it; return a defined constraint-enforcement failure that names the constraint; keep the failure distinct from a successful empty result. Partial results aren’t an acceptable fallback because they’d still be unverified for eligibility. Trade-off/boundary: authorization constraints are never relaxable preferences; detailed predicate/filter semantics are RET-07. Misconception: “return whatever the source gave and log a warning.” Decision: prefer a named enforcement failure over unverified candidates.
 
 ### What the Interviewer Is Testing
 Safety-first failure semantics.
@@ -140,7 +140,7 @@ Safety-first failure semantics.
 Distinguish success, empty, partial, and failed retrieval outcomes. Why can't an empty list represent them all?
 
 ### Expected Answer
-Success: sources completed and results returned. Empty: sources completed with mandatory constraints enforced and no eligible results. Partial: some sources failed while others completed, possibly with results. Failed: required retrieval couldn't complete safely, including constraint-enforcement failure. An empty list conflates a valid "nothing found" with outages and enforcement failures, which would mislead consumers and hide defects.
+Success means sources completed and results returned. Empty means sources completed with mandatory constraints enforced and no eligible results. Partial means some sources failed while others completed, possibly with results. Failed means required retrieval couldn’t complete safely, including constraint-enforcement failure. Mechanism: an empty list conflates a valid “nothing found” with outages and enforcement failures, which would mislead consumers and hide defects. Trade-off/boundary: status is part of the contract, not optional metadata. Misconception: “no results means nothing matched.” Decision: return distinct statuses so consumers can choose reject, warn, or proceed based on policy.
 
 ### What the Interviewer Is Testing
 Status semantics.
@@ -167,7 +167,7 @@ Status semantics.
 Single-source versus multi-source retrieval, and partial results versus fail-fast: how do you decide?
 
 ### Expected Answer
-Single-source is simpler to operate and debug. Add sources only when workload evidence shows complementary coverage, accepting extra calls, failure modes, dedupe, provenance complexity, cost, and test burden (candidate combination itself is RET-08). Partial results improve availability but reduce completeness, so allow them only when the policy permits it, mandatory constraints still hold for every returned result, and the response clearly marks incompleteness. A compliance workflow may require all sources; a discovery UI may accept a warning.
+Single-source is simpler to operate and debug; add sources only when workload evidence shows complementary coverage, accepting extra calls, failure modes, dedupe, provenance complexity, cost, and test burden (candidate combination itself is RET-08). Mechanism for partial vs fail-fast: partial results improve availability but reduce completeness, so allow them only when policy permits, mandatory constraints still hold for every returned result, and the response clearly marks incompleteness. Trade-off/boundary: a compliance workflow may require all sources; a discovery UI may accept a warning. Misconception: “more sources is always more robust.” Decision: choose source count and incompleteness policy from workload evidence and constraint criticality, not from default hybrid fashion.
 
 ### What the Interviewer Is Testing
 Workload-driven integration trade-offs.
@@ -194,7 +194,7 @@ Workload-driven integration trade-offs.
 Why separate provider adapters from pipeline orchestration, and why not let provider-specific result shapes leak to consumers?
 
 ### Expected Answer
-Adapters translate common requests into provider operations and normalize provider results; orchestration owns policy such as partial failures and status. Leaking provider payloads couples consumers to a backend and breaks portability. Preserve provider IDs separately for diagnostics, but keep the shared identity stable across rebuilds. Normalize known differences and reject unexpected shapes rather than silently repairing missing identifiers or provenance.
+Separate adapters from orchestration so policy stays provider-agnostic. Mechanism: adapters translate common requests into provider operations and normalize provider results; orchestration owns policy such as partial failures and status. Leaking provider payloads couples consumers to a backend and breaks portability. Trade-off/boundary: preserve provider IDs separately for diagnostics, but keep the shared identity stable across rebuilds; normalize known differences and reject unexpected shapes rather than silently repairing missing identifiers or provenance. Misconception: “pass the provider response through for flexibility.” Decision: enforce a normalized evidence contract at the adapter boundary and keep orchestration on that contract only.
 
 ### What the Interviewer Is Testing
 Modularity and contract strictness.
@@ -221,7 +221,7 @@ Modularity and contract strictness.
 Why is a provider's claim that it enforced a filter not sufficient for permission-sensitive retrieval?
 
 ### Expected Answer
-Provider-side filtering and local verification help but aren't an authorization boundary. Scope should be derived from trusted identity, snapshotted and validated, callers shouldn't be able to widen it, and evidence verified before release. Real-provider evidence is needed before claiming mandatory filters are enforced; an adapter attestation isn't proof. Packaging is also not authorization, and permissions can change after retrieval. Enterprise-wide policy is ENT.
+A provider’s claim that it enforced a filter is not an authorization boundary. Mechanism: provider-side filtering and local verification help but aren’t sufficient—scope should be derived from trusted identity, snapshotted and validated; callers shouldn’t be able to widen it; and evidence should be verified before release. Real-provider evidence is needed before claiming mandatory filters are enforced; an adapter attestation isn’t proof. Trade-off/boundary: packaging is also not authorization, and permissions can change after retrieval; enterprise-wide policy is ENT. Misconception: “the vector DB handles the filter, so we’re secure.” Decision: enforce permission scope from trusted identity with fail-closed semantics, independent of provider marketing claims.
 
 ### What the Interviewer Is Testing
 Security boundary in integration.
@@ -302,7 +302,7 @@ Downstream integration judgment.
 How do you evaluate the integrated system end to end without re-teaching RET-10 and RET-11?
 
 ### Expected Answer
-Sequence deterministic checks first: contract, integration, evidence integrity (identity, ranking consistency, provenance, constraint integrity, status distinguishability), then retrieval evaluation using the RET-10 workload, judgments, and baselines, then failure and regression validation (diagnostics from RET-11), operational acceptance, and architecture review. Fix acceptance criteria before running, version the workload and configuration, inspect segments, and include empty, partial, and rejected cases. Strong metrics don't excuse a broken contract.
+Evaluate the integrated system by sequencing gates, not by inventing a new methodology. Mechanism: run deterministic checks first—contract, integration, evidence integrity (identity, ranking consistency, provenance, constraint integrity, status distinguishability)—then retrieval evaluation using the RET-10 workload, judgments, and baselines, then failure and regression validation (diagnostics from RET-11), operational acceptance, and architecture review. Trade-off/boundary: fix acceptance criteria before running, version the workload and configuration, inspect segments, and include empty, partial, and rejected cases; strong metrics don’t excuse a broken contract. Misconception: “compute Recall@10 and ship.” Decision: require contract/status integrity before metric claims, and reuse RET-10/11 rather than redefining them in RET-12.
 
 ### What the Interviewer Is Testing
 Integrated validation with ownership discipline.
@@ -329,7 +329,7 @@ Integrated validation with ownership discipline.
 During design review, one query fails badly. How do you decide whether it justifies redesign, and which chapters own the follow-up?
 
 ### Expected Answer
-Determine whether it's isolated, systematic, or significant for the workload, and weigh severity (a contract or constraint failure outweighs a small secondary metric move). Use RET-11 methods to diagnose, RET-10 to quantify against a baseline, and the earlier chapters for the specific stage: ingestion/chunking/indexing (RET-02–RET-04), retrieval and query (RET-05–RET-07), candidates and ranking (RET-08/RET-09). Record the decision and limitations. RET-12 integrates; it doesn't replace them. Deployment is PROD, agent orchestration is AGT.
+Determine whether it's isolated, systematic, or significant for the workload, and weigh severity (a contract or constraint failure outweighs a small secondary metric move). One badly failing query alone rarely justifies redesign unless it represents a high-severity class or a workload-critical failure mode; once prevalence and severity are clear, scope the fix to the owning stage. Use RET-11 methods to diagnose, RET-10 to quantify against a baseline, and the earlier chapters for the specific stage: ingestion/chunking/indexing (RET-02–RET-04), retrieval and query (RET-05–RET-07), candidates and ranking (RET-08/RET-09). Record the decision and limitations. RET-12 integrates; it doesn't replace them. Deployment is PROD, agent orchestration is AGT.
 
 ### What the Interviewer Is Testing
 Judgment and ownership-aware scoping.

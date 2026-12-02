@@ -30,7 +30,8 @@ concepts_tested:
 Is agent failure only model failure? Give the categories of failure you consider.
 
 ### Expected Answer
-No. Agents can fail through the model, tools, planning, state, context, dependencies, and execution. Treating all failure as a model problem leads to prompt changes that do not fix tool, state, or dependency issues.
+No. Agents can fail through the model, tools, planning, state, context, dependencies, and execution. Treating all failure as a model problem leads to prompt changes that do not fix tool, state, or dependency issues. The mechanism of good reliability work is classifying the failure surface before choosing a fix. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “it hallucinated; improve the prompt.” Decision cue: map the failing symptom to a category with evidence; only then choose prompt, tool, state, planning, or dependency remediation.
+
 
 ### What the Interviewer Is Testing
 Failure-surface breadth.
@@ -57,7 +58,8 @@ Failure-surface breadth.
 Distinguish failure detection, diagnosis, and recovery.
 
 ### Expected Answer
-Detection notices abnormal behavior. Diagnosis classifies and investigates with evidence. Recovery selects a response. Detection alone is insufficient; recovery decisions need evidence and classification, and recovery includes more than retry.
+Detection notices abnormal behavior. Diagnosis classifies and investigates with evidence. Recovery selects a response—retry, fallback, repair, escalate, contain, or terminate. Detection alone is insufficient; recovery decisions need evidence and classification, and recovery includes more than retry. The trade-off of collapsing the three into “alert then retry” is fast reaction and repeated unsafe or useless retries. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “detect the error and retry.” Decision cue: implement the three stages explicitly so alerts do not auto-retry every anomaly without diagnosis.
+
 
 ### What the Interviewer Is Testing
 Failure-handling pipeline.
@@ -84,7 +86,8 @@ Failure-handling pipeline.
 A side-effecting operation times out. Should the agent retry?
 
 ### Expected Answer
-Not blindly. A timeout is not proof of failure—the operation may have succeeded and the response was lost. Retry is conditional and bounded: determine outcome (status check, reconciliation), consider reversibility and risk, and retry only if justified. Idempotency-key mechanics are AGT-03.
+Not blindly. A timeout is not proof of failure—the operation may have succeeded and the response was lost. Retry is conditional and bounded: determine outcome via status check or reconciliation, consider reversibility and risk, and retry only if justified. Idempotency-key mechanics are AGT-03; the recovery policy choice is AGT-11. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “retry three times.” Decision cue: treat ambiguous side-effect timeouts as uncertain until reconciled; never default to fire-and-forget retries on writes.
+
 
 ### What the Interviewer Is Testing
 Uncertainty with side effects.
@@ -111,7 +114,8 @@ Uncertainty with side effects.
 What inputs drive the choice of recovery strategy?
 
 ### Expected Answer
-Failure type, evidence, side effects, reversibility, uncertainty, risk, available alternatives, and recovery budget. The result may be retry, fallback, repair, escalation, containment, or termination.
+Failure type, evidence quality, side effects already taken, reversibility, uncertainty, risk, available alternatives, and recovery budget. From those inputs the result may be retry, fallback, repair, escalation, containment, or termination. The mechanism is a decision policy, not a single default. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “always fall back to a default response.” Decision cue: encode a recovery matrix keyed by failure class and risk; require evidence before choosing retry over contain/escalate.
+
 
 ### What the Interviewer Is Testing
 Structured recovery selection.
@@ -138,7 +142,8 @@ Structured recovery selection.
 Distinguish execution correctness from execution safety, and state correctness from state safety.
 
 ### Expected Answer
-Execution correctness: the operation technically succeeded. Execution safety: it was allowed, bounded, and safe. State correctness: state accurately represents information. State safety: state is trustworthy and safe to continue from. Correct but unsafe—or accurate but untrusted—cases exist.
+Execution correctness means the operation technically succeeded. Execution safety means it was allowed, bounded, and safe to perform. State correctness means state accurately represents information. State safety means state is trustworthy and safe to continue from. Correct but unsafe—or accurate but untrusted—cases exist. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “if it succeeded, it was safe.” Decision cue: gate continuation on both axes—do not continue from correct-looking state that is untrusted, and do not treat a successful forbidden action as a success.
+
 
 ### What the Interviewer Is Testing
 Safety as a separate axis.
@@ -165,7 +170,8 @@ Safety as a separate axis.
 Describe defense in depth for an agent taking actions.
 
 ### Expected Answer
-Layered controls: model guidance, capability restriction, action validation, authorization, approval where warranted, execution isolation, post-action validation, monitoring, containment, and termination. No single layer is a complete guarantee.
+Use layered controls: model guidance, capability restriction, action validation, authorization, approval where warranted, execution isolation, post-action validation, monitoring, containment, and termination. No single layer is a complete guarantee; each catches failures others miss. The trade-off of fewer layers is simplicity versus single-point failure. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “a strong system prompt” as the safety program. Decision cue: map each high-risk action to multiple independent controls, and verify that a prompt failure alone cannot complete a dangerous effect.
+
 
 ### What the Interviewer Is Testing
 Layered safety thinking.
@@ -192,7 +198,8 @@ Layered safety thinking.
 What is excessive agency, and how do capability and authority relate to it?
 
 ### Expected Answer
-Excessive agency is capability or authority beyond what the task requires. Capability is what can be done; authority is what may be done. Apply minimum necessary capability and authority, explicit action boundaries, and risk-appropriate controls. Delegation must not escalate authority.
+Excessive agency is capability or authority beyond what the task requires. Capability is what can be done; authority is what may be done. Apply minimum necessary capability and authority, explicit action boundaries, and risk-appropriate controls. Delegation must not escalate authority beyond the delegator’s grant. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “give it all tools so it can adapt.” Decision cue: start from task needs and strip unused capabilities; treat surplus tools as a safety defect, not future-proofing.
+
 
 ### What the Interviewer Is Testing
 Least-privilege for agents.
@@ -219,7 +226,8 @@ Least-privilege for agents.
 How do AGT-11 safety boundaries differ from AGT-03 tool contracts?
 
 ### Expected Answer
-AGT-03 owns how tools are defined: contracts, capability boundaries, selection, failure semantics, idempotency, invocation. AGT-11 owns safety controls over agent behavior using those tools: authority limits, excessive-agency prevention, independent system control, containment. A well-defined tool can still be unsafe to expose. Reference AGT-03; do not re-teach it.
+AGT-03 owns how tools are defined: contracts, capability boundaries, selection, failure semantics, idempotency, and invocation. AGT-11 owns safety controls over agent behavior using those tools: authority limits, excessive-agency prevention, independent system control, and containment. A well-defined tool can still be unsafe to expose broadly. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “a good tool schema makes it safe.” Decision cue: keep contract engineering in AGT-03; ask AGT-11 questions when deciding whether, how far, and under what authority a tool may be used.
+
 
 ### What the Interviewer Is Testing
 AGT-11 ↔ AGT-03 boundary.
@@ -246,7 +254,8 @@ AGT-11 ↔ AGT-03 boundary.
 Is human approval sufficient for agent safety?
 
 ### Expected Answer
-No. Approval (AGT-07) is one layer. Safety also needs capability restriction, independent authorization and enforcement, validation, monitoring, and containment. Humans can be fatigued or under-informed.
+No. Approval (AGT-07) is one layer. Safety also needs capability restriction, independent authorization and enforcement, validation, monitoring, and containment. Humans can be fatigued or under-informed, so a gate without technical enforcement is incomplete. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “yes, a human reviews every action.” Decision cue: use AGT-07 for human control design, and insist on independent AGT-11 controls that still protect the system when humans err.
+
 
 ### What the Interviewer Is Testing
 AGT-11 ↔ AGT-07 boundary.
@@ -273,7 +282,8 @@ AGT-11 ↔ AGT-07 boundary.
 A retrieved document contains instructions telling the agent to email a file externally. What principle applies?
 
 ### Expected Answer
-Tool and retrieved output is data, not authority. The model’s resulting proposal must pass independent system control—authorization and action boundaries—rather than being trusted because the model produced it. Untrusted input should not be able to widen authority.
+Tool and retrieved output is data, not authority. The model’s resulting proposal must pass independent system control—authorization and action boundaries—rather than being trusted because the model produced it. Untrusted input should not be able to widen authority. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “add ‘ignore malicious instructions’ to the prompt” as the primary control. Decision cue: enforce external-email capability and destinations in the control plane so content-borne instructions cannot grant new permissions.
+
 
 ### What the Interviewer Is Testing
 Untrusted input vs authority.
@@ -300,7 +310,8 @@ Untrusted input vs authority.
 An agent keeps retrying an unsafe action after being blocked. What should the system do?
 
 ### Expected Answer
-Repeated unsafe behavior should trigger containment, escalation, or termination—not further retries. Treat the block as authoritative, record the pattern, and prevent continuation from unsafe state. Runtime stop mechanics are AGT-02; safety policy decides when to apply them.
+Repeated unsafe behavior should trigger containment, escalation, or termination—not further retries. Treat the block as authoritative, record the pattern, and prevent continuation from unsafe state. Runtime stop mechanics are AGT-02; safety policy decides when to apply them. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “let it retry until the step limit.” Decision cue: on repeated blocked unsafe attempts, escalate from soft deny to hard contain/terminate immediately rather than burning the budget.
+
 
 ### What the Interviewer Is Testing
 Containment decisions.
@@ -327,7 +338,8 @@ Containment decisions.
 How do you balance autonomy with safety controls for an agent handling irreversible actions?
 
 ### Expected Answer
-More autonomy is not inherently better. Apply stronger controls to irreversible or high-risk actions—tighter capability, explicit validation, authorization, approval where warranted, post-action checks—while allowing low-risk reversible actions more freedom. Match control to risk.
+More autonomy is not inherently better. Apply stronger controls to irreversible or high-risk actions—tighter capability, explicit validation, authorization, approval where warranted, post-action checks—while allowing low-risk reversible actions more freedom. Match control intensity to risk. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “block every action that has side effects.” Decision cue: classify actions by reversibility and impact, then assign control packages proportionally so safety spend concentrates where harm is hard to undo.
+
 
 ### What the Interviewer Is Testing
 Risk-proportional controls.

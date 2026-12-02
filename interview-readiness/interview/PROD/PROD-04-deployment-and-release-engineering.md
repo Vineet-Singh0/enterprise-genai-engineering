@@ -24,7 +24,7 @@ concepts_tested:
 What is the difference between deployment and release?
 
 ### Expected Answer
-Deployment places a validated artifact into an environment; release exposes it to production users or traffic. A deployment is not automatically a safe release—progressive delivery and gates control exposure and risk.
+Deployment places a validated artifact into a target environment so it can run. Release is the decision and mechanism that exposes that deployed revision to production users or traffic. You can deploy without releasing broadly—for example staging, dark launches, or canaries—and progressive delivery plus gates control exposure and risk. Treating the words as synonyms hides blast-radius thinking. Decision cue: when planning a change, separately name where the artifact will run and how much traffic will see it, with stop criteria for expanding exposure.
 
 ### What the Interviewer Is Testing
 Separation of mechanics from exposure.
@@ -50,7 +50,7 @@ Separation of mechanics from exposure.
 Why separate artifact creation from artifact promotion?
 
 ### Expected Answer
-Build once, then promote the same immutable artifact through environments so what was tested is what ships. Rebuilding per environment breaks that guarantee. Promotion carries controls, metadata, and provenance records; deployment is a separate step.
+Build once, then promote the same immutable artifact through environments so what was tested is what ships. Rebuilding per environment reintroduces dependency and config variance and breaks the “same bits” guarantee. Promotion carries controls, metadata, and provenance; deploying is a later step that uses the promoted artifact. The weak practice “rebuild in each environment for safety” often reduces safety. Decision cue: insist on immutable references (digests) for promotion; treat environment-specific rebuilds as an exception that needs justification and extra verification.
 
 ### What the Interviewer Is Testing
 Immutability and traceability.
@@ -76,7 +76,7 @@ Immutability and traceability.
 What makes CI/CD for an AI application different from conventional CI/CD?
 
 ### Expected Answer
-Changes include models, prompts, retrieval/config, and AI assets alongside code, and validation includes AI-quality evidence, not just unit tests. Artifacts and configuration must be versioned and promotable together. The pipeline must not let AI changes bypass gates.
+AI pipelines must version and validate not only code but models, prompts, retrieval/config assets, and related AI artifacts, and they need AI-quality evidence in addition to conventional tests. Those assets must be promotable with known identity so changes cannot bypass gates via side channels. The pipeline shape still uses build/test/promote patterns, but the change taxonomy is broader. The weak answer is “same as any app; just add a model step.” Decision cue: enumerate every change type that can alter behavior and ensure each has an identity, gate, and promotion path.
 
 ### What the Interviewer Is Testing
 AI-specific pipeline concerns without generic DevOps.
@@ -102,7 +102,7 @@ AI-specific pipeline concerns without generic DevOps.
 Why does infrastructure provisioning belong in the deployment lifecycle, and what is infrastructure drift?
 
 ### Expected Answer
-Deployment depends on a prepared environment; defining infrastructure as code gives reproducible, reviewable environments. Drift is divergence between defined and actual infrastructure, undermining environment consistency and making test results unrepresentative.
+Application deployment assumes a prepared environment—compute, networking, secrets mounts, accelerators—so infrastructure defined as code makes environments reproducible and reviewable alongside app changes. Infrastructure drift is divergence between the defined desired state and what actually runs, which makes test results unrepresentative and releases risky. Treating infra as “someone else’s problem” leaves AI services on snowflake hosts. Decision cue: include environment parity and drift detection in release readiness; do not trust staging results if infra definitions or accelerator drivers differ silently from production.
 
 ### What the Interviewer Is Testing
 Environment preparation vs application deployment.
@@ -128,7 +128,7 @@ Environment preparation vs application deployment.
 Compare rolling, blue-green, and canary deployments for an AI service.
 
 ### Expected Answer
-Rolling: resource-efficient but runs mixed versions and recovers slowly. Blue-green: quick switch-back but duplicate capacity and state/schema concerns. Canary: small exposure with early signals but needs routing and trustworthy metrics, including AI-quality signals. Choose by risk, blast radius, and recovery needs.
+Rolling updates are resource-efficient but run mixed versions during rollout and can recover slowly. Blue-green enables fast switch-back with duplicate capacity and possible state/schema coupling. Canary limits initial exposure and gathers early signals, including AI-quality signals, but needs traffic splitting and trustworthy metrics. Choose by risk, blast radius, recovery needs, and whether mixed versions are acceptable. “Canary is always best” ignores capacity and metric maturity. Decision cue: pick the strategy whose recovery story and signal quality match the change’s risk—not the trendiest name.
 
 ### What the Interviewer Is Testing
 Risk-based strategy selection.
@@ -154,7 +154,7 @@ Risk-based strategy selection.
 What are blast radius and rollout scope, and how do they shape rollout?
 
 ### Expected Answer
-Blast radius is the potential impact if the change is bad; rollout scope is how much traffic/users/regions are exposed at once. Progressive delivery keeps scope small initially and expands only as validation evidence accumulates.
+Blast radius is how bad impact could be if the change is wrong—users, regions, data, cost. Rollout scope is how much traffic, cohort, or geography is exposed at once. Progressive delivery keeps scope small initially and expands only as validation evidence accumulates, bounding realized blast radius even when potential impact is large. Rolling out to everyone after staging passes ignores production-only risks. Decision cue: for each release, state max acceptable exposure before the next gate, and what evidence expands or freezes that scope.
 
 ### What the Interviewer Is Testing
 Exposure control reasoning.
@@ -180,7 +180,7 @@ Exposure control reasoning.
 What classes of release gates would you set for an AI change?
 
 ### Expected Answer
-Technical (tests, build validity), operational (health, readiness, capacity), and AI-quality gates (evidence of acceptable quality). Gates apply pre-deployment, during deployment, and post-deployment. Gate thresholds come from evaluation criteria in PROD-11; PROD-04 owns gate mechanics.
+Use technical gates (build validity, tests), operational gates (health, readiness, capacity signals), and AI-quality gates (evidence that behavior meets acceptance criteria). Gates apply before deploy, during progressive exposure, and after full release. Thresholds and rubrics come from evaluation work in PROD-11; PROD-04 owns gate mechanics and when they block promotion or expansion. “Run the unit tests” alone is incomplete. Decision cue: map each change type to which gate classes must pass, and refuse expansion when AI-quality evidence is missing even if technical health is green.
 
 ### What the Interviewer Is Testing
 Gate coverage and boundary with PROD-11.
@@ -206,7 +206,7 @@ Gate coverage and boundary with PROD-11.
 During a canary, quality signals dip slightly while technical health is fine. What do you do?
 
 ### Expected Answer
-Pause expansion, hold or reduce exposure while gathering evidence; roll back if the criteria are breached or reversibility is cheap. Technical health alone doesn’t justify continuing. The decision follows pre-defined stop/reduce/rollback criteria.
+Pause expansion; hold or reduce exposure while gathering more evidence against pre-defined stop, reduce, and rollback criteria. Technical health alone does not justify continuing if AI-quality gates are at risk or breached—especially when rollback is cheap relative to wider impact. Continuing because “HTTP is fine” is the classic failure mode for AI releases. Decision cue: follow the written canary policy; if criteria are ambiguous under pressure, bias toward freezing scope until owners agree the quality dip is noise versus a true regression.
 
 ### What the Interviewer Is Testing
 Continue/pause/rollback judgment.
@@ -232,7 +232,7 @@ Continue/pause/rollback judgment.
 Why might rollback not restore the previous behavior for an AI system?
 
 ### Expected Answer
-State, schema, data migrations, indexes, external side effects, or already-sent outputs may not revert; configuration and model versions may be coupled; the previous artifact may no longer be compatible. Plan reversibility before release.
+Rollback of the application image may not reverse schema or data migrations, index updates, external side effects, already-emitted outputs, or coupled model/config versions that moved independently. The previous artifact may also be incompatible with current state. Reversibility must be planned before release, not assumed. “Just redeploy the old image” fails when state has already advanced. Decision cue: for each change class, document what rollback restores, what it cannot undo, and whether a forward fix or dual-write strategy is required instead.
 
 ### What the Interviewer Is Testing
 Rollback limitations.
@@ -258,7 +258,7 @@ Rollback limitations.
 How do PROD-04 and PROD-11 split responsibility for an AI change?
 
 ### Expected Answer
-PROD-11 answers whether the change is acceptable based on evidence; PROD-04 answers how the accepted change is released and rolled back safely. An evaluation gate differs from a deployment gate, though both feed the release decision.
+PROD-11 answers whether a change is acceptable based on evaluation evidence against quality criteria. PROD-04 answers how an accepted change is promoted, exposed, gated operationally, and rolled back safely. An evaluation gate is not the same as a deployment gate, though both feed the release decision. Claiming release engineering “includes model evaluation” blurs ownership. Decision cue: keep acceptance criteria and evidence ownership in lifecycle/eval; keep promotion, progressive delivery, and rollback mechanics in release engineering—and require both green for risky AI changes.
 
 ### What the Interviewer Is Testing
 Boundary discipline.
@@ -284,7 +284,7 @@ Boundary discipline.
 When a release causes an incident, what is PROD-04’s role vs PROD-10’s?
 
 ### Expected Answer
-PROD-04 provides the rollback and traffic-control mechanisms and change records. PROD-10 owns the incident process: detection, triage, decision, coordination, recovery verification, and learning. Release engineering supplies levers; operations decides how and when to use them.
+PROD-04 supplies rollback levers, traffic-control mechanisms, and change records that make a bad release reversible and diagnosable. PROD-10 owns the incident process: detection, triage, severity, coordination, communication, recovery verification, and learning. Release engineering provides tools; operations decides when and how to use them under incident command. The weak view is “the release team handles incidents.” Decision cue: during an incident, ops leads; release mechanisms are options on the table, selected by impact and reversibility—not by who originally shipped the change.
 
 ### What the Interviewer Is Testing
 Mechanisms vs response.

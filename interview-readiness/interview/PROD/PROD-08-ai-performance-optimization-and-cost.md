@@ -24,7 +24,7 @@ concepts_tested:
 Which latency dimensions matter for a streaming LLM service?
 
 ### Expected Answer
-End-to-end latency, time to first token, time between tokens, total generation latency, and dependency latency (retrieval, tools). Different workloads care about different ones; summarize with percentiles, not averages.
+Relevant dimensions include end-to-end latency, time to first token, time between tokens or generation rate, total generation latency, and dependency latency such as retrieval or tools. Different products emphasize different slices—interactive chat often cares about time to first token; batch jobs care about completion time. Summarize with percentiles, not averages, because AI latency is heavy-tailed. “Average response time” alone is insufficient. Decision cue: name which latency dimension maps to the user promise, then instrument and optimize that dimension with percentile targets.
 
 ### What the Interviewer Is Testing
 AI-specific performance vocabulary.
@@ -50,7 +50,7 @@ AI-specific performance vocabulary.
 Why are averages misleading for AI latency?
 
 ### Expected Answer
-Variable prompt and output lengths, queueing, and dependencies create long tails. Averages hide the slow requests users notice. Percentiles (p95/p99) and distributions reveal tail behavior that drives experience and budgets.
+Variable prompt and output lengths, queueing, batching waits, and dependency variance create long tails. Averages can look healthy while a meaningful fraction of users experience slow or timed-out requests. Percentiles (such as p95/p99) and distribution views reveal the tail that drives experience, capacity headroom, and error budgets. "Averages are fine if they're low" ignores that shape and understates risk for interactive AI. Decision cue: report and gate on percentiles for user-facing paths; use averages only as secondary context, never as the sole success metric for latency.
 
 ### What the Interviewer Is Testing
 Tail-latency awareness.
@@ -76,7 +76,7 @@ Tail-latency awareness.
 A request takes 8 seconds. How do you find where time goes?
 
 ### Expected Answer
-Decompose end-to-end latency into stages: queue wait, retrieval, prompt construction, time to first token, generation, post-processing, dependencies. Identify the dominant stage, check saturation/utilization/queueing, then form an optimization hypothesis. Bottleneck first, technique second.
+Decompose end-to-end latency into stages—queue wait, retrieval, prompt construction, time to first token, generation, post-processing, and other dependencies—using traces or timed spans. Identify the dominant stage, check saturation and queueing there, then form an optimization hypothesis. Technique choice comes after bottleneck identification, not before. "Switch to a smaller model" without stage evidence is premature and may attack the wrong cost. Decision cue: attribute most of the eight seconds to a named stage; only then select an optimization that attacks that stage under a representative workload.
 
 ### What the Interviewer Is Testing
 Bottleneck-first reasoning.
@@ -102,7 +102,7 @@ Bottleneck-first reasoning.
 What is the relationship between latency, throughput, concurrency, and utilization?
 
 ### Expected Answer
-Throughput and latency often trade off; concurrency raises throughput until saturation, after which queueing inflates latency. High utilization isn’t efficiency; operating near saturation produces poor tails. Understand the operating region.
+Throughput and latency often trade off: raising concurrency can increase throughput until resources saturate, after which queueing inflates latency and tails worsen. High utilization is not the same as efficiency; operating near saturation produces poor percentiles even when averages look acceptable. Understanding the operating region matters more than maximizing a single metric. “Higher utilization is always better” is false. Decision cue: find the concurrency region where throughput rises without unacceptable tail latency, and treat that—not max utilization—as the target operating point.
 
 ### What the Interviewer Is Testing
 Queueing intuition.
@@ -128,7 +128,7 @@ Queueing intuition.
 Describe an evidence-driven inference optimization loop.
 
 ### Expected Answer
-Measure baseline; identify bottleneck (e.g., compute- vs memory-bound); form hypothesis; change relevant factors one at a time; measure again; validate the trade-off against latency, cost, and required quality. Optimization is hypothesis-driven, not technique-driven.
+Measure a baseline under a representative workload; identify whether the bottleneck is compute-bound, memory-bound, queueing, or dependency-bound; form a hypothesis; change one relevant factor at a time; remeasure; and validate the trade-off against latency, cost, and required quality. Optimization is hypothesis-driven, not a checklist of techniques applied together. Applying quantization, batching, and caching at once without measurement confounds results. Keep a written hypothesis so the next experiment stays falsifiable. Decision cue: refuse to ship an "optimization" that cannot show before/after evidence on the bottleneck stage and a quality gate.
 
 ### What the Interviewer Is Testing
 Method over tricks.
@@ -154,7 +154,7 @@ Method over tricks.
 How do batching strategies affect throughput and tail latency?
 
 ### Expected Answer
-Larger or dynamic/continuous batching improves accelerator efficiency and throughput but adds waiting and can hurt tail latency; variable-length requests complicate batch efficiency. Tune against latency budgets and workload mix. Serving mechanics are PROD-03.
+Larger static, dynamic, or continuous batching can improve accelerator efficiency and throughput by amortizing overhead across requests, but waiting to form batches adds latency and can worsen tails—especially with heterogeneous lengths that reduce packing efficiency. Tune against latency budgets and real mix. Serving owns the batching mechanism (PROD-03); PROD-08 owns efficiency trade-offs. "Bigger batches are better" ignores the latency budget users feel. Decision cue: increase batching only while measured percentile latency stays inside product limits for the actual length distribution.
 
 ### What the Interviewer Is Testing
 Optimization trade-off reasoning.
@@ -180,7 +180,7 @@ Optimization trade-off reasoning.
 What determines whether caching is a good optimization for an AI workload?
 
 ### Expected Answer
-Cacheability (repeated or similar requests), hit rate, freshness and invalidation requirements, and correctness risk. Caching reduces latency and cost when hit rates are good but introduces staleness and complexity.
+Fitness depends on cacheability—repeated or similar requests—achievable hit rate, freshness and invalidation rules, and correctness risk if stale answers are unacceptable. Good hit rates cut latency and cost; poor hit rates add complexity without gain. Caching everything without a keying and invalidation story creates silent wrongness or policy risk. If correctness under stale hits is unclear, treat caching as a product risk, not only a perf win. Decision cue: estimate hit rate on production-like traffic, define freshness requirements, and only then invest in cache layers whose keys and TTLs match those constraints.
 
 ### What the Interviewer Is Testing
 Cacheability reasoning.
@@ -206,7 +206,7 @@ Cacheability reasoning.
 When is quantization or a smaller model justified?
 
 ### Expected Answer
-When bottleneck analysis shows memory or compute limits and quality evaluation confirms acceptable results; check precision/hardware compatibility. It trades efficiency for possible quality loss, so it needs validation (PROD-11), not assumption.
+When bottleneck analysis shows memory or compute limits that a smaller footprint would relieve, and quality evaluation confirms results remain acceptable for the product. Check precision and hardware compatibility so the change actually runs efficiently on the target stack. Efficiency gains are not free if quality regresses—validation belongs with PROD-11 evidence, not assumption. "It's free speedup" is the misconception. Decision cue: require a measured efficiency win on the bottleneck plus a passed quality gate before promoting quantization or a smaller model.
 
 ### What the Interviewer Is Testing
 Quality-aware optimization.
@@ -232,7 +232,7 @@ Quality-aware optimization.
 What makes a performance benchmark trustworthy?
 
 ### Expected Answer
-Clear question and baseline, representative workload and length distribution, warm-up vs steady state, repetition and variance, percentile reporting, controlled one-change comparison, and reproducibility. Benchmark the operating region, not only the maximum. Open-loop load avoids hiding queueing.
+A trustworthy benchmark states a clear question and baseline, uses a representative workload and length distribution, separates warm-up from steady state, repeats for variance, reports percentiles, compares one change at a time, and is reproducible. Benchmark the intended operating region, not only maximum throughput; open-loop load helps reveal queueing instead of hiding it. A quick tokens-per-second note is not enough for a ship decision. Decision cue: refuse decisions based on unreproducible single runs; require the comparison protocol before accepting an optimization claim.
 
 ### What the Interviewer Is Testing
 Experimental rigor.
@@ -258,7 +258,7 @@ Experimental rigor.
 A cheaper model cuts cost 40% and latency 30%. How do you decide whether to ship it?
 
 ### Expected Answer
-Evaluate unit economics (cost per successful request, not just per token), latency percentiles, and quality evidence; consider segments and failure modes. Performance/cost gains don’t count as improvement if required quality declines; acceptance evidence is PROD-11.
+Evaluate unit economics (cost per successful request, not only per token), latency percentiles that users feel, and quality evidence across segments and failure modes. Performance and cost gains are not improvements if required quality declines; acceptance evidence is owned with PROD-11. "Cheaper and faster, so ship" skips multidimensional acceptance and can hide segment harm. Document the quality bar you refused to trade away before celebrating the cost savings. Decision cue: ship only when cost/latency gains and quality gates both pass—or limit exposure (canary/shadow) until segment-level quality risk is understood.
 
 ### What the Interviewer Is Testing
 Quality-performance-cost judgment.
@@ -284,7 +284,7 @@ Quality-performance-cost judgment.
 How does PROD-08 benchmarking differ from PROD-05 observability and PROD-07 capacity work?
 
 ### Expected Answer
-Benchmarking is controlled comparison for optimization decisions; observability (PROD-05) is live evidence design; capacity (PROD-07) is how much load fits and scales. PROD-08 asks how efficiently a given workload runs and whether the change is worth its cost.
+Benchmarking in PROD-08 is controlled comparison to decide optimizations and cost-performance trade-offs. Observability (PROD-05) designs live operational evidence. Capacity work (PROD-07) asks how much load fits and how capacity adapts. PROD-08 asks how efficiently a given workload runs and whether a change is worth its cost and quality risk. Calling it all "monitoring and load testing" blurs ownership across chapters. Decision cue: use observability to spot symptoms, capacity to size supply, and PROD-08 experiments to choose efficiency changes with measured trade-offs.
 
 ### What the Interviewer Is Testing
 Boundary discipline.

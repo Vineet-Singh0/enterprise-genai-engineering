@@ -25,7 +25,7 @@ concepts_tested:
 What is a production-readiness review, and how does it differ from an architecture review?
 
 ### Expected Answer
-A readiness review judges whether the complete system satisfies production requirements with evidence (reliability, security, operations, quality, capacity, etc.). An architecture review checks that design aligns with requirements and constraints. A sound architecture can still be unready.
+A production-readiness review judges whether the complete system satisfies production requirements with evidence across dimensions such as reliability, security, operations, quality, capacity, and observability. An architecture review checks that the design aligns with requirements and constraints. A sound architecture can still be unready if controls are unproven or operations are missing. Treating readiness as “a checklist before launch” without evidence quality is weak. Decision cue: separate design adequacy from evidence that the running system meets acceptance criteria—and record both outcomes.
 
 ### What the Interviewer Is Testing
 Decision-level vs design-level thinking.
@@ -51,7 +51,7 @@ Decision-level vs design-level thinking.
 Why distinguish claims from evidence in a readiness review?
 
 ### Expected Answer
-“We have retries/fallbacks/monitoring” are claims; evidence shows they work (tests, drills, measured results). Decisions should rest on evidence quality and sufficiency, tied to acceptance criteria.
+Statements like “we have retries, fallbacks, and monitoring” are claims about intent or design. Evidence shows those controls work under realistic conditions—tests, drills, measured results, and recovery exercises—tied to acceptance criteria. Decisions should rest on evidence quality and sufficiency, not on design-doc assertions. If the design doc says so, it is claimed, not proven. Decision cue: for each critical requirement, ask what artifact proves it; if only a claim exists, mark a gap or condition before calling the system ready.
 
 ### What the Interviewer Is Testing
 Evidence discipline.
@@ -77,7 +77,7 @@ Evidence discipline.
 Walk through how you would review an AI customer-support service for production.
 
 ### Expected Answer
-Review requirements and acceptance criteria; review architecture against them; identify risks and dependencies; evaluate controls across readiness dimensions; review evidence; list gaps separating blockers from non-blocking risks; decide Ready, Conditionally Ready, or Not Ready; record the decision and owners.
+Start from requirements and acceptance criteria; review architecture against them; identify risks and dependencies; evaluate controls across readiness dimensions without re-teaching each chapter; review evidence quality; list gaps as blockers versus non-blocking risks; decide Ready, Conditionally Ready, or Not Ready; and record the decision with owners and follow-ups. Checking monitoring, security, and scaling boxes without evidence is theater. Publish the verdict and open gaps so launch ownership is unambiguous. Decision cue: drive the review from requirements-to-evidence traceability, and refuse a Ready verdict when critical paths lack validation.
 
 ### What the Interviewer Is Testing
 Structured review method.
@@ -103,7 +103,7 @@ Structured review method.
 When is “Conditionally Ready” appropriate, and what must accompany it?
 
 ### Expected Answer
-When remaining gaps are non-blocking or bounded, with explicit conditions, owners, deadlines, and risk acceptance recorded. Critical blockers must be closed first. Exceptions and technical debt are documented rather than implicit.
+Conditionally Ready fits when remaining gaps are non-blocking or bounded, with explicit conditions, owners, deadlines, and recorded risk acceptance. Critical blockers must be closed before launch. Exceptions and technical debt must be documented rather than implicit "launch and fix later." Without owners and dates, Conditional becomes a euphemism for untracked risk. Time-box conditions and escalate automatically if deadlines slip. Decision cue: write the conditions as testable follow-ups; if you cannot name owner and deadline for each gap, the honest verdict is Not Ready—not Conditional.
 
 ### What the Interviewer Is Testing
 Go/no-go reasoning.
@@ -129,7 +129,7 @@ Go/no-go reasoning.
 How do you evaluate trade-offs such as quality vs latency/cost, routing, or external vs self-hosted models?
 
 ### Expected Answer
-Tie each to requirements and constraints, then assess consequences: quality gains vs latency/cost budgets, routing complexity vs flexibility, vendor dependency and concentration vs operational burden. Evaluate reversibility, blast radius, and fitness, not abstract “best.”
+Tie each option to requirements and constraints, then assess consequences: quality gains versus latency and cost budgets, routing complexity versus flexibility, vendor dependency and concentration versus operational burden. Evaluate reversibility, blast radius, and fitness for the actual team—not an abstract "best model." "Use the best model available" ignores operability and risk. Prefer reversible choices when evidence quality is still thin. Decision cue: score options against written requirements and residual risks; prefer the choice you can operate and reverse if evidence later fails.
 
 ### What the Interviewer Is Testing
 Constraint-driven trade-off reasoning.
@@ -155,7 +155,7 @@ Constraint-driven trade-off reasoning.
 How do you assess operational burden and complexity in a design?
 
 ### Expected Answer
-Ask who operates each component, how many moving parts and dependencies exist, how failures propagate, what on-call must know, and whether automation adds or reduces risk. Redundancy and managed services trade complexity and control. The design must be operable by the actual team.
+Ask who operates each component, how many moving parts and dependencies exist, how failures propagate, what on-call must know, and whether automation reduces or adds risk. Redundancy and managed services trade complexity and control. A design that only works if you “hire SREs later” may be inoperable for the current team. Decision cue: simulate a pager week mentally—if the design cannot be diagnosed and mitigated by the planned owners, reduce complexity or invest in runbooks and automation before calling it ready.
 
 ### What the Interviewer Is Testing
 Operational design assessment.
@@ -181,7 +181,7 @@ Operational design assessment.
 Your system depends on a single external model provider. How does that factor into readiness?
 
 ### Expected Answer
-Assess dependency concentration, blast radius, and reversibility: what happens on outage, quota, or behavior change; whether fallbacks and degraded modes exist and are validated; vendor lock-in costs. It may be acceptable with documented risk and mitigations, or a blocker, depending on requirements.
+Assess dependency concentration, blast radius, and reversibility: what happens on outage, quota exhaustion, or behavior change; whether fallbacks and degraded modes exist and are validated; and lock-in or migration costs. Single-provider dependency can be acceptable with documented risk and mitigations—or a blocker—depending on requirements. Mandating multiple providers always is not nuanced judgment. Make the accepted risk visible to on-call and product owners, not only architects. Decision cue: require explicit residual-risk acceptance plus exercised mitigation for critical single-provider paths, or block Ready until those exist.
 
 ### What the Interviewer Is Testing
 Risk judgment over rules.
@@ -207,7 +207,7 @@ Risk judgment over rules.
 What does end-to-end production validation cover beyond the happy path?
 
 ### Expected Answer
-Normal-path, failure-path, and degraded-mode behavior; integration; AI quality; reliability, performance, capacity, security, observability, operational, and recovery validation, all with a representative workload and traceable to requirements through a validation matrix.
+It covers normal-path, failure-path, and degraded-mode behavior; integration across dependencies; AI quality; and reliability, performance, capacity, security, observability, operational, and recovery validation—against a representative workload and traced to requirements via a validation matrix. Happy-path integration tests alone are insufficient for readiness of an AI system. Prefer fewer high-value failure drills and recovery checks over many shallow happy-path integration checks that never stress dependencies. Decision cue: build a matrix from requirements to validation types, and treat unmapped critical requirements as open gaps that block Ready.
 
 ### What the Interviewer Is Testing
 Validation breadth.
@@ -233,7 +233,7 @@ Validation breadth.
 A system passed review and failed its first provider outage. What went wrong in the review?
 
 ### Expected Answer
-Likely claims accepted without failure-path or degraded-mode validation, dependency criticality not tested, or recovery not rehearsed. Evidence was insufficient for the decision; requirement-to-validation traceability was missing.
+Likely the review accepted claims without failure-path or degraded-mode validation, underweighted dependency criticality, or skipped recovery rehearsal. Evidence was insufficient for the decision, and requirement-to-validation traceability was missing. Calling the outage "unforeseeable" often means it was foreseeable but untested. Update the review checklist and required evidence list so the same dependency gap cannot pass silently the next time. Decision cue: for every critical dependency, require exercised failure behavior before Ready; treat untested failover as a blocker, not a residual footnote.
 
 ### What the Interviewer Is Testing
 Review failure modes.
@@ -259,7 +259,7 @@ Review failure modes.
 How do you judge whether validation evidence is sufficient?
 
 ### Expected Answer
-Check representativeness of workload and environment, coverage of requirements and failure scenarios, reproducibility, recency, and confidence. Weak or stale evidence supports conditional readiness at most. Connect each result to a requirement.
+Judge representativeness of workload and environment, coverage of requirements and failure scenarios, reproducibility, recency, and confidence. Weak or stale evidence supports Conditional Ready at most, not a full Ready call. Passing tests without linking results to requirements is insufficient for architecture review. Prefer recent drills and production-like data volumes over stale staging screenshots that no longer match traffic mix. Decision cue: for each critical requirement, ask whether evidence is recent, representative, and reproducible; if any answer is no, downgrade confidence and the readiness verdict accordingly.
 
 ### What the Interviewer Is Testing
 Evidence quality and confidence.
@@ -285,7 +285,7 @@ Evidence quality and confidence.
 How does PROD-12 relate to PROD-02 through PROD-11, and why does readiness need continuous validation?
 
 ### Expected Answer
-PROD-12 is the integration and decision layer: it evaluates whether capabilities from earlier chapters are adequate collectively, without re-teaching their mechanisms. Readiness changes with workload, dependencies, models, and requirements, so validation and review recur; post-launch operation is PROD-10.
+PROD-12 is the integration and decision layer: it evaluates whether capabilities from earlier chapters are adequate collectively, without re-teaching packaging, serving, release, observability, reliability, scaling, performance, security, operations, or lifecycle mechanisms. Readiness changes as workload, dependencies, models, and requirements change, so validation and review recur. Post-launch incident operation remains PROD-10. Claiming PROD-12 merely repeats earlier chapters misses its synthesis role. Decision cue: use earlier chapters for depth; use PROD-12 to make an evidence-backed Ready decision and schedule re-validation when major inputs change.
 
 ### What the Interviewer Is Testing
 Synthesis role and continuity.

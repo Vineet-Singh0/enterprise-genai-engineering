@@ -30,7 +30,7 @@ concepts_tested:
 Distinguish authentication, authorization and enforcement for an enterprise AI system.
 
 ### Expected Answer
-Authentication verifies a claimed identity. Authorization decides what that principal may do to which resource or capability under which conditions. Enforcement is where the decision is actually constrained. A policy that is not enforced at the boundary is intent, not control. Principals include users, services, AI applications and agents.
+**Authentication** verifies a claimed identity; **authorization** decides what that principal may do to which resource or capability under which conditions; **enforcement** is where the decision is actually constrained. A policy that is not enforced at the boundary is intent, not control. Principals include users, services, AI applications, and agents. Trade-off: strong identity without authorization/enforcement still over-exposes data and tools. Misconception: “login handles it.” Decision: design identity, authorization decision, and enforcement as separate controls at each meaningful AI boundary, and verify enforcement with evidence.
 
 ### What the Interviewer Is Testing
 Precise access vocabulary.
@@ -57,7 +57,7 @@ Precise access vocabulary.
 Why is enterprise AI security broader than protecting the model?
 
 ### Expected Answer
-AI systems create multiple boundaries: inputs, outputs, retrieval sources, tools and capabilities, external providers, logs/telemetry and downstream systems. Each transition can introduce security, privacy, access or trust-boundary concerns. Governance must cover information flows and capabilities, not just model weights or endpoints.
+Enterprise AI security is broader than protecting the model because systems create multiple boundaries—inputs, outputs, retrieval sources, tools and capabilities, external providers, logs/telemetry, and downstream systems. Each transition can introduce security, privacy, access, or trust-boundary concerns. Governance must cover information flows and capabilities, not just model weights or endpoints. Trade-off: endpoint hardening alone leaves retrieval, tools, and telemetry paths open. Misconception: “we hardened the model endpoint.” Decision: inventory AI trust boundaries and assign control ownership for each flow and capability.
 
 ### What the Interviewer Is Testing
 Boundary thinking for AI.
@@ -84,7 +84,7 @@ Boundary thinking for AI.
 How do security and privacy differ, and why can't one team's controls simply cover both?
 
 ### Expected Answer
-Security protects systems, information, identities, capabilities and interactions. Privacy concerns appropriate processing of information about people: purpose, minimization, appropriate use and sharing, deliberate retention, secondary-use review. They overlap (access control serves both) but a secure system can still process personal information inappropriately. Governance needs explicit ownership for each.
+**Security** protects systems, information, identities, capabilities, and interactions. **Privacy** concerns appropriate processing of information about people—purpose, minimization, appropriate use and sharing, deliberate retention, and secondary-use review. They overlap (access control serves both), but a secure system can still process personal information inappropriately. Governance needs explicit ownership for each. Trade-off: folding privacy into “security” misses purpose and retention obligations. Misconception: privacy is just encryption and access control. Decision: assign security and privacy owners, map overlapping controls, and keep privacy-specific reviews for purpose and secondary use.
 
 ### What the Interviewer Is Testing
 Not merging privacy into security.
@@ -111,7 +111,7 @@ Not merging privacy into security.
 An enterprise copilot answers using a service identity with broad read access. A user without entitlement to HR files receives HR content. What went wrong and what governance fix applies?
 
 ### Expected Answer
-The user's authorization was not carried into or independently enforced at the data boundary; the AI component's access exceeded the user's—a confused-deputy exposure. Fix: authorize at each meaningful boundary (user, app, capability, data), scope the AI principal's access via least privilege, and decide whose entitlements apply in which conditions. Mechanics of propagating identity context are ENT-06; classification/ownership of HR data is ENT-05.
+The user’s authorization was not carried into or independently enforced at the data boundary; the AI component’s access exceeded the user’s—a confused-deputy exposure. Fix by authorizing at each meaningful boundary (user, app, capability, data), scoping the AI principal via least privilege, and deciding whose entitlements apply under which conditions. Trade-off: broad service identities simplify engineering but amplify over-access. Misconception: “add a prompt instruction not to reveal HR data.” Decision: enforce entitlements at the data boundary; leave identity-context propagation mechanics to ENT-06 and HR classification/ownership to ENT-05.
 
 ### What the Interviewer Is Testing
 Per-boundary authorization and delegation reasoning.
@@ -138,7 +138,7 @@ Per-boundary authorization and delegation reasoning.
 How do you apply least privilege and separation of duties to AI applications, agents and tools?
 
 ### Expected Answer
-Grant the minimum scope, action, duration and context required; prefer narrow, purpose-bound access over standing broad access. Separate conflicting duties—for example, the principal that proposes an action should not be the sole authority that approves or administers its own permissions. Govern the access lifecycle: request, approve, grant, use, review, revoke. Tool-execution mechanics belong to AGT.
+Apply least privilege by granting the minimum scope, action, duration, and context required—prefer narrow, purpose-bound access over standing broad access. Separate duties so the principal that proposes an action is not the sole authority that approves or administers its own permissions. Govern the access lifecycle: request, approve, grant, use, review, revoke. Trade-off: over-narrow grants cause failure cascades; over-broad grants create standing blast radius. Misconception: “give the agent admin so it doesn’t fail.” Decision: scope AI apps, agents, and tools as first-class principals with lifecycle-managed grants; leave tool-execution mechanics to AGT.
 
 ### What the Interviewer Is Testing
 Applying classic principles to non-human principals.
@@ -165,7 +165,7 @@ Applying classic principles to non-human principals.
 An access review shows AI service accounts retaining permissions from a retired pilot. What lifecycle governance failed?
 
 ### Expected Answer
-Access lifecycle and revocation: no trigger tied access to purpose end, no periodic review, and unclear ownership of the grant. Permissions outlived their justification. Fix with defined owners, time-bound or purpose-bound grants, review cadence, revocation on change/retirement, and evidence that revocation occurred. Authorization failure handling should default safely.
+This is an access-lifecycle and revocation failure: no trigger tied access to purpose end, no periodic review, and unclear ownership of the grant—so permissions outlived their justification. Fix with defined owners, time-bound or purpose-bound grants, review cadence, revocation on change/retirement, and evidence that revocation occurred; authorization failure handling should default safely. Trade-off: annual cleanup alone leaves long windows of over-privilege. Misconception: “we’ll clean up in the annual audit.” Decision: bind grants to purpose and retirement events, not just initial provisioning.
 
 ### What the Interviewer Is Testing
 Access lifecycle, not just initial grant.
@@ -192,7 +192,7 @@ Access lifecycle, not just initial grant.
 Explain preventive, detective and corrective controls and why each needs an objective, owner and evidence.
 
 ### Expected Answer
-Preventive controls stop an undesirable event; detective controls identify it; corrective controls restore or limit consequences. Governance links requirement → control objective → control → evidence → review. Without objective, owner and evidence, a control cannot be shown to be effective or maintained.
+**Preventive** controls stop an undesirable event; **detective** controls identify it; **corrective** controls restore or limit consequences. Governance links requirement → control objective → control → evidence → review. Without objective, owner, and evidence, a control cannot be shown effective or maintained over time. Trade-off: oversimplifying Control governance chain hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Controls are firewalls and encryption. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
 
 ### What the Interviewer Is Testing
 Control governance chain.
@@ -219,7 +219,7 @@ Control governance chain.
 How would you judge whether a security or privacy control is effective rather than merely present?
 
 ### Expected Answer
-Check intent, coverage, enforcement, exception management, bypass resistance, monitoring, evidence and review. A control can exist yet cover only some paths, be bypassed by an alternate integration, or lack current evidence. Effectiveness claims should be tied to the control objective and revisited after material change.
+Judge effectiveness by intent, coverage, enforcement, exception management, bypass resistance, monitoring, evidence, and review—not by presence on a platform checklist. A control can exist yet cover only some paths, be bypassed by an alternate integration, or lack current evidence. Effectiveness claims should map to the control objective and be revisited after material change. Trade-off: existence proofs are cheap; effectiveness proofs cost ongoing evidence. Misconception: “it’s in the policy and the platform has it.” Decision: test coverage and bypass paths, require current evidence, and reassess after material change.
 
 ### What the Interviewer Is Testing
 Effectiveness vs existence.
@@ -246,7 +246,7 @@ Effectiveness vs existence.
 What are the trade-offs of relying on shared platform controls versus application-specific controls?
 
 ### Expected Answer
-Shared controls give consistency, reuse and lower per-team effort; they risk blind inheritance and a single point of failure. Application-specific controls fit local context but vary in quality. Shared platforms provide inherited controls but do not remove application-level responsibility. Explicitly allocate control ownership across enterprise, platform, application, data/business and provider, and record what is inherited.
+Shared platform controls give consistency, reuse, and lower per-team effort, but risk blind inheritance and a single point of failure. Application-specific controls fit local context but vary in quality. Shared platforms provide inherited controls yet do not remove application-level responsibility. Explicitly allocate ownership across enterprise, platform, application, data/business, and provider, and record what is inherited. Trade-off: “platform handles security” creates orphaned residual obligations. Misconception: shared controls erase app duty. Decision: document the shared-responsibility matrix and verify inherited controls against application-specific gaps.
 
 ### What the Interviewer Is Testing
 Shared-responsibility reasoning.
@@ -273,7 +273,7 @@ Shared-responsibility reasoning.
 A team cannot meet a required control before a launch date and requests an exception. What governance conditions make this defensible?
 
 ### Expected Answer
-Documented exception with a named approver within decision rights (ENT-02), explicit risk acknowledgment informed by ENT-03, a compensating control addressing the objective, time bound, evidence and monitoring, and a reassessment trigger. Without expiry and owner, exceptions become permanent drift. Speed alone is not a justification.
+A defensible exception needs a documented approval within decision rights (ENT-02), explicit risk acknowledgment informed by ENT-03, a compensating control that still addresses the objective, a time bound, evidence and monitoring, and a reassessment trigger. Without expiry and owner, exceptions become permanent drift. Speed alone is not justification. Trade-off: zero exceptions create shadow shipping; open-ended exceptions erase the control. Misconception: “ship now; fix security next sprint.” Decision: grant only conditioned, time-bound exceptions with named owners, compensating controls, and an expiry that forces revisit.
 
 ### What the Interviewer Is Testing
 Exception and compensating-control discipline.
@@ -300,7 +300,7 @@ Exception and compensating-control discipline.
 Why can logging and telemetry for an AI system become a security or privacy problem?
 
 ### Expected Answer
-Prompts, outputs, retrieved content and traces may contain sensitive or personal information; logs add copies, new access paths, retention and sharing surfaces. Governance should decide what is logged, who may access it, how long it is retained, and how it is protected—balancing evidence and detection value against exposure. Retention rules in depth belong to ENT-05.
+Logging and telemetry can become security or privacy problems because prompts, outputs, retrieved content, and traces may contain sensitive or personal information—creating new copies, access paths, retention, and sharing surfaces. Governance should decide what is logged, who may access it, how long it is retained, and how it is protected, balancing detection/evidence value against exposure. Trade-off: more logging helps incident response but expands the sensitive corpus. Misconception: more logging is always better for security. Decision: minimize sensitive content in logs, control access/retention, and leave retention-rule depth to ENT-05.
 
 ### What the Interviewer Is Testing
 Awareness of secondary exposure surfaces.
@@ -327,7 +327,7 @@ Awareness of secondary exposure surfaces.
 How do you separate ENT-04 from ENT-03, ENT-05 and ENT-06 when presenting an AI security design?
 
 ### Expected Answer
-ENT-04: who/what may access what, and how security/privacy controls are owned, evidenced and reviewed. ENT-03: risk, impact and assurance substance. ENT-05: information ownership, classification, usage and retention. ENT-06: how identity and security context travel across integration boundaries. Avoid turning the answer into a generic cybersecurity or IAM-product tour.
+ENT-04 owns who/what may access what, and how security/privacy controls are owned, evidenced, and reviewed. ENT-03 owns risk, impact, and assurance substance. ENT-05 owns information ownership, classification, usage, and retention. ENT-06 owns how identity and security context travel across integration boundaries. Avoid a generic cybersecurity or IAM-product tour. Trade-off: “one security team owns it all” collapses chapter ownership. Misconception: risk, data, and access are one checklist. Decision: present access/privacy control governance here; reference neighbors without absorbing their depth or product catalogs.
 
 ### What the Interviewer Is Testing
 Boundary discipline across ENT.

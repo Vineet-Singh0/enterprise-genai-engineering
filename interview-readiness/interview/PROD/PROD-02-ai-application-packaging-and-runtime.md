@@ -25,7 +25,7 @@ concepts_tested:
 What does it mean to package an AI application reproducibly?
 
 ### Expected Answer
-Capture everything that determines runtime behavior—code, direct and transitive dependencies, configuration, AI assets (weights, tokenizers, indexes), and runtime assumptions—into an identified artifact whose build inputs are known, so it runs consistently across environments.
+Reproducible packaging means capturing everything that determines runtime behavior—application code, direct and transitive dependencies, configuration contracts, AI assets such as weights, tokenizers, and indexes, plus runtime assumptions—into an identified artifact whose build inputs are known. The goal is consistent behavior across environments when those inputs and contracts match, not merely “it ran in Docker once.” Containers help isolate, but they are a vehicle, not the definition. A common misconception is equating packaging with a Dockerfile. Decision cue: if you cannot name the artifact identity and the inputs that produced it, the package is not yet reproducible in the production sense.
 
 ### What the Interviewer Is Testing
 Beyond “put it in a container.”
@@ -51,7 +51,7 @@ Beyond “put it in a container.”
 Distinguish build, runtime, and behavioral reproducibility.
 
 ### Expected Answer
-Build: same inputs produce the same artifact. Runtime: the artifact behaves consistently in a compatible environment. Behavioral: outputs are consistent, which is hardest for AI (model nondeterminism, provider changes, config). Each needs different controls and records.
+Build reproducibility means the same inputs produce the same artifact. Runtime reproducibility means that artifact behaves consistently when run in a compatible environment under the stated contract. Behavioral reproducibility means outputs are consistent for equivalent inputs—hardest for AI because of model nondeterminism, provider-side changes, sampling, and config drift. Each layer needs different controls and records; conflating them leads to false confidence. The weak answer collapses all three into “same output every time.” Decision cue: when debugging “it changed,” classify which reproducibility layer broke before changing the model or rewriting packaging.
 
 ### What the Interviewer Is Testing
 Nuance on AI reproducibility limits.
@@ -77,7 +77,7 @@ Nuance on AI reproducibility limits.
 Why does containerization alone not guarantee reproducibility?
 
 ### Expected Answer
-Containers isolate and package a runtime, but unpinned dependencies, floating base images, external model downloads, host/accelerator driver compatibility, injected configuration, and external services can still vary. Image vs running container also differ.
+Containers package and isolate a filesystem and process environment, but they do not freeze every source of variance. Unpinned dependencies, floating base tags, external model downloads at start, host or accelerator driver mismatches, injected configuration, and external services can still change behavior between runs. An image also differs from a running container once env, mounts, and secrets are applied. The misconception is “containers make it identical everywhere.” Decision cue: treat the image as necessary but insufficient—pin inputs, declare the runtime contract, and record what is injected outside the image.
 
 ### What the Interviewer Is Testing
 Limits of containers.
@@ -103,7 +103,7 @@ Limits of containers.
 How would you define a runtime contract for an AI service?
 
 ### Expected Answer
-State required and optional assumptions: configuration schema and validation, ports/interfaces, startup behavior, health/readiness expectations, filesystem and network access, external dependencies, resource and accelerator needs. Fail clearly at startup when the contract is not met.
+State required and optional assumptions explicitly: configuration schema and validation rules, ports and interfaces, startup and shutdown behavior, health and readiness expectations, filesystem and network access, external dependencies, and resource or accelerator needs. Fail clearly at startup when the contract is unmet rather than failing ambiguously under traffic. Implicit environment “tribal knowledge” is not a contract. The weak answer stops at listing environment variable names. Decision cue: write the contract so a new environment can be judged pass/fail before serving production requests, and so ops can distinguish misconfiguration from application bugs.
 
 ### What the Interviewer Is Testing
 Explicit assumptions vs implicit environment.
@@ -129,7 +129,7 @@ Explicit assumptions vs implicit environment.
 How do you separate code, configuration, and secrets?
 
 ### Expected Answer
-Code is versioned in the artifact. Configuration varies per environment and is injected and validated with a contract. Secrets are a distinct class with restricted handling and are never baked into images; handling controls belong to PROD-09. Keeping them separate allows different change rates and owners.
+Code and pinned dependencies belong in the versioned artifact. Configuration varies by environment, is injected at runtime, and is validated against a schema or contract so drift is detectable. Secrets are a distinct class: restricted access, rotation, never baked into images or source, and never logged; detailed handling controls belong to PROD-09. Separation enables different change rates and owners without rebuilding for every env tweak. The weak pattern dumps everything into environment variables without classification. Decision cue: if changing a secret requires rebuilding, or if config and secrets share the same store without access distinction, fix the packaging boundary.
 
 ### What the Interviewer Is Testing
 Configuration hygiene.
@@ -155,7 +155,7 @@ Configuration hygiene.
 Should model weights be bundled into the application image or externalized?
 
 ### Expected Answer
-Bundling gives a self-contained, reproducible unit but large images, slow pulls, and coupled release cadence. Externalizing allows independent model updates and smaller images but adds version-compatibility and startup dependencies. Either way, preserve explicit identity and linkage between artifacts.
+Bundling yields a self-contained, easily reasoned unit and strong build-time coupling of app and model, but produces large images, slow pulls, and a shared release cadence. Externalizing shrinks images and allows independent model updates, at the cost of version-compatibility checks, fetch/mount startup dependencies, and more complex lineage. Either choice must preserve explicit identity and linkage between application and model artifacts. The misconception is “always bundle so it works.” Decision cue: bundle when change cadence and size are tolerable; externalize when models update faster than apps—and in both cases record exact versions and fail closed on mismatch.
 
 ### What the Interviewer Is Testing
 Packaging boundary judgment.
@@ -181,7 +181,7 @@ Packaging boundary judgment.
 Staging works but production returns subtly different outputs after a rebuild. What do you check?
 
 ### Expected Answer
-Compare artifact identity and build inputs (lockfiles, base image, transitive dependencies), model/tokenizer versions, configuration differences between environments, and runtime/driver compatibility. Use provenance and reproducibility records to diff. Don’t assume the model changed first.
+Start with artifact identity and build inputs: lockfiles, base image digests, transitive dependency trees, and whether production rebuilt from different sources. Then compare model and tokenizer versions, environment configuration against the runtime contract, and host/accelerator driver compatibility. Use provenance and lineage records to diff what actually shipped. Do not assume “the model changed” first. The weak response is redeploy without a diff. Decision cue: produce a before/after artifact and config comparison; only escalate to model or serving diagnosis after packaging drift is ruled out or confirmed.
 
 ### What the Interviewer Is Testing
 Traceability and drift thinking.
@@ -207,7 +207,7 @@ Traceability and drift thinking.
 What are artifact identity, provenance, and lineage, and why do they matter?
 
 ### Expected Answer
-Identity: what exactly this artifact is. Provenance: where it came from and how it was built. Lineage: relationship from source and inputs through generated artifacts to runtime. Together they enable traceability, rollback targets, audits, and incident diagnosis.
+Identity answers what exactly this artifact is (digest, immutable reference). Provenance answers where it came from and how it was built (inputs, builders, timestamps). Lineage relates source, models, configs, and generated artifacts through to what ran in an environment. Together they enable rollback targets, audits, incident diagnosis, and promotion confidence. A version tag alone is not identity if it is mutable. Decision cue: if you cannot point from a running revision to the build inputs and related AI assets, improve packaging records before arguing about model quality or release process.
 
 ### What the Interviewer Is Testing
 Traceability vocabulary.
@@ -233,7 +233,7 @@ Traceability vocabulary.
 Dependency drift: how does it happen in an AI app, and why is it hard to see?
 
 ### Expected Answer
-Unpinned direct or transitive dependencies, floating base images, or native/accelerator library changes alter behavior without code changes. It’s hard to see because transitive layers are invisible and failures may be subtle behavioral differences. Remedy: pin, record, and compare.
+Drift appears when unpinned direct or transitive packages, floating base images, or native/accelerator libraries change without intentional application code changes. AI stacks are especially opaque because CUDA/runtime layers and model-adjacent libraries sit outside everyday app lockfiles. Effects may be subtle behavioral shifts rather than hard crashes, so teams miss them. The weak advice “update dependencies regularly” without pinning and comparison increases drift. Decision cue: pin and record; when behavior changes, diff lockfiles and image digests before attributing the issue to prompts or models.
 
 ### What the Interviewer Is Testing
 Transitive dependency awareness.
@@ -259,7 +259,7 @@ Transitive dependency awareness.
 Where does PROD-02 end and PROD-09 supply-chain security begin?
 
 ### Expected Answer
-PROD-02 owns identity, provenance, lineage, and reproducibility as traceability concepts. PROD-09 owns integrity protection, signing, verification, dependency/vulnerability security, and trust controls. Provenance says where it came from; security verifies and protects it.
+PROD-02 owns identity, provenance, lineage, and reproducibility as packaging and traceability concepts—knowing what you built and from what. PROD-09 owns integrity protection and trust controls: signing, verification, vulnerability management, and adversarial supply-chain defenses. Provenance describes origin; security verifies and protects it. Packaging that “includes scanning and signing” without that split confuses chapters. Decision cue: use PROD-02 records as inputs to PROD-09 controls; do not treat a digest alone as a security guarantee, and do not treat security scanners as a substitute for reproducible packaging.
 
 ### What the Interviewer Is Testing
 Boundary discipline.
@@ -285,7 +285,7 @@ Boundary discipline.
 How is packaging different from deployment and from serving?
 
 ### Expected Answer
-Packaging defines a reproducible artifact and runtime contract. Deployment (PROD-04) promotes and releases it across environments. Serving (PROD-03) executes inference requests at runtime. Packaging supplies what both depend on without owning them.
+Packaging defines a reproducible artifact and the runtime contract that environments must satisfy. Deployment (PROD-04) promotes and releases that artifact across environments with gates and exposure control. Serving (PROD-03) executes inference requests against a running instance—admission, queues, routing, and response delivery. Packaging supplies what both depend on without owning promotion mechanics or request lifecycle. The misconception merges packaging into “the start of deployment.” Decision cue: ask whether the question is about what is built and identified, how it is released, or how requests are executed—and stay in the matching chapter.
 
 ### What the Interviewer Is Testing
 Curriculum boundary clarity.

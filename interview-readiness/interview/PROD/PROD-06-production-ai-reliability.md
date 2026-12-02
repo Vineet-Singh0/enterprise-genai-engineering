@@ -25,7 +25,7 @@ concepts_tested:
 What does reliability mean for a production AI service, and how is it different from availability?
 
 ### Expected Answer
-Reliability is acceptable, predictable behavior from the user’s perspective despite workload variation and failure. Availability is one dimension; latency, timeouts, success rate, and freshness also matter. It does not mean zero failures.
+Reliability is acceptable, predictable behavior from the user’s perspective despite workload variation and partial failure—not zero failures. Availability (can I reach the service?) is one dimension; latency, timeouts, successful completion rate, and freshness often matter as much for AI products. Measuring only uptime can declare a slow or empty system “reliable.” Reliability targets should be negotiated with product, not invented from uptime folklore alone. Decision cue: define reliability in user-visible outcomes for the workload, then pick SLIs that reflect those outcomes rather than equating reliability with a single availability percentage alone.
 
 ### What the Interviewer Is Testing
 User-visible reliability thinking.
@@ -51,7 +51,7 @@ User-visible reliability thinking.
 How would you define SLIs for a streaming LLM API?
 
 ### Expected Answer
-Event-based, user-visible measures: success rate, time to first token and inter-token/completion latency as percentiles, timeout rate, dependency failure rate, and where relevant freshness. Define measurement boundaries clearly; use percentiles because AI latency varies.
+Prefer event-based, user-visible measures: request success rate, time to first token and completion or inter-token latency as percentiles, timeout rate, and dependency failure rate; add freshness where content age matters. Define measurement boundaries clearly (client edge versus server) because AI latency is heavy-tailed—averages hide pain. “Average latency and 200 rate” is too coarse for streaming. Decision cue: write SLIs that match how users experience streaming (time-to-first meaningful output and successful completion), then set SLOs on percentiles that product stakeholders can defend.
 
 ### What the Interviewer Is Testing
 AI-aware SLI choices.
@@ -77,7 +77,7 @@ AI-aware SLI choices.
 What is an error budget and how should it influence engineering decisions?
 
 ### Expected Answer
-It is the allowed unreliability implied by the SLO. It constrains change velocity and risk: healthy budget supports changes; exhausted budget shifts focus to reliability. It is not permission to fail.
+An error budget is the allowed unreliability implied by an SLO—the gap between 100% and the target. It is a decision tool: a healthy budget supports change velocity; an exhausted budget shifts engineering focus to reliability work and risk reduction. It is not permission to ignore failures or a license for sloppy releases. Treating it as “errors we may ignore” is the misconception. Decision cue: when proposing a risky AI change, check remaining budget and tighten progressive delivery or freeze feature work if the budget cannot absorb another incident.
 
 ### What the Interviewer Is Testing
 Budget as decision tool.
@@ -103,7 +103,7 @@ Budget as decision tool.
 Your SLOs are met but users say answers got worse. Is that a reliability problem?
 
 ### Expected Answer
-The service is reliable by its SLOs but may have an AI quality regression, owned by PROD-11 (and evaluation methodology elsewhere). Reliability SLIs cover availability, latency, errors, freshness; correctness needs separate quality signals. Make the boundary explicit.
+By the reliability SLOs you defined, the service may be healthy while still suffering an AI quality regression. Correctness, helpfulness, and policy adherence need separate quality signals and ownership—typically PROD-11 for lifecycle evaluation integration, with methodology elsewhere. Reliability SLIs cover availability, latency, errors, and similar operational properties; collapsing accuracy into “reliability” muddies both. Decision cue: keep reliability green/red separate from quality acceptance; escalate quality regressions through evaluation and change-control paths rather than inventing an “accuracy SLO” inside reliability without that boundary.
 
 ### What the Interviewer Is Testing
 Reliability vs quality separation.
@@ -129,7 +129,7 @@ Reliability vs quality separation.
 How do failure isolation and timeout budgets prevent cascading failure?
 
 ### Expected Answer
-Isolation (failure domains, bulkhead-style resource separation) limits blast radius so one slow dependency can’t consume shared resources. Timeouts with deadline propagation bound waiting and free resources; budgets allocate time across stages. Without both, slow calls pile up and spread failure.
+Isolation (failure domains, bulkhead-style resource pools) limits blast radius so one slow or failing dependency cannot consume all shared workers, threads, or connections. Timeouts with deadline propagation bound how long callers wait and free resources; budgets allocate remaining time across stages so nested calls do not each take the full client deadline. Without both, slow calls pile up and spread failure. A single global “30s timeout everywhere” is not a budget. Decision cue: draw the call graph, assign deadlines that shrink downstream, and separate resource pools for critical versus best-effort paths.
 
 ### What the Interviewer Is Testing
 Controls working together.
@@ -155,7 +155,7 @@ Controls working together.
 How can retries turn a partial outage into a full one?
 
 ### Expected Answer
-Retries multiply load on a struggling dependency (retry amplification/storms), especially when layered. Mitigate with bounded retries, exponential backoff with jitter, retry safety/idempotency, single retry ownership, circuit breaking, and retry only transient failures.
+Retries multiply load on a struggling dependency—retry amplification or storms—especially when clients, gateways, and services each retry independently. That extra load can finish collapsing a partially healthy dependency. Mitigations include bounded attempts, exponential backoff with jitter, idempotency or retry-safety checks, single ownership of retry policy, circuit breaking, and retrying only transient failures. “Retry until it succeeds” is unsafe. Decision cue: before adding retries, ask who else already retries, whether the operation is safe to repeat, and what happens if every client retries at once.
 
 ### What the Interviewer Is Testing
 Retry hazards.
@@ -181,7 +181,7 @@ Retry hazards.
 Distinguish backpressure, admission control, and load shedding.
 
 ### Expected Answer
-Backpressure signals or enforces limits on producers when consumers can’t keep up (bounded queues, concurrency limits). Admission control decides what enters. Load shedding intentionally rejects excess or lower-priority work to protect the rest. Together they keep overload from destroying latency.
+Backpressure signals or enforces limits on producers when consumers cannot keep up—bounded queues and concurrency are common forms. Admission control decides which work may enter the system at the edge. Load shedding intentionally rejects excess or lower-priority work to protect capacity for the rest. Together they keep overload from destroying latency for everyone. Autoscaling alone is not an overload strategy because it has lag. Decision cue: under saturation, prefer explicit reject or defer over unbounded accept; choose shedding criteria that protect the highest-value traffic first.
 
 ### What the Interviewer Is Testing
 Overload vocabulary and intent.
@@ -207,7 +207,7 @@ Overload vocabulary and intent.
 Your primary model provider degrades. How do you design behavior?
 
 ### Expected Answer
-Classify the dependency’s criticality, then choose among retry (bounded), fallback (alternate provider/model with contract compatibility), or degraded mode (reduced functionality, cached/stale where acceptable, async deferral). Avoid retry storms; verify fallback quality and capacity; define recovery behavior.
+Classify the dependency’s criticality and failure mode, then choose among bounded retry for transient faults, fallback to an alternate provider or model with an explicit contract, or degraded mode (reduced functionality, cached/stale where acceptable, async deferral). Avoid retry storms; verify fallback quality and capacity before relying on it; define recovery and user communication. “Fail over to another provider” without contract and capacity checks is incomplete. Decision cue: document per-dependency playbooks—retry, fallback, or degrade—with quality and SLO implications for each path.
 
 ### What the Interviewer Is Testing
 Graceful degradation reasoning.
@@ -233,7 +233,7 @@ Graceful degradation reasoning.
 What risks do fallback paths themselves introduce?
 
 ### Expected Answer
-Different quality/format/contract, unexpected load on the fallback, untested code paths, hidden cost, stale data, and correlated failure if dependencies are shared. Fallbacks need explicit contracts, capacity, and regular exercise.
+Fallbacks can change quality, format, or API contract; dump unexpected load onto a colder path; exercise rarely tested code; hide cost spikes; serve stale data; or fail correlatedly if they share underlying dependencies. A fallback that is never exercised is an unproven hope. Fallbacks need explicit contracts, capacity planning, monitoring, and regular drills. The misconception is that any fallback only improves reliability. Decision cue: treat fallback as a first-class path with its own SLOs and tests; if you cannot afford that, prefer a simpler degraded mode you can actually operate.
 
 ### What the Interviewer Is Testing
 Fallback as architecture decision.
@@ -259,7 +259,7 @@ Fallback as architecture decision.
 When would you fail open vs fail closed when a dependency is unavailable?
 
 ### Expected Answer
-Decide by dependency criticality and consequence: fail open when continuing is low-risk and availability matters; fail closed when proceeding without the dependency risks unacceptable harm. Make the choice explicit per dependency. Agent-specific safety containment belongs to AGT-11.
+Choose by dependency criticality and consequence of proceeding without it. Fail open when continuing is low-risk and availability matters more than the missing check (for example a non-critical enrichment). Fail closed when proceeding without the dependency risks unacceptable harm, policy violation, or incorrect privileged action. Make the choice explicit per dependency. Agent-specific safety containment belongs to AGT-11, not generic fail-open folklore. Decision cue: for each dependency, write the fail-open versus fail-closed decision with the harm model; default to fail closed when uncertainty is high.
 
 ### What the Interviewer Is Testing
 Risk-based dependency policy and boundary awareness.
@@ -285,7 +285,7 @@ Risk-based dependency policy and boundary awareness.
 How do PROD-06 reliability and AGT-11 agent safety differ?
 
 ### Expected Answer
-PROD-06 covers service behavior under failure and overload: SLOs, timeouts, retries, backpressure, degradation. AGT-11 covers agent-specific safety controls and containment of harmful agent behavior. They may both limit damage, but reliability isn’t safety and vice versa.
+PROD-06 covers service behavior under failure and overload: SLOs, timeouts, retries, backpressure, graceful degradation, and dependency failure policy. AGT-11 covers agent-specific safety controls and containment of harmful agent behavior, tool misuse, and excessive agency. Both may limit damage, but reliability is not safety and safety is not an SLO. Calling guardrails “reliability” blurs ownership. Decision cue: if the question is about surviving dependency failure or overload, stay in PROD-06; if it is about containing agent actions and harmful outcomes, hand off to AGT-11.
 
 ### What the Interviewer Is Testing
 Boundary discipline.
