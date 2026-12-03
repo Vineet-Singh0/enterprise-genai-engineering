@@ -89,8 +89,8 @@ Intuition over memorized rules.
 A screening test is 95% accurate and flags a case as positive. Why can the chance the condition is present still be low?
 
 ### Expected Answer
-P(positive given condition) is not P(condition given positive). When the condition is rare, false positives from the large healthy group can outnumber true positives. Bayes’ rule makes the base rate explicit; you need prevalence and error rates, not accuracy alone. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “95% accurate means 95% likely to be positive.” Decision cue: always ask for base rate and the confusion-matrix rates before interpreting a positive screen; invert with Bayes rather than equating accuracy with posterior probability.
-
+P(positive given condition) is not P(condition given positive). When the condition is rare, false positives from the large healthy group can outnumber true positives. Bayes’ rule makes the base rate explicit; you need prevalence and error rates, not accuracy alone. Trade-off: a high accuracy claim without prevalence looks decisive but systematically overstates posteriors for rare conditions.
+Misconception: “95% accurate means 95% likely to be positive.” Decision cue: always ask for base rate and the confusion-matrix rates before interpreting a positive screen; invert with Bayes rather than equating accuracy with posterior probability.
 
 ### What the Interviewer Is Testing
 Conditional probability and base-rate reasoning.
@@ -117,8 +117,8 @@ Conditional probability and base-rate reasoning.
 What does independence mean for two events, and why is it dangerous to assume it?
 
 ### Expected Answer
-Events are independent when knowing one occurred does not change the probability of the other—formally, joint probability factors as the product of the margins. Assuming independence when events are related (correlated user behaviors, cascading failures) makes joint-probability estimates wrong, often too optimistic. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “independent means unrelated or not obviously connected.” Decision cue: treat independence as a modeling assumption to justify; if dependence is plausible, use models that allow correlation rather than multiplying marginals.
-
+Events are independent when knowing one occurred does not change the probability of the other—formally, joint probability factors as the product of the margins. Assuming independence when events are related (correlated user behaviors, cascading failures) makes joint-probability estimates wrong, often too optimistic. Trade-off: multiplying marginals is computationally convenient and systematically wrong when dependence (correlated users, cascading failures) is present.
+Misconception: “independent means unrelated or not obviously connected.” Decision cue: treat independence as a modeling assumption to justify; if dependence is plausible, use models that allow correlation rather than multiplying marginals.
 
 ### What the Interviewer Is Testing
 Precise assumption handling.
@@ -145,8 +145,8 @@ Precise assumption handling.
 When is the mean a misleading summary, and what would you check next?
 
 ### Expected Answer
-Skewed data or outliers pull the mean away from typical values, so the mean can misrepresent what most observations look like. Check the median, spread (variance/standard deviation), percentiles, and the distribution shape; look for subgroups that a single number hides. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “the mean is always the best average.” Decision cue: choose the statistic for the question being asked—typical value, risk of extremes, or total mass—and never report the mean alone when skew or multimodality is plausible.
-
+Skewed data or outliers pull the mean away from typical values, so the mean can misrepresent what most observations look like. Check the median, spread (variance/standard deviation), percentiles, and the distribution shape; look for subgroups that a single number hides. Trade-off: the mean summarizes total mass well but can lie about typical values under skew, outliers, or hidden subgroups—so pair it with shape-aware stats.
+Misconception: “the mean is always the best average.” Decision cue: choose the statistic for the question being asked—typical value, risk of extremes, or total mass—and never report the mean alone when skew or multimodality is plausible.
 
 ### What the Interviewer Is Testing
 Descriptive-statistics judgment.
@@ -173,8 +173,8 @@ Descriptive-statistics judgment.
 Two samples give different averages. How do you decide whether the difference is meaningful, and what can a bigger sample not fix?
 
 ### Expected Answer
-Statistics vary from sample to sample, so some difference is expected from sampling variability. Consider sample size, spread, and how data was collected before claiming a real effect. A bigger sample reduces noise but not sampling bias; a skewed collection process stays skewed at any size. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “just collect more data.” Decision cue: separate variability from bias—use larger samples for precision, redesign collection for representativeness—and only then interpret the difference.
-
+Statistics vary from sample to sample, so some difference is expected from sampling variability. Consider sample size, spread, and how data was collected before claiming a real effect. A bigger sample reduces noise but not sampling bias; a skewed collection process stays skewed at any size. Trade-off: larger *n* tightens sampling noise; it cannot repair a biased sampling frame, so precision and representativeness are separate levers.
+Misconception: “just collect more data.” Decision cue: separate variability from bias—use larger samples for precision, redesign collection for representativeness—and only then interpret the difference.
 
 ### What the Interviewer Is Testing
 Sampling variability versus sampling bias.
@@ -201,8 +201,8 @@ Sampling variability versus sampling bias.
 Usage of a feature correlates with higher retention. Can you claim the feature causes retention?
 
 ### Expected Answer
-No. Correlation shows association; confounders (engaged users adopt more features), reverse causation, or selection can explain it. Causal claims need appropriate design, such as a controlled comparison or strong identification strategy. State the limitation rather than the headline. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “correlation is strong, so it works.” Decision cue: report association clearly, list plausible confounders, and require experimental or quasi-experimental evidence before shipping a causal story.
-
+No. Correlation shows association; confounders (engaged users adopt more features), reverse causation, or selection can explain it. Causal claims need appropriate design, such as a controlled comparison or strong identification strategy. State the limitation rather than the headline. Trade-off: shipping on correlation alone is faster than an experiment, but the retained confound can reverse the product decision once the feature is rolled out.
+Misconception: “correlation is strong, so it works.” Decision cue: report association clearly, list plausible confounders, and require experimental or quasi-experimental evidence before shipping a causal story.
 
 ### What the Interviewer Is Testing
 Causal humility.
@@ -229,8 +229,8 @@ Causal humility.
 A matrix multiplication throws a shape error in one case, and in another it runs but results look wrong. How do you reason about each?
 
 ### Expected Answer
-Shape errors come from incompatible inner dimensions: state what each axis represents, check shapes before the operation, and derive the expected output shape. A silent failure means shapes were valid but meaning was wrong—transposed axes, mis-ordered batch dimensions, or swapped feature layout. Validity of the operation does not guarantee correct semantics. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: transposing until the error disappears. Decision cue: name axes first; for silent bugs, verify that each dimension’s meaning matches the intended transformation, not merely that matmul ran.
-
+Shape errors come from incompatible inner dimensions: state what each axis represents, check shapes before the operation, and derive the expected output shape. A silent failure means shapes were valid but meaning was wrong—transposed axes, mis-ordered batch dimensions, or swapped feature layout. Validity of the operation does not guarantee correct semantics. Trade-off: forcing shapes until matmul runs hides axis-meaning bugs; explicit axis contracts catch silent wrong answers that shape checks alone miss.
+Misconception: transposing until the error disappears. Decision cue: name axes first; for silent bugs, verify that each dimension’s meaning matches the intended transformation, not merely that matmul ran.
 
 ### What the Interviewer Is Testing
 Shape discipline and semantic checking.

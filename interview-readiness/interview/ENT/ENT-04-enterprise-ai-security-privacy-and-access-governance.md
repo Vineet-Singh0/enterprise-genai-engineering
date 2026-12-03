@@ -192,7 +192,7 @@ Access lifecycle, not just initial grant.
 Explain preventive, detective and corrective controls and why each needs an objective, owner and evidence.
 
 ### Expected Answer
-**Preventive** controls stop an undesirable event; **detective** controls identify it; **corrective** controls restore or limit consequences. Governance links requirement → control objective → control → evidence → review. Without objective, owner, and evidence, a control cannot be shown effective or maintained over time. Trade-off: oversimplifying Control governance chain hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Controls are firewalls and encryption. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+**Preventive** controls stop an undesirable event; **detective** controls identify it; **corrective** controls restore or limit consequences. Governance links requirement → control objective → control → evidence → review. Without objective, owner, and evidence, a control cannot be shown effective or maintained over time. Trade-off: buying tools without objectives creates shelfware that cannot prove effectiveness. Misconception: “controls are firewalls and encryption.” Decision: for each control, state the objective it serves, name the owner who maintains it, and define the evidence and review cadence that would show it is working—or force redesign.
 
 ### What the Interviewer Is Testing
 Control governance chain.

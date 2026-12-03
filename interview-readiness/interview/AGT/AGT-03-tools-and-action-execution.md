@@ -111,8 +111,8 @@ Treating JSON schema alone as the whole contract.
 A request passes JSON Schema validation. Is it safe to execute?
 
 ### Expected Answer
-Not necessarily. Schema checks structural validity of arguments; it does not prove authorization, business constraints, resource ownership, or semantic correctness. A request can be well-formed and still forbidden or harmful. Broader safety and policy beyond the tool contract may involve AGT-11 / ENT / PROD—do not pretend schema equals permission. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “validated JSON means go.” Decision cue: after schema validation, enforce authz and business rules, then execute; treat schema as a necessary filter, never a sufficient safety gate.
-
+Not necessarily. Schema checks structural validity of arguments; it does not prove authorization, business constraints, resource ownership, or semantic correctness. A request can be well-formed and still forbidden or harmful. Broader safety and policy beyond the tool contract may involve AGT-11 / ENT / PROD—do not pretend schema equals permission. Trade-off: treating schema validation as a safety gate is fast and still allows well-formed but unauthorized or harmful calls—authz and business rules must follow (AGT-11/ENT/PROD as needed).
+Misconception: “validated JSON means go.” Decision cue: after schema validation, enforce authz and business rules, then execute; treat schema as a necessary filter, never a sufficient safety gate.
 
 ### What the Interviewer Is Testing
 Structure vs authorization/semantics.
@@ -193,8 +193,8 @@ Blaming “the LLM” for every failed HTTP call.
 Why does side-effectful tool design change agent architecture, and why doesn’t “retryable” mean “safe to retry”?
 
 ### Expected Answer
-Side effects—writes, charges, messages—make duplicate invocations harmful even when the first attempt’s outcome is ambiguous. Transient errors tempt retries, but without idempotency keys or deduplication semantics, retries can double-apply effects. Design contracts and retry policy together: classify operations as safe/unsafe to retry and encode how ambiguous outcomes are observed. Broader recovery strategy belongs to AGT-11. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “always retry three times.” Decision cue: for any write-like tool, require an idempotency story before enabling automatic retries from the agent runtime.
-
+Side effects—writes, charges, messages—make duplicate invocations harmful even when the first attempt’s outcome is ambiguous. Transient errors tempt retries, but without idempotency keys or deduplication semantics, retries can double-apply effects. Design contracts and retry policy together: classify operations as safe/unsafe to retry and encode how ambiguous outcomes are observed. Broader recovery strategy belongs to AGT-11. Trade-off: automatic retries reduce transient user-visible errors while doubling write/charge/message side effects unless idempotency and outcome observation are in the contract (recovery policy → AGT-11).
+Misconception: “always retry three times.” Decision cue: for any write-like tool, require an idempotency story before enabling automatic retries from the agent runtime.
 
 ### What the Interviewer Is Testing
 Idempotency and retry hygiene.

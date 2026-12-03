@@ -219,7 +219,7 @@ Applied platform design with restraint.
 What are the risks of centralizing AI capabilities in a shared platform?
 
 ### Expected Answer
-Centralizing AI capabilities gains reuse, consistent controls, and simpler governance integration, but risks platform bottleneck, coupling, expanded blast radius, domain friction and bypass, and pressure to evolve shared capabilities without breaking consumers. Mitigate with explicit boundaries, compatibility and evolution strategies, and federated options where local context dominates. Trade-off: oversimplifying Balanced platform judgment hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Centralization removes duplication, so there is no downside. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Centralizing AI capabilities gains reuse, consistent controls, and simpler governance integration, but risks platform bottleneck, coupling, expanded blast radius, domain friction and bypass, and pressure to evolve shared capabilities without breaking consumers. Mitigate with explicit boundaries, compatibility and evolution strategies, and federated options where local context dominates. Trade-off: centralization buys consistency at the cost of queue latency and shared failure domains unless seams and exceptions are designed. Misconception: “centralization removes duplication, so there is no downside.” Decision: centralize where reuse and control dominate; keep federated paths where local context or blast-radius limits demand it; state compatibility and ownership seams before forcing consolidation.
 
 ### What the Interviewer Is Testing
 Balanced platform judgment.
@@ -300,7 +300,7 @@ ENT-04/ENT-06 split on identity propagation.
 A shared AI capability changes its output behavior but keeps its schema. How should interface evolution be governed?
 
 ### Expected Answer
-Treat semantic and behavioral changes as potentially breaking even when schema is unchanged. Version and communicate behavior expectations, define compatibility and deprecation policy, notify and test affected consumers, and account for lifecycle differences across independently evolving systems. Versioning alone does not guarantee compatibility. Whether the change needs governance reassessment is ENT-02. Trade-off: oversimplifying Interface evolution beyond schema hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Schema unchanged, so it's not a breaking change. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Treat semantic and behavioral changes as potentially breaking even when schema is unchanged. Version and communicate behavior expectations, define compatibility and deprecation policy, notify and test affected consumers, and account for lifecycle differences across independently evolving systems. Versioning alone does not guarantee compatibility. Whether the change needs governance reassessment is ENT-02. Trade-off: schema-only versioning lets behavioral breaks propagate silently across consumers. Misconception: “schema unchanged, so it’s not a breaking change.” Decision: version and communicate behavior contracts, run consumer notification and compatibility tests, and escalate to ENT-02 only when governance assumptions may also break.
 
 ### What the Interviewer Is Testing
 Interface evolution beyond schema.

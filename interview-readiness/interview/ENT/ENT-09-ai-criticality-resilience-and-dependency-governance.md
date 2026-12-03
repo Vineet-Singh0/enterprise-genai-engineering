@@ -57,7 +57,7 @@ The central ENT-09 distinction.
 Define upstream, downstream, shared and common dependencies in an enterprise AI context.
 
 ### Expected Answer
-**Upstream** dependencies are what the capability depends on; **downstream** are what depend on it. **Shared** dependencies are used by multiple AI capabilities; **common** dependencies can affect multiple otherwise independent capabilities when they fail. Dependency existence, importance, criticality, and concentration are different concepts and must be reasoned separately. Trade-off: oversimplifying Dependency vocabulary hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Dependencies are libraries we import. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+**Upstream** dependencies are what the capability depends on; **downstream** are what depend on it. **Shared** dependencies are used by multiple AI capabilities; **common** dependencies can affect multiple otherwise independent capabilities when they fail. Dependency existence, importance, criticality, and concentration are different concepts and must be reasoned separately. Trade-off: collapsing these into “dependencies” hides concentration and blast-radius differences that change resilience treatment. Misconception: “dependencies are libraries we import.” Decision: classify direction (up/downstream), sharing pattern (shared/common), and separate existence from importance, criticality, and concentration before choosing controls.
 
 ### What the Interviewer Is Testing
 Dependency vocabulary.
@@ -192,7 +192,7 @@ Independence of fallbacks.
 How do enterprise recovery requirements differ from technical recovery procedures?
 
 ### Expected Answer
-Enterprise recovery requirements state the capability or business state that must eventually be restored and the acceptable tolerance—an enterprise outcome. Technical RTO/RPO, backup, replication, failover, restoration, and runbooks are implementation owned by production engineering. ENT-09 asks what must be restored and how soon it matters; PROD asks how. Trade-off: oversimplifying ENT-09 vs PROD boundary hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Recovery means backups and failover. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Enterprise recovery requirements state the capability or business state that must eventually be restored and the acceptable tolerance—an enterprise outcome. Technical RTO/RPO, backup, replication, failover, restoration, and runbooks are implementation owned by production engineering. ENT-09 asks what must be restored and how soon it matters; PROD asks how. Trade-off: jumping to failover design without enterprise recovery outcomes leaves RTO/RPO unbound to business tolerance. Misconception: “recovery means backups and failover.” Decision: state the restored capability state and acceptable tolerance in ENT-09, then hand technical recovery design and runbooks to PROD against those requirements.
 
 ### What the Interviewer Is Testing
 ENT-09 vs PROD boundary.
@@ -246,7 +246,7 @@ Proportional resilience.
 Distinguish resilience strategy, resilience posture and resilience treatment.
 
 ### Expected Answer
-**Resilience strategy** is the intended enterprise approach; **posture** is the current state relative to established requirements; **treatment** is a specific action to address resilience exposure. Evaluate posture against requirements; material gaps drive treatment decisions. A good decision records the change, consequence, treatment, rationale, and reassessment trigger. Trade-off: oversimplifying Governance vocabulary for resilience hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Strategy, posture and treatment all mean the DR plan. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+**Resilience strategy** is the intended enterprise approach; **posture** is the current state relative to established requirements; **treatment** is a specific action to address resilience exposure. Evaluate posture against requirements; material gaps drive treatment decisions. A good decision records the change, consequence, treatment, rationale, and reassessment trigger. Trade-off: treating all three as “the DR plan” collapses intent, measured gap, and remediation into one artifact that cannot be governed. Misconception: “strategy, posture and treatment all mean the DR plan.” Decision: set strategy, measure posture against requirements, choose treatment for material gaps, and record rationale plus reassessment trigger for each change.
 
 ### What the Interviewer Is Testing
 Governance vocabulary for resilience.

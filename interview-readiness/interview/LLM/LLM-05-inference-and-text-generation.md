@@ -37,7 +37,7 @@ concepts_tested:
 What is inference for a language model, and how does it differ from training?
 
 ### Expected Answer
-Inference uses a trained model’s fixed parameters to produce outputs for new inputs. Training updates parameters from data. Confusing them leads to wrong expectations about what decoding knobs can change. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Inference is just running ChatGPT, with no lifecycle distinction. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Inference runs a trained model with fixed parameters to produce outputs for new inputs. Training updates those parameters from data under an objective. Mechanism: decoding knobs (temperature, top-p, max tokens) change how tokens are selected from a frozen model—they do not retrain weights. Trade-off/boundary: confusing the two creates false expectations that generation config can “teach” new knowledge. Misconception: “Inference is just running ChatGPT,” with no lifecycle distinction. Decision: state whether parameters are being updated; if not, diagnose with generation/lifecycle tools, not training narratives.
 
 ### What the Interviewer Is Testing
 Training vs inference separation.
@@ -64,7 +64,7 @@ Training vs inference separation.
 Walk through one step of the autoregressive next-token loop: what representations appear, and what gets appended?
 
 ### Expected Answer
-Given the current token sequence, the model produces next-token logits; optionally convert to probabilities; select a token ID; append it to the sequence; check stopping; repeat. Keep logits, probabilities, token IDs, and decoded text conceptually separate. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “The model writes a sentence all at once. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Given the current token sequence, the model emits next-token logits over the vocabulary. Mechanism: optionally convert logits to probabilities, select one token ID by a decoding rule, append that ID to the sequence, check stopping conditions, and repeat. Trade-off/boundary: keep logits, probabilities, token IDs, and decoded text as distinct objects—mixing them hides where failures live. Misconception: “The model writes a sentence all at once.” Decision: diagnose completions one step at a time: scores → selection → append → stop, then decode IDs to text only at the end of the loop.
 
 ### What the Interviewer Is Testing
 Loop mechanics clarity.
@@ -91,7 +91,7 @@ Loop mechanics clarity.
 Why distinguish prefill from decode, and what problem does a KV cache address?
 
 ### Expected Answer
-Prefill processes the prompt prefix; decode generates new tokens one (or few) at a time with different compute profiles. KV cache stores prior key/value states so decode doesn’t recompute attention over the entire growing prefix from scratch each step—saving repeated work, with memory trade-offs. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “KV cache stores the prompt text for the user. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Prefill processes the prompt prefix in bulk; decode generates new tokens step by step with a different compute profile. Mechanism: a KV cache stores prior key/value attention states so each decode step need not recompute attention over the entire growing prefix from scratch—trading memory for repeated compute savings. Trade-off/boundary: serving systems care about this split for latency and memory; the cache stores model states, not user-facing prompt text. Misconception: “KV cache stores the prompt text for the user.” Decision: explain prefill vs decode via compute shape, then describe KV cache as reused attention state under a memory cost.
 
 ### What the Interviewer Is Testing
 Prefill/decode + KV cache purpose.
@@ -118,7 +118,7 @@ Prefill/decode + KV cache purpose.
 When would you choose greedy decoding over temperature/top-p sampling, and when is greedy inappropriate?
 
 ### Expected Answer
-Prefer greedy when stability/reproducibility and sharp, low-variance completions matter. Inappropriate when diversity is required or greedy collapses into repetitive, low-quality loops. Sampling increases diversity but adds variance and failure modes; it does not raise model capability. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Higher temperature always improves answers. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Prefer greedy when stability, reproducibility, and low-variance completions matter more than diversity. Mechanism: greedy always picks the top-scoring token; temperature/top-p sampling reshapes or truncates the distribution to increase variety at the cost of variance and new failure modes. Trade-off/boundary: sampling does not increase model capability—only selection stochasticity—and greedy can lock into repetitive loops on some tasks. Misconception: “Higher temperature always improves answers.” Decision: default to greedy for deterministic pipelines; enable sampling only when diversity is a requirement you can evaluate.
 
 ### What the Interviewer Is Testing
 Decoding strategy judgment.
@@ -145,7 +145,7 @@ Decoding strategy judgment.
 An answer looks “cut off.” How do you distinguish max-token truncation from an intentional stop (EOS/stop sequence)?
 
 ### Expected Answer
-Inspect finish reason / termination metadata and configured limits. Max-token exhaustion is truncation; EOS/stop sequences are normal completion. Don’t reinterpret truncation as refusal or “model dumbness” without checking configuration. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Immediately raising temperature or changing the model. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Stopping-condition diagnosis.
+Inspect finish reason / termination metadata and the configured max-token and stop settings before rewriting prompts or models. Mechanism: hitting max tokens is truncation of an unfinished sequence; EOS or an explicit stop sequence is normal completion under the generation contract. Trade-off/boundary: truncation is a configuration/limit issue; treating it as refusal or “model dumbness” sends you to the wrong fix. Misconception: immediately raising temperature or changing the model. Decision: read finish reason first—if truncated, raise/reallocate token budget or redesign for shorter outputs; if stopped, investigate content quality elsewhere.
 
 ### What the Interviewer Is Testing
 Stopping-condition diagnosis.
@@ -172,7 +172,7 @@ Immediately raising temperature or changing the model.
 Why is “please respond in JSON” insufficient as a structured-generation strategy in production?
 
 ### Expected Answer
-Prompting biases toward structured text but does not guarantee schema compliance, closed brackets, or type constraints. Production needs validation and/or constrained decoding, plus handling of invalid outputs. Soft instructions ≠ hard contracts. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Good models always return valid JSON if asked. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Natural-language instructions bias the model toward structured text but do not enforce schema validity, closed brackets, or typed fields. Mechanism: production systems need validation and/or constrained decoding, plus a defined path for invalid outputs (retry, repair, fail closed). Trade-off/boundary: soft prompt instructions are not hard contracts—especially under streaming or tool-call payloads. Misconception: “Good models always return valid JSON if asked.” Decision: treat schema compliance as an engineered constraint with validators, not as a prompt courtesy.
 
 ### What the Interviewer Is Testing
 Structured output realism.
@@ -199,7 +199,7 @@ Structured output realism.
 A UI streams tokens and a client parses JSON as chunks arrive, then crashes. What LLM-05 concepts explain the failure?
 
 ### Expected Answer
-Streaming delivers partial outputs; structured objects may be invalid until the stream completes (or may never be valid). Clients must buffer/validate, not treat every chunk as a finished document. Stream termination and finish metadata matter. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Blaming “the network” without considering partial structure. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Streaming delivers partial token sequences; a JSON object is often syntactically invalid until enough of the stream has arrived—and may remain invalid if generation fails. Mechanism: clients must buffer and validate against completion/finish metadata rather than treating each chunk as a finished document. Trade-off/boundary: this is an output-semantics issue in generation/streaming, not primarily a network bug. Misconception: blaming “the network” without considering partial structure. Decision: parse only after a complete, validated payload (or use incremental parsers designed for partial JSON), keyed off stream termination.
 
 ### What the Interviewer Is Testing
 Streaming semantics.
@@ -226,7 +226,7 @@ Blaming “the network” without considering partial structure.
 A teammate claims setting a random seed makes generation bit-identical everywhere. How do you respond?
 
 ### Expected Answer
-Seeds can reduce variance under fixed software/hardware/config, but do not guarantee cross-stack reproducibility (implementations, parallel ops, sampling paths). Treat reproducibility as conditional; document environment and limits. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Seed = identical forever on all platforms. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Determinism limits.
+A seed can reduce sampling variance under a fixed software/hardware/config stack, but it does not guarantee bit-identical outputs across implementations, parallel kernels, or library versions. Mechanism: nondeterminism can enter through floating-point reductions, batching, and sampling paths even with a seed set. Trade-off/boundary: treat reproducibility as conditional—document environment, seeds, and known limits rather than promising universal determinism. Misconception: “Seed = identical forever on all platforms.” Decision: require same stack + recorded config for replay tests, and design acceptance criteria that tolerate residual variance when stacks differ.
 
 ### What the Interviewer Is Testing
 Determinism limits.
@@ -253,7 +253,7 @@ Determinism limits.
 Outputs are repetitive and low quality after a config change. What generation-side checks do you run before rewriting prompts (LLM-06) or swapping models?
 
 ### Expected Answer
-Inspect decoding settings (temperature/top-p/penalties), max tokens/stop config, whether sampling was unintentionally enabled, and finish reasons. Compare against a greedy baseline. Only then escalate to context content or model selection. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Immediately changing the system prompt and the model together. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Config-first generation debugging.
+Inspect decoding settings (temperature, top-p, penalties), max tokens/stop configuration, whether sampling was unintentionally enabled, and finish reasons. Mechanism: compare against a greedy baseline with the same input to see whether the config alone explains the degradation. Trade-off/boundary: escalate to context content (LLM-06) or model selection only after generation config is ruled in or out. Misconception: immediately changing the system prompt and the model together. Decision: freeze the input, revert or isolate one decoding knob family, and re-test before broader changes.
 
 ### What the Interviewer Is Testing
 Config-first generation debugging.
@@ -280,7 +280,7 @@ Immediately changing the system prompt and the model together.
 Where does LLM-05 stop relative to PROD-03 serving and AGT tool execution when the model emits a structured tool-call request?
 
 ### Expected Answer
-LLM-05 owns **generation mechanics**: producing tokens/structured outputs, including a model-emitted **tool-call request** as generated content (schema-shaped JSON/arguments). That request is still model output—not an executed side effect. **AGT** (tools/action execution) owns whether/how the request is authorized, invoked, and observed. **PROD-03** owns production serving infrastructure (batching, deployment, operational performance stacks) for running generation, not tool side effects. Discuss decoding/structured generation here; don’t turn the answer into serving design or agent orchestration. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “The model calling tools is just inference / launching into cluster autoscaling as “inference fundamentals. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+LLM-05 owns generation mechanics: producing tokens/structured outputs, including a model-emitted tool-call request as generated content (schema-shaped arguments). Mechanism: that request is still model output—not an executed side effect—until an outer system authorizes and invokes it. Trade-off/boundary: AGT owns tool authorization/execution/observation; PROD-03 owns serving infrastructure (batching, deployment, operational performance) for running generation—not tool side effects. Misconception: “The model calling tools is just inference,” or treating cluster autoscaling as inference fundamentals. Decision: discuss decoding/structured generation here; route execution and serving design to AGT and PROD.
 
 ### What the Interviewer Is Testing
 LLM-05 ↔ PROD-03 and LLM-05 ↔ AGT boundary: tool-call **request** (generation) vs tool **execution**.
@@ -307,7 +307,7 @@ LLM-05 ↔ PROD-03 and LLM-05 ↔ AGT boundary: tool-call **request** (generatio
 How should an engineer mentally separate logits, probabilities, token IDs, and decoded text when diagnosing a bad completion?
 
 ### Expected Answer
-Logits are raw next-token scores; probabilities are a transformed distribution used by some samplers; token IDs are discrete selections; text is the tokenizer decode of IDs. Failures can sit in selection, stopping, or decoding-to-text—not only “the words look wrong.” Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Treating all four as interchangeable “model output. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Logits are raw next-token scores; probabilities are a transformed distribution some samplers use; token IDs are the discrete selections; decoded text is the tokenizer’s rendering of those IDs. Mechanism: a failure can sit in scoring, selection, stopping, or decode-to-text even when “the words look wrong.” Trade-off/boundary: collapsing all four into generic “model output” blocks diagnosis. Misconception: treating all four as interchangeable. Decision: locate the stage that first diverges from expectation—scores, chosen ID, stop reason, or decoded string—before changing prompts or models.
 
 ### What the Interviewer Is Testing
 Representation hygiene in the loop.
@@ -334,7 +334,7 @@ Treating all four as interchangeable “model output.”
 The model “ignores” a constraint that was never included in the input. Is that primarily an LLM-05 generation failure or an LLM-06 context failure?
 
 ### Expected Answer
-If the constraint never entered the model input, it’s a context/selection problem (LLM-06)—generation can’t use absent information. LLM-05 applies once inputs and decoding config are set. Attribute carefully before tuning samplers. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Turning up temperature to “make it listen. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+If the constraint never entered the model input, it is primarily a context/selection failure (LLM-06)—generation cannot use absent information. Mechanism: LLM-05 applies once the assembled input and decoding configuration are set; sampler tweaks cannot recover omitted requirements. Trade-off/boundary: attribute carefully—missing input vs present-but-violated constraint need different owners. Misconception: turning up temperature to “make it listen.” Decision: inspect the assembled input for the constraint first; only then debug decoding if the constraint was present and still violated.
 
 ### What the Interviewer Is Testing
 LLM-05 ↔ LLM-06 attribution.
@@ -361,7 +361,7 @@ Turning up temperature to “make it listen.”
 You must compare two decoding configs scientifically. What experimental hygiene does LLM-05 expect?
 
 ### Expected Answer
-Fix model/tokenizer/input where possible; change one config family at a time; record identity, parameters, finish reasons, and limitations; don’t claim unverified measurements. Prefer bounded comparisons over anecdote. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Tweaking five knobs and declaring a winner from one sample. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Controlled generation experimentation.
+Fix model, tokenizer, and input where possible; change one decoding-config family at a time; record identities, parameters, finish reasons, and limitations. Mechanism: bounded, repeated comparisons beat anecdote—don’t claim unverified latency/quality numbers or declare winners from one sample. Trade-off/boundary: generation experiments answer selection-config questions; they are not full model-selection or serving benchmarks. Misconception: tweaking five knobs and declaring a winner from one sample. Decision: write a one-variable comparison plan with logged configs before interpreting which decoder is better.
 
 ### What the Interviewer Is Testing
 Controlled generation experimentation.

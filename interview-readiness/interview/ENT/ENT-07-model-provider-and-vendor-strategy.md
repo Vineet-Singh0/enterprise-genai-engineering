@@ -57,7 +57,7 @@ Separating model and provider dependency.
 Why is benchmark performance not enough to select a model or provider for an enterprise?
 
 ### Expected Answer
-Benchmarks measure generic capability, not enterprise suitability. Selection must also weigh technical fit (latency, integration), enterprise requirements (governance, data handling, geography, support), and strategic fit (evolution, dependency, exit). Task-specific evaluation on the enterprise’s own use is stronger evidence than public rankings, and the architectural consequences of the choice matter. Trade-off: oversimplifying Multi-dimensional suitability hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Choose whoever tops the leaderboard. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Benchmarks measure generic capability, not enterprise suitability. Selection must also weigh technical fit (latency, integration), enterprise requirements (governance, data handling, geography, support), and strategic fit (evolution, dependency, exit). Task-specific evaluation on the enterprise’s own use is stronger evidence than public rankings, and the architectural consequences of the choice matter. Trade-off: leaderboard-first selection optimizes publicity metrics while missing latency, data residency, and exit constraints that dominate production. Misconception: “choose whoever tops the leaderboard.” Decision: score candidates on enterprise suitability dimensions and task-specific evaluation; treat public benchmarks as one input, not the selection rule.
 
 ### What the Interviewer Is Testing
 Multi-dimensional suitability.
@@ -138,7 +138,7 @@ Abstraction vs portability.
 What dimensions make up vendor lock-in for AI capabilities?
 
 ### Expected Answer
-Vendor lock-in for AI spans technical, data, application, operational, commercial, and organizational dependency. Data dependency and organizational knowledge are often under-weighted compared with API shape. Lock-in is a spectrum to be understood and made intentional—it is not always a defect, because dependency can buy capability and simplicity. Trade-off: oversimplifying Multi-dimensional lock-in hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Lock-in means being unable to change the API. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Vendor lock-in for AI spans technical, data, application, operational, commercial, and organizational dependency. Data dependency and organizational knowledge are often under-weighted compared with API shape. Lock-in is a spectrum to be understood and made intentional—it is not always a defect, because dependency can buy capability and simplicity. Trade-off: treating only API portability as lock-in underestimates data and organizational switching costs that actually dominate exit. Misconception: “lock-in means being unable to change the API.” Decision: inventory all six dimensions, decide which dependencies are intentional, and design exit readiness proportional to exposure—not zero lock-in by default.
 
 ### What the Interviewer Is Testing
 Multi-dimensional lock-in.
@@ -165,7 +165,7 @@ Multi-dimensional lock-in.
 When is provider concentration acceptable, and when does diversification justify its complexity?
 
 ### Expected Answer
-Concentration buys standardization, simplicity, volume leverage, and focus, but creates strategic exposure. Diversification reduces exposure and may improve bargaining, yet adds engineering, evaluation, and governance complexity, and alternatives may behave differently. Justify diversification by strategic exposure and substitution needs for the capability—not as a default. The continuity-driven case is ENT-09. Trade-off: oversimplifying Contextual judgment, no dogma hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Always multi-source to avoid lock-in. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Concentration buys standardization, simplicity, volume leverage, and focus, but creates strategic exposure. Diversification reduces exposure and may improve bargaining, yet adds engineering, evaluation, and governance complexity, and alternatives may behave differently. Justify diversification by strategic exposure and substitution needs for the capability—not as a default. The continuity-driven case is ENT-09. Trade-off: always-multi-source increases cost and behavioral variance; always-single-source concentrates strategic risk. Misconception: “always multi-source to avoid lock-in.” Decision: concentrate where exposure is tolerable and simplicity matters; diversify where substitution readiness for the capability justifies the complexity—hand continuity depth to ENT-09.
 
 ### What the Interviewer Is Testing
 Contextual judgment, no dogma.
@@ -246,7 +246,7 @@ AI-specific vendor risk without generic compliance.
 Which procurement and contractual conditions preserve strategic flexibility?
 
 ### Expected Answer
-Preserve strategic flexibility with service and data conditions, geography, support, notice periods for product or terms changes, substitution and termination conditions, and data/artifact exportability. Technical, commercial, and contractual dependency reinforce one another, raising exit difficulty. Contract language should map to the exit options the enterprise actually needs; legal drafting detail is out of scope. Trade-off: oversimplifying Procurement as strategy lever hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Negotiate the lowest price and longest discount term. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Preserve strategic flexibility with service and data conditions, geography, support, notice periods for product or terms changes, substitution and termination conditions, and data/artifact exportability. Technical, commercial, and contractual dependency reinforce one another, raising exit difficulty. Contract language should map to the exit options the enterprise actually needs; legal drafting detail is out of scope. Trade-off: price-and-term optimization can lock the enterprise into exit-hostile conditions that later dominate switching cost. Misconception: “negotiate the lowest price and longest discount term.” Decision: map needed exit and substitution options into contract conditions first, then negotiate price within that envelope—leave drafting mechanics to legal.
 
 ### What the Interviewer Is Testing
 Procurement as strategy lever.
@@ -273,7 +273,7 @@ Procurement as strategy lever.
 What is the difference between an exit trigger and an exit criterion?
 
 ### Expected Answer
-An **exit trigger** starts reassessment (material provider change, terms change, or capability decline). An **exit criterion** supports the decision whether to exit or substitute—conditions that justify action, weighed against cost and readiness. Triggers do not automatically mandate exit; criteria should be defined before pressure arrives. Trade-off: oversimplifying Exit governance precision hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Both mean we leave the vendor. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+An **exit trigger** starts reassessment (material provider change, terms change, or capability decline). An **exit criterion** supports the decision whether to exit or substitute—conditions that justify action, weighed against cost and readiness. Triggers do not automatically mandate exit; criteria should be defined before pressure arrives. Trade-off: conflating triggers with exit mandates either overreacts to every vendor change or freezes until crisis with no criteria ready. Misconception: “both mean we leave the vendor.” Decision: predefine what starts reassessment versus what justifies exit/substitution, and require an explicit decision that weighs readiness and cost when a trigger fires.
 
 ### What the Interviewer Is Testing
 Exit governance precision.

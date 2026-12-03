@@ -192,7 +192,7 @@ Evidence-based prioritization.
 A pilot shows promising demos but weak adoption evidence. Leadership wants to scale. What do you advise?
 
 ### Expected Answer
-Funding should progress uncertainty → experiment → evidence → pilot → evidence → scale. Promising demos are weak evidence of value. Define what evidence would justify scaling (adoption, outcome, economics, risk inputs), consider a bounded extension or redesign, and keep stop/reduce as options. Scaling without evidence converts uncertainty into committed cost. Risk or governance gates sit with ENT-03/ENT-02. Trade-off: oversimplifying Experiment-versus-scale judgment hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Scale now—the business is excited. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Funding should progress uncertainty → experiment → evidence → pilot → evidence → scale. Promising demos are weak evidence of value. Define what evidence would justify scaling (adoption, outcome, economics, risk inputs), consider a bounded extension or redesign, and keep stop/reduce as options. Scaling without evidence converts uncertainty into committed cost. Risk or governance gates sit with ENT-03/ENT-02. Trade-off: scaling on demo excitement commits cost and operational load before adoption and outcome evidence exist. Misconception: “scale now—the business is excited.” Decision: set explicit scale-gate evidence, fund a bounded extension or redesign if close, or stop/reduce—route risk and approval gates to ENT-03/ENT-02.
 
 ### What the Interviewer Is Testing
 Experiment-versus-scale judgment.
@@ -246,7 +246,7 @@ Value-realization discipline.
 Three business units run overlapping AI assistants. Should you consolidate?
 
 ### Expected Answer
-Overlap among business-unit assistants does not automatically mean consolidation. Assess realized value, adoption, domain-specific needs, reuse potential, migration cost and risk, dependencies, and what the portfolio loses (domain fit, autonomy). Options include consolidate, keep distinct with shared services, reduce one, or reposition. Architecture of sharing is ENT-06; provider implications are ENT-07. Trade-off: oversimplifying Evidence-based consolidation hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Duplicates are waste—merge them. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Overlap among business-unit assistants does not automatically mean consolidation. Assess realized value, adoption, domain-specific needs, reuse potential, migration cost and risk, dependencies, and what the portfolio loses (domain fit, autonomy). Options include consolidate, keep distinct with shared services, reduce one, or reposition. Architecture of sharing is ENT-06; provider implications are ENT-07. Trade-off: forced merges save license spend while destroying domain fit and creating migration risk that can erase portfolio value. Misconception: “duplicates are waste—merge them.” Decision: choose consolidate, shared-services-with-distinct products, reduce, or reposition from evidence—not from overlap alone; hand sharing architecture to ENT-06 and providers to ENT-07.
 
 ### What the Interviewer Is Testing
 Evidence-based consolidation.
@@ -273,7 +273,7 @@ Evidence-based consolidation.
 A capability was sunset because it was old and costly, then a dependent process degraded. What portfolio-governance failure occurred?
 
 ### Expected Answer
-Sunset based only on age and cost is a portfolio-governance failure. Missing considerations include realized value, dependencies, downstream consumers, replacement or transition path, and criticality implications (ENT-09). Sunset needs evidence and an explicit decision—not budget pressure alone. Consider reduce, consolidate, or reposition before retirement, and plan consumer transition. Trade-off: oversimplifying Sunset decisions and dependency awareness hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Retire anything that costs more than it earns this year. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Sunset based only on age and cost is a portfolio-governance failure. Missing considerations include realized value, dependencies, downstream consumers, replacement or transition path, and criticality implications (ENT-09). Sunset needs evidence and an explicit decision—not budget pressure alone. Consider reduce, consolidate, or reposition before retirement, and plan consumer transition. Trade-off: cost-and-age retirement ignores consumer and criticality dependencies that surface as outages after the cut. Misconception: “retire anything that costs more than it earns this year.” Decision: require dependency and transition evidence before sunset, prefer reduce/consolidate/reposition when value remains, and check criticality with ENT-09 before retirement.
 
 ### What the Interviewer Is Testing
 Sunset decisions and dependency awareness.

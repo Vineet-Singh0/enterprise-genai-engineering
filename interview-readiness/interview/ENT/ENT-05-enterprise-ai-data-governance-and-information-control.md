@@ -138,7 +138,7 @@ Precise distinctions rather than a blended “data quality.”
 Two documents in the knowledge base give conflicting policy answers; one is newer and ranks higher in retrieval. How should the enterprise decide which governs?
 
 ### Expected Answer
-Authority is determined by governance, not retrieval rank or recency. Identify the authoritative source and owner, assess provenance and lineage (approved revision versus unofficial copy), and define conflict handling when sources disagree. Retrieval relevance is not governance authority—rank can surface the wrong “winner.” Trade-off: oversimplifying Authority vs availability/freshness/relevance hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Use the most recent document. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Authority is determined by governance, not retrieval rank or recency. Identify the authoritative source and owner, assess provenance and lineage (approved revision versus unofficial copy), and define conflict handling when sources disagree. Retrieval relevance is not governance authority—rank can surface the wrong “winner.” Trade-off: privileging freshness or retrieval score over approved ownership silently demotes the governing policy. Misconception: “use the most recent document.” Decision: resolve conflicts by authoritative owner and approved revision, then fix lineage or ranking so retrieval surfaces the governed source—not the opposite.
 
 ### What the Interviewer Is Testing
 Authority vs availability/freshness/relevance.

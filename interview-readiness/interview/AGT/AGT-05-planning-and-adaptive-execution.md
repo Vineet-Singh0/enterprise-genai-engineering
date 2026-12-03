@@ -246,8 +246,8 @@ Two distinct assessment questions.
 Why can a verified, feasible plan still fail?
 
 ### Expected Answer
-Feasibility says the plan can be carried out under assumed conditions; it does not prove the real environment will cooperate. Assumptions can be stale or change mid-execution, so validity must be reassessed during execution. Verification reduces preventable structural errors; it is not a warranty of success. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “then verification was done wrong.” Decision cue: treat verification as a pre-execution gate and pair it with runtime observation checks that can trigger local adaptation or replanning when assumptions break.
-
+Feasibility says the plan can be carried out under assumed conditions; it does not prove the real environment will cooperate. Assumptions can be stale or change mid-execution, so validity must be reassessed during execution. Verification reduces preventable structural errors; it is not a warranty of success. Trade-off: treating verification as a success warranty skips runtime assumption checks; pair pre-execution gates with observation-triggered adaptation when the environment changes.
+Misconception: “then verification was done wrong.” Decision cue: treat verification as a pre-execution gate and pair it with runtime observation checks that can trigger local adaptation or replanning when assumptions break.
 
 ### What the Interviewer Is Testing
 Feasibility vs execution success.
@@ -274,8 +274,8 @@ Feasibility vs execution success.
 Is plan verification the same as agent evaluation?
 
 ### Expected Answer
-No. Verification checks that one specific plan is sufficiently valid to execute. Evaluation (AGT-10) measures agent performance across defined tests, trajectories, and evaluation sets. A verifier does not replace regression suites or behavioral evaluation. The chapters meet when plan quality affects outcomes, but ownership differs. Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Misconception: “verifying plans is how we evaluate agents.” Decision cue: use verification inside planning loops; use AGT-10 when asking whether the agent system meets quality bars across scenarios.
-
+No. Verification checks that one specific plan is sufficiently valid to execute. Evaluation (AGT-10) measures agent performance across defined tests, trajectories, and evaluation sets. A verifier does not replace regression suites or behavioral evaluation. The chapters meet when plan quality affects outcomes, but ownership differs. Ownership: verification gates one plan for execution (AGT-05); evaluation measures behavior across suites (AGT-10)—a verifier is not a regression program.
+Misconception: “verifying plans is how we evaluate agents.” Decision cue: use verification inside planning loops; use AGT-10 when asking whether the agent system meets quality bars across scenarios.
 
 ### What the Interviewer Is Testing
 AGT-05 ↔ AGT-10 boundary.
@@ -302,8 +302,8 @@ AGT-05 ↔ AGT-10 boundary.
 An agent regenerates a new plan after every minor deviation. What is wrong and how do you fix it?
 
 ### Expected Answer
-The replanning threshold is too low or there is no impact assessment separating harmless deviations from invalidation. Add explicit thresholds, prefer local adaptation, preserve completed work, bound adaptation frequency, and log plan changes to measure stability. The trade-off of over-adaptation is thrashing and lost progress; under-adaptation is stuck invalid strategies. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “make the model more confident.” Decision cue: instrument plan-change rate; if most changes follow minor deviations, raise the invalidation bar and require an impact check before regenerating strategy.
-
+The replanning threshold is too low or there is no impact assessment separating harmless deviations from invalidation. Add explicit thresholds, prefer local adaptation, preserve completed work, bound adaptation frequency, and log plan changes to measure stability. The trade-off of over-adaptation is thrashing and lost progress; under-adaptation is stuck invalid strategies.
+Misconception: “make the model more confident.” Decision cue: instrument plan-change rate; if most changes follow minor deviations, raise the invalidation bar and require an impact check before regenerating strategy.
 
 ### What the Interviewer Is Testing
 Plan stability vs adaptability.

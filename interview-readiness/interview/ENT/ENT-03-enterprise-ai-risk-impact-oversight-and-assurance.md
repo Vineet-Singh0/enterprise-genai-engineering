@@ -219,7 +219,7 @@ Evidence-based assurance, not policy statements.
 How do you balance stronger oversight against operational efficiency?
 
 ### Expected Answer
-Balance oversight and efficiency with proportionality: concentrate human review and independent assurance where consequence, autonomy, irreversibility, or uncertainty are high; use lighter oversight elsewhere. Reduce reviewer workload through better information and clearer decision aids—not just more reviewers. “More humans” is not automatically safer; re-tune as evidence accumulates. Trade-off: oversimplifying Proportionate, decision-oriented judgment hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Review everything—safety first. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Balance oversight and efficiency with proportionality: concentrate human review and independent assurance where consequence, autonomy, irreversibility, or uncertainty are high; use lighter oversight elsewhere. Reduce reviewer workload through better information and clearer decision aids—not just more reviewers. “More humans” is not automatically safer; re-tune as evidence accumulates. Trade-off: blanket review burns scarce attention on low-consequence cases while high-autonomy paths stay under-assured. Misconception: “review everything—safety first.” Decision: tier oversight by consequence and reversibility, improve decision aids for reviewers, and escalate intensity only where residual uncertainty still warrants human judgment.
 
 ### What the Interviewer Is Testing
 Proportionate, decision-oriented judgment.
@@ -300,7 +300,7 @@ Treatment options and escalation, with ENT-02 boundary.
 What should trigger reassessment, and how do you avoid reassessing after every small change?
 
 ### Expected Answer
-Triggers include model, data, user/population, purpose, autonomy, provider or dependency changes; obligation changes; incidents and failures; and emerging risks. Use materiality screening so only changes that may invalidate assumptions or evidence trigger reassessment; monitoring supplies signals but is not itself reassessment. Record rationale when “no reassessment needed.” Trade-off: oversimplifying Proportional, trigger-based reassessment hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Reassess annually” or “reassess on every commit. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Triggers include model, data, user/population, purpose, autonomy, provider or dependency changes; obligation changes; incidents and failures; and emerging risks. Use materiality screening so only changes that may invalidate assumptions or evidence trigger reassessment; monitoring supplies signals but is not itself reassessment. Record rationale when “no reassessment needed.” Trade-off: calendar-only reassessment misses sudden material shifts; every-commit reassessment creates bottleneck and bypass. Misconception: “reassess annually” or “reassess on every commit.” Decision: define materiality screens and triggers up front, treat monitoring as input to screening, and document when a change does not invalidate prior risk evidence.
 
 ### What the Interviewer Is Testing
 Proportional, trigger-based reassessment.

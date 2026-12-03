@@ -37,7 +37,7 @@ concepts_tested:
 What is a language model, and what did n-gram models assume?
 
 ### Expected Answer
-A language model estimates probabilities over sequences or continuations. N-gram models condition predictions on a bounded number of preceding tokens using observed counts. That gives a clear probabilistic foundation but limits context and generalization. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “It’s a chatbot that predicts the next word, with no probabilistic or context-limit framing. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+A language model estimates probabilities over sequences or continuations of discrete tokens. Mechanism: n-gram models condition the next-token distribution on a fixed window of preceding tokens and estimate those conditionals from observed counts (with smoothing for sparse events). Trade-off/boundary: the Markov assumption makes estimation tractable but caps usable context and hurts generalization to unseen n-grams. Misconception: “It’s a chatbot that predicts the next word,” with no probabilistic or context-window framing. Decision: state the LM as a conditional distribution over sequences, then name the n-gram context limit as the historical baseline before neural models.
 
 ### What the Interviewer Is Testing
 Basic definition and historical baseline.
@@ -64,7 +64,7 @@ Basic definition and historical baseline.
 Why did n-gram models struggle, and why did neural language models help?
 
 ### Expected Answer
-Larger n adds context but worsens data sparsity; unseen sequences get poor estimates, and sparse discrete representations do not encode relationships between symbols. Neural models learn shared parameters and representations that generalize across examples. They still do not guarantee correctness or unlimited context. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Neural models understand language, n-grams don’t. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+N-grams fail mainly from data sparsity: larger \(n\) adds context but multiplies unseen histories, so count estimates collapse, and discrete symbols share no parameters across related tokens. Mechanism: neural LMs learn shared continuous representations and parameters that transfer statistical strength across similar contexts. Trade-off/boundary: better generalization still does not imply unlimited context, grounded truth, or reliable task compliance. Misconception: “Neural models understand language; n-grams don’t.” Decision: explain the sparsity/representation failure first, then credit shared parameters—not anthropomorphic “understanding”—as the reason neural models scaled further.
 
 ### What the Interviewer Is Testing
 Motivation for the transition without overclaiming.
@@ -91,7 +91,7 @@ Motivation for the transition without overclaiming.
 Summarize the path from neural language models to modern LLMs without re-teaching attention.
 
 ### Expected Answer
-Neural and recurrent models introduced learned representations and sequential processing, with parallelism and long-range dependency challenges. Attention and Transformers created a scalable architecture. Large-scale pretraining, data, compute, and training methods jointly produced modern capabilities. Mechanics belong to AIF-06/07. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Reciting attention equations or crediting architecture alone. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Early neural and recurrent LMs introduced learned representations and sequential state, but parallelism and long-range dependency handling remained bottlenecks. Mechanism: attention-based Transformers provided a scalable compute pattern; modern LLM capability then emerged from the joint stack of architecture, large-scale pretraining data, compute, and training methods—not architecture alone. Trade-off/boundary: attention/Transformer mechanics belong to AIF-06/07; LLM-01 owns the historical synthesis and capability framing. Misconception: reciting attention equations or crediting architecture alone for “why LLMs work.” Decision: narrate representation → scalable architecture → scale of data/compute/methods, and stop before deriving attention math.
 
 ### What the Interviewer Is Testing
 Historical synthesis with correct ownership boundaries.
@@ -118,7 +118,7 @@ Reciting attention equations or crediting architecture alone.
 How do you classify a model without conflating architecture, purpose, and modality?
 
 ### Expected Answer
-Use independent dimensions: architecture family, purpose (generative, embedding, reranking, classification), training stage, specialization, modality, access method. Encoder-only/decoder-only/encoder–decoder associations are useful abstractions, not rules. Labels describe a model; they do not replace task evaluation. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Decoder-only means chat model; encoder-only means embeddings. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Classify along independent dimensions: architecture family, purpose (generative, embedding, reranking, classification), training stage, specialization, modality, and access method. Mechanism: encoder-only / decoder-only / encoder–decoder are useful abstractions that often correlate with roles, but they are not hard rules that fix purpose. Trade-off/boundary: labels describe a candidate; they do not replace workload evaluation or selection methodology (LLM-10). Misconception: “Decoder-only means chat model; encoder-only means embeddings.” Decision: score a model on each dimension separately, then verify fitness on the actual task instead of inferring capability from one label.
 
 ### What the Interviewer Is Testing
 Multidimensional classification.
@@ -145,7 +145,7 @@ Multidimensional classification.
 What is the difference between a base model and an instruction-tuned model, and how does instruction tuning differ from prompting?
 
 ### Expected Answer
-A base (pretrained) model has not necessarily had instruction-oriented adaptation and may simply continue text. Instruction tuning uses additional training to improve responses to instructions, changing learned parameters. Prompting changes only the input at inference time. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Instruction tuning is a fancy system prompt. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+A base (pretrained) model is optimized primarily for next-token modeling and often continues text rather than answering instructions. Mechanism: instruction tuning is additional parameter-updating training on instruction–response data that changes learned behavior; prompting only changes the inference-time input and leaves weights unchanged. Trade-off/boundary: instruct/chat labels are imperfect clues—they improve usability tendencies but do not certify correctness or policy compliance. Misconception: “Instruction tuning is a fancy system prompt.” Decision: treat base vs instruct as a training-stage distinction, and treat prompting as an inference-time control that cannot substitute for that stage.
 
 ### What the Interviewer Is Testing
 Training-stage vs inference-time distinction.
@@ -172,7 +172,7 @@ Training-stage vs inference-time distinction.
 A team says “it’s an instruct model, so it will follow our formatting and safety rules.” What is wrong with this?
 
 ### Expected Answer
-Instruction tuning improves usability but does not guarantee correctness, safety, or reliable compliance. Labels like instruct, chat, or aligned are imperfect clues. Critical rules need application-level validation and enforcement, plus task-specific evaluation. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Instruct models are trained to obey, so it’s fine. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Instruction tuning improves instruction-following tendencies but does not guarantee formatting fidelity, safety, or policy compliance under your constraints. Mechanism: “instruct/chat/aligned” are marketing and training-stage labels, not enforceable contracts; residual failure modes remain under distribution shift and conflicting instructions. Trade-off/boundary: critical rules need application-level validation/enforcement and task-specific evaluation—not reliance on the model card label. Misconception: “Instruct models are trained to obey, so it’s fine.” Decision: demote the label to a weak prior, then require explicit acceptance tests and non-model controls for hard formatting and safety rules.
 
 ### What the Interviewer Is Testing
 Label skepticism and control placement.
@@ -199,7 +199,7 @@ Label skepticism and control placement.
 Why is capability not the same as reliability, and how should verification effort be set?
 
 ### Expected Answer
-A model may demonstrate a capability yet fail inconsistently; fluent text can contain unsupported claims, and a large context window does not guarantee accurate use of context. Verification should scale with the consequences of failure, using output validation, source checks, and application controls. Retrieval can supply evidence but does not guarantee a faithful answer. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “If the demo worked, it’s reliable. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Capability is that a behavior can appear under some conditions; reliability is consistent, requirement-meeting behavior under the conditions that matter. Mechanism: fluent outputs can still be unsupported, and a large context window does not guarantee correct use of that context—so demos and single successes underprove production fitness. Trade-off/boundary: verification effort should scale with failure consequences via output validation, source checks, and application controls; retrieval can supply evidence but does not guarantee faithful use. Misconception: “If the demo worked, it’s reliable.” Decision: separate “can do X” from “reliably does X here,” then set verification proportional to downside risk.
 
 ### What the Interviewer Is Testing
 Risk-proportionate skepticism.
@@ -226,7 +226,7 @@ Risk-proportionate skepticism.
 Distinguish hosted API access, downloadable weights, open-weight models, and open-source models.
 
 ### Expected Answer
-Hosted APIs provide use of a model through a service. Downloadable weights are learned parameters you can run yourself, though other artifacts may be required. Open-weight means weights are distributed; it does not establish open training data, source code, or unrestricted usage rights. Licensing and terms must be checked per distribution. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Open weights means open source and free for any use. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Hosted APIs expose model use through a provider service. Downloadable weights are the learned parameters you can load and run yourself (often with additional artifacts). Mechanism: open-weight means weights are distributed; it does not imply open training data, open source code, or unrestricted commercial rights—those require separate license and terms review. Trade-off/boundary: access method, distribution rights, and operational ownership are distinct dimensions; do not collapse them. Misconception: “Open weights means open source and free for any use.” Decision: name the access channel first, then verify license/terms before assuming you can self-host, modify, or redistribute.
 
 ### What the Interviewer Is Testing
 Precise access and rights terminology.
@@ -253,7 +253,7 @@ Precise access and rights terminology.
 Self-hosting an open-weight model vs calling a hosted API: what must you weigh at the landscape level?
 
 ### Expected Answer
-Self-hosting offers potential control but brings infrastructure, reliability, security, and maintenance responsibilities; it is not automatically cheaper or more private. Hosted APIs simplify integration but add provider dependency and service-specific constraints. Decide using workload, cost, operational maturity, data requirements, and permitted use; systematic comparison is LLM-10, serving specifics are PROD. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Self-hosting is cheaper and more private. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Self-hosting can increase control over runtime and data path, but it also transfers infrastructure, reliability, security, and maintenance ownership to you—it is not automatically cheaper or more private. Mechanism: hosted APIs reduce operational burden while adding provider dependency, rate/region/feature constraints, and service-change risk. Trade-off/boundary: landscape framing weighs workload, cost shape, operational maturity, data constraints, and permitted use; systematic selection is LLM-10 and serving detail is PROD. Misconception: “Self-hosting is cheaper and more private.” Decision: choose the access model from constraints and ownership capacity, not from a default preference for open weights or APIs.
 
 ### What the Interviewer Is Testing
 Balanced framing and boundary awareness.
@@ -280,7 +280,7 @@ Balanced framing and boundary awareness.
 A product wants to “add image understanding” by switching to a multimodal model. What do you check before committing?
 
 ### Expected Answer
-Input and output modality support are separate properties; check the exact combination in documentation. Consider modality constraints and preprocessing, and whether a pipeline of specialized components fits better than an integrated model. Multimodal support does not guarantee task reliability, so evaluate on the real workload. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “It’s multimodal, so images are covered. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Confirm the exact input/output modality combination you need—image understanding is not identical to image generation, OCR, or document layout parsing. Mechanism: multimodal models still have modality-specific constraints and preprocessing requirements; an integrated model is optional versus a pipeline of specialized components. Trade-off/boundary: modality support is eligibility, not proven task reliability—evaluate on real images, failure cases, and latency/cost before replacing a text-only stack. Misconception: “It’s multimodal, so images are covered.” Decision: verify documented modality contract and workload evidence first; only then commit to swapping the production model family.
 
 ### What the Interviewer Is Testing
 Modality scoping and evidence-based adoption.
@@ -307,7 +307,7 @@ Modality scoping and evidence-based adoption.
 Your provider announces a newer model version. How do you handle the upgrade, and which facts do you treat as durable?
 
 ### Expected Answer
-Treat durable concepts (architecture ideas, classification dimensions, access models) separately from fast-changing details (names, versions, pricing, context limits, interfaces). Upgrades can change quality and compatibility, so track versions and dependencies, test before replacing a production model, isolate provider-specific details where practical, and plan migration. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Swap to the newest model; newer is better. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Separate durable concepts (architecture ideas, classification dimensions, access models, capability/reliability distinctions) from fast-changing facts (names, versions, pricing, context limits, APIs). Mechanism: a new version can change quality, formatting, tool behavior, and compatibility even under a similar brand name, so prior demos are stale evidence. Trade-off/boundary: track model identity/version as a dependency, regression-test on the workload before cutover, and isolate provider-specific details behind interfaces where practical. Misconception: “Swap to the newest model; newer is better.” Decision: treat upgrades as controlled migrations with acceptance tests—not default replacements based on release notes.
 
 ### What the Interviewer Is Testing
 Ecosystem-change discipline.
@@ -334,7 +334,7 @@ Ecosystem-change discipline.
 Where does LLM-01 stop? Route these questions: how loss is optimized, how tokens are produced, how to pick a model, how to deploy it.
 
 ### Expected Answer
-LLM-01 owns history, classification, broad capabilities and limits, access terminology, and ecosystem orientation. Training objectives → LLM-02; tokenization → LLM-03; generation → LLM-05; systematic model selection → LLM-10; transformer mechanics → AIF-07; deployment and operations → PROD; governance → ENT. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Answering every item from memory inside “landscape. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+LLM-01 owns history, classification dimensions, broad capability/limit framing, access terminology, multimodal landscape, and ecosystem-change discipline. Mechanism: route training objectives and loss optimization to LLM-02; tokenization to LLM-03; generation/decoding to LLM-05; systematic selection to LLM-10; Transformer mechanics to AIF-07; deployment/ops to PROD; governance to ENT. Trade-off/boundary: landscape answers orient and classify—they should not absorb training, serving, or selection deep dives. Misconception: answering every follow-up from memory inside “landscape.” Decision: give the ownership map explicitly and stop once the question leaves classification/history into mechanism or operations.
 
 ### What the Interviewer Is Testing
 Ownership map across the curriculum.

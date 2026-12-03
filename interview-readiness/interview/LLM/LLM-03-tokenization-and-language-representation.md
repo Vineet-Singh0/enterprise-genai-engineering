@@ -36,7 +36,7 @@ concepts_tested:
 Distinguish characters, bytes, words, tokens, token IDs, and vocabulary entries.
 
 ### Expected Answer
-Text can be Unicode code points encoded as bytes. Words are linguistic units; tokens are tokenizer-defined units. A vocabulary holds entries, each associated with an identifier; a token ID identifies an entry. Boundaries and counts depend on the tokenizer. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “A token is basically a word or a piece of a word, and the ID is its meaning. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Text is Unicode code points typically stored as bytes; words are linguistic units; tokens are whatever units a specific tokenizer defines. Mechanism: a vocabulary lists discrete entries, each mapped to a token ID used as the model’s discrete input index—IDs identify entries, they do not carry meaning by themselves. Trade-off/boundary: boundaries and counts are tokenizer- and configuration-dependent, so “token ≈ word” is only a rough intuition. Misconception: “A token is basically a word or a piece of a word, and the ID is its meaning.” Decision: name each layer separately and refuse to treat IDs as semantic features before the embedding stage (LLM-04).
 
 ### What the Interviewer Is Testing
 Representation-layer vocabulary.
@@ -63,7 +63,7 @@ Representation-layer vocabulary.
 Why are token IDs not embeddings, and where does that boundary sit?
 
 ### Expected Answer
-Token IDs identify vocabulary entries; their numeric values and distances do not express meaning. Learned vector representations are a separate step owned by LLM-04. Treating IDs as semantic coordinates is the classic error. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “IDs close together mean similar tokens. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Token IDs are discrete vocabulary indices; their numeric values and arithmetic distances do not encode meaning. Mechanism: learned continuous vectors that represent tokens are produced later by an embedding lookup—owned by LLM-04—not by the ID assignment itself. Trade-off/boundary: LLM-03 stops at discrete representation and tokenizer contracts; semantic geometry begins after embedding. Misconception: “IDs close together mean similar tokens.” Decision: treat ID proximity as meaningless and place any similarity discussion after confirming the embedding matrix and representation space.
 
 ### What the Interviewer Is Testing
 LLM-03 vs LLM-04 boundary.
@@ -90,7 +90,7 @@ LLM-03 vs LLM-04 boundary.
 Compare character-, word-, subword-, and byte-level tokenization.
 
 ### Expected Answer
-Character/byte-oriented units give broad coverage but longer sequences. Word-level is compact for known words but struggles with unseen words and identifiers. Subword balances reusable pieces, vocabulary size, and sequence length. Byte-level can combine with subword grouping. Evaluate vocabulary size, sequence length, coverage, and rare-word handling together; boundaries need not be linguistic. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Subword is just better. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Character/byte units maximize coverage but inflate sequence length; word-level stays compact on known words but breaks on OOV terms and many identifiers; subword units reuse reusable pieces to balance vocabulary size, coverage, and length. Mechanism: byte-level schemes often combine a byte-oriented base with subword merges so unknown strings remain representable. Trade-off/boundary: no scheme is universally “better”—judge vocabulary size, sequence length, coverage, and rare-word behavior together; token boundaries need not match linguistic morphology. Misconception: “Subword is just better.” Decision: choose the scheme from the workload’s coverage and length constraints, not from a default preference for subword labels.
 
 ### What the Interviewer Is Testing
 Design trade-off reasoning.
@@ -117,7 +117,7 @@ Design trade-off reasoning.
 Walk through the conceptual tokenizer pipeline from text to IDs and back.
 
 ### Expected Answer
-Normalization prepares input; pre-tokenization sets initial boundaries; segmentation produces token units; vocabulary lookup maps to IDs; special tokens add structural information per the model interface; padding/truncation shape the constructed sequence. Decoding reconstructs text by tokenizer-specific rules and may not restore the original exactly. Implementations differ—inspect the real tokenizer. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Split on spaces, look up numbers. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Normalization prepares text; pre-tokenization sets initial splits; segmentation produces token units; vocabulary lookup maps units to IDs; special tokens add structural markers; padding/truncation shapes the final sequence. Mechanism: decoding reverses IDs to text under tokenizer-specific rules and may not restore the original string exactly (normalization, spaces, special tokens). Trade-off/boundary: real implementations differ—inspect the named tokenizer rather than assuming a space-split mental model. Misconception: “Split on spaces, look up numbers.” Decision: narrate the full pipeline and verify each stage against the actual tokenizer artifact before debugging model behavior.
 
 ### What the Interviewer Is Testing
 Pipeline clarity and implementation humility.
@@ -144,7 +144,7 @@ Pipeline clarity and implementation humility.
 Contrast BPE, WordPiece, Unigram, and byte-level BPE.
 
 ### Expected Answer
-BPE builds units through learned merges. WordPiece learns a vocabulary under its objective; common inference uses greedy longest-match-first. Unigram learns scores over candidate pieces and selects a high-scoring segmentation (sampling optional in some implementations). Byte-level BPE applies BPE-style merging to a byte-oriented start; a token need not equal one byte. An algorithm label does not fully determine a specific artifact’s output. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “They’re all the same subword idea. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+BPE learns merge operations that build larger units from smaller ones. WordPiece learns a vocabulary under its training objective and commonly decodes with greedy longest-match-first. Unigram assigns scores to candidate pieces and selects a high-scoring segmentation (some implementations allow sampling). Mechanism: byte-level BPE starts from a byte-oriented base and applies BPE-style merges—so a “token” need not equal one byte. Trade-off/boundary: an algorithm family label does not fully determine a specific tokenizer artifact’s outputs. Misconception: “They’re all the same subword idea.” Decision: name the learning rule and segmentation rule separately, then verify behavior on the concrete tokenizer you will ship.
 
 ### What the Interviewer Is Testing
 Algorithm distinctions without conflation.
@@ -171,7 +171,7 @@ Algorithm distinctions without conflation.
 A multilingual product shows high token counts for one language. What do you investigate, and what can you not conclude?
 
 ### Expected Answer
-Language, script, training data, vocabulary, and implementation interact; examine Unicode code points vs bytes vs grapheme clusters, normalization, whitespace/punctuation, mixed or transliterated text. Evaluate representative, stratified data. High count signals representation inefficiency; it does not establish poor language understanding. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “That language is just bad in the model. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+High token counts usually mean representation inefficiency for that language/script under the current tokenizer, not proof of poor language understanding. Mechanism: investigate Unicode vs bytes vs grapheme clusters, normalization, whitespace/punctuation, mixed or transliterated text, and how the vocabulary was trained; use stratified representative samples. Trade-off/boundary: count diagnostics inform cost/context pressure; they do not by themselves establish model quality. Misconception: “That language is just bad in the model.” Decision: measure with the production tokenizer on stratified text, then decide whether the issue is tokenizer coverage, input mix, or a separate model-capability question.
 
 ### What the Interviewer Is Testing
 Workload-grounded tokenizer analysis.
@@ -198,7 +198,7 @@ Workload-grounded tokenizer analysis.
 Code, URLs, and identifiers behave oddly in token counts and outputs. Why treat technical text as its own category?
 
 ### Expected Answer
-Numbers, URLs, identifiers, and source code are structured text, not prose; a model tokenizer is not a programming-language lexer, so boundaries may not match syntax. Build dedicated, stratified test cases rather than hand-picked examples, and separate efficiency from model quality. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Tokenizers handle code like any other text. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Code, URLs, numbers, and identifiers are structured strings, not prose, so tokenizer boundaries often cut across syntax that humans treat as atomic. Mechanism: a model tokenizer is not a programming-language lexer; it optimizes for corpus statistics, which can fragment identifiers, inflate counts, and interact badly with generation. Trade-off/boundary: separate representation efficiency from model quality, and test with dedicated stratified technical cases rather than a few cherry-picked snippets. Misconception: “Tokenizers handle code like any other text.” Decision: add technical-text fixtures to tokenizer inspection and treat surprising splits as expected until proven otherwise for that artifact.
 
 ### What the Interviewer Is Testing
 Technical-text tokenization awareness.
@@ -225,7 +225,7 @@ Technical-text tokenization awareness.
 Someone proposes swapping to a “more efficient” tokenizer for a deployed model. What is your response?
 
 ### Expected Answer
-Token IDs only have meaning under the relevant vocabulary and model input contract; a tokenizer must agree with the model’s expected representation. Not every change requires retraining, but changes to input representation can require coordinated model-side adaptation. Validate artifacts, special-token/padding/mask conventions, representative inputs, and downstream behavior before deploying. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Just re-tokenize the data; vocab size is similar so it works. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Token IDs are meaningful only under the vocabulary and input contract the model was trained or adapted for. Mechanism: swapping a tokenizer can remap strings to different IDs even at similar vocabulary size, breaking the embedding-row correspondence unless the model side is coordinated. Trade-off/boundary: not every packaging change requires retraining, but any change to input representation needs artifact checks, special-token/padding/mask validation, and behavioral regression before deploy. Misconception: “Just re-tokenize the data; vocab size is similar so it works.” Decision: refuse the swap until tokenizer–model identity is proven compatible on representative inputs.
 
 ### What the Interviewer Is Testing
 Compatibility risk awareness.
@@ -252,7 +252,7 @@ Compatibility risk awareness.
 After a dependency update, outputs degrade though the API schema is unchanged. How could tokenizer compatibility be involved?
 
 ### Expected Answer
-Tokenizer compatibility is distinct from API-schema compatibility: tokenizer and model artifacts, configs, and input construction should be managed together. Check tokenizer artifact/version, special tokens, padding/truncation, and mask conventions against the model; run representative input tests and behavioral comparison. Record identities to reproduce discrepancies. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “The schema didn’t change, so the tokenizer is irrelevant. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+API schema stability does not imply tokenizer–model contract stability. Mechanism: a dependency bump can change tokenizer artifacts, special tokens, padding/truncation, or mask construction while leaving request JSON fields unchanged—so the model receives different ID sequences for the “same” text. Trade-off/boundary: pin and record tokenizer/model identities together; compare encodings and outputs on representative fixtures before blaming the model weights. Misconception: “The schema didn’t change, so the tokenizer is irrelevant.” Decision: diff tokenizer versions and encode/decode fixtures first, then escalate only if the discrete input contract is unchanged.
 
 ### What the Interviewer Is Testing
 Artifact-level debugging.
@@ -279,7 +279,7 @@ Artifact-level debugging.
 Why is token count a measurement rather than an estimate, and how do you compare tokenizers fairly?
 
 ### Expected Answer
-Counts depend on the tokenizer, configuration, and counting convention, so measure with the named tokenizer rather than words × constant. Fair comparison uses consistent inputs and counting policies, reports distributions plus diagnostic examples, and records artifacts, environment, and configuration for reproducibility. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: About 1.3 tokens per word, usually. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Token count is defined by a named tokenizer, configuration, and counting convention—so “words × 1.3” is an estimate that can be badly wrong for your text. Mechanism: fair comparison holds inputs and counting policy fixed, reports distributions plus diagnostic examples, and records tokenizer identity/environment for reproducibility. Trade-off/boundary: LLM-03 owns how counts arise; cost/context budgeting that consumes those counts is LLM-06. Misconception: “About 1.3 tokens per word, usually.” Decision: measure with the production tokenizer on representative corpora before using counts for capacity, cost, or latency planning.
 
 ### What the Interviewer Is Testing
 Measurement discipline.
@@ -306,7 +306,7 @@ Measurement discipline.
 Does fewer tokens mean better, and how does LLM-03’s view of token count differ from LLM-06’s?
 
 ### Expected Answer
-Fewer tokens does not automatically mean better quality or guaranteed operational savings; token count measures representation efficiency, and sequence length is one factor among others. LLM-03 owns how counts arise from the tokenizer; budgeting and context-management strategies using those counts belong to LLM-06. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Fewer tokens is always cheaper and better. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Fewer tokens means higher representation efficiency for that text under that tokenizer—it does not automatically mean better model quality or guaranteed operational savings. Mechanism: sequence length interacts with compute, latency, and context pressure, but quality depends on whether the units preserve useful structure for the task. Trade-off/boundary: LLM-03 explains how counts arise; LLM-06 owns budgeting and context-management strategies that consume those counts. Misconception: “Fewer tokens is always cheaper and better.” Decision: treat count as an efficiency metric, then evaluate quality and budget impact separately before optimizing the tokenizer.
 
 ### What the Interviewer Is Testing
 Efficiency vs quality, and LLM-03/06 boundary.
@@ -333,7 +333,7 @@ Efficiency vs quality, and LLM-03/06 boundary.
 Route these: nearest-neighbor checks on vectors, decoding settings, context-window budgeting, document chunking for retrieval. Which are LLM-03?
 
 ### Expected Answer
-None as primary topics. Vector geometry → LLM-04; decoding → LLM-05; context budgeting → LLM-06; chunking and indexing → RET. LLM-03 owns tokenization approaches, pipeline, algorithms, vocabulary/special tokens, linguistic variation, compatibility, and inspection. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Claiming all “text handling” as tokenization. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Boundary hygiene.
+None of those are primary LLM-03 topics. Mechanism: nearest-neighbor/vector geometry → LLM-04 (internal) or RET (retrieval); decoding → LLM-05; context-window budgeting → LLM-06; document chunking/indexing → RET. LLM-03 owns tokenization approaches, pipeline, algorithms, vocabulary/special tokens, multilingual/technical variation, compatibility, and count inspection. Trade-off/boundary: “text handling” is not a license to absorb embeddings, generation, context strategy, or retrieval design. Misconception: claiming all text-processing questions as tokenization. Decision: route each item to its owner and keep LLM-03 answers inside discrete representation contracts.
 
 ### What the Interviewer Is Testing
 Boundary hygiene.

@@ -36,7 +36,7 @@ concepts_tested:
 What is context engineering, and how does “complete model input” differ from a single prompt string?
 
 ### Expected Answer
-Context engineering decides which information the model receives for a given inference step, how it’s organized, and how it fits constraints. Complete model input may include instructions, user content, history, retrieved evidence, tool results, and structured fields—not only one prompt field—depending on the interface. Trade-off: oversimplifying Scope of context vs casual “prompting.” hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Context engineering means writing better prompts. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Context engineering decides which information the model receives for a given inference step, how it is organized, and how it fits interface and token constraints. Mechanism: complete model input can include instructions, user content, history, retrieved evidence, tool results, and structured fields—not only one “prompt” string—depending on the API/chat template. Trade-off/boundary: “writing better prompts” is a subset; selection, ordering, and budgeting are first-class. Misconception: “Context engineering means writing better prompts.” Decision: define the full assembled input for the call, then engineer its contents under explicit constraints.
 
 ### What the Interviewer Is Testing
 Scope of context vs casual “prompting.”
@@ -63,7 +63,7 @@ Scope of context vs casual “prompting.”
 Why doesn’t “more context” automatically improve results?
 
 ### Expected Answer
-Irrelevant, conflicting, stale, or redundant information can waste budget, bury critical facts, and create contradictions. Quality of selection beats volume. Token cost and truncation risk also rise with indiscriminate stuffing. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Bigger context windows remove the need to select. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Anti-stuffing judgment.
+Irrelevant, conflicting, stale, or redundant information can waste budget, bury critical facts, and create contradictions the model must resolve. Mechanism: selection quality beats volume—indiscriminate stuffing raises token cost and truncation risk without guaranteeing better use of what matters. Trade-off/boundary: larger context windows raise capacity; they do not remove the need to choose and organize. Misconception: “Bigger context windows remove the need to select.” Decision: include only information that earns its tokens against the task criteria, and measure whether critical facts remain usable.
 
 ### What the Interviewer Is Testing
 Anti-stuffing judgment.
@@ -90,7 +90,7 @@ Anti-stuffing judgment.
 What criteria should guide including vs excluding a piece of information from context?
 
 ### Expected Answer
-Relevance to the task, authority/trustworthiness, freshness, completeness of needed evidence, and fit within budget/constraints. Also resolve conflicts deliberately rather than dumping opposing instructions together. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Include anything that might help. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Selection rubric. Reference neighboring chapters only; do not absorb their implementation depth.
+Include information based on task relevance, authority/trustworthiness, freshness, completeness of needed evidence, and fit within budget and hard constraints. Mechanism: when sources conflict, resolve deliberately—do not dump opposing instructions together and hope the model arbitrates correctly. Trade-off/boundary: “might help” is too weak a bar when tokens are scarce and contradictions are costly. Misconception: “Include anything that might help.” Decision: apply an explicit include/exclude rubric and keep a compact record of why critical items were kept.
 
 ### What the Interviewer Is Testing
 Selection rubric.
@@ -117,7 +117,7 @@ Selection rubric.
 How do you allocate a tight token budget across instructions, user input, history, and evidence?
 
 ### Expected Answer
-Prioritize non-negotiable task instructions and the current user need; then highest-value evidence; compress or drop low-value history. Allocation is task-specific—measure token use and protect constraints that define success. Don’t spend the budget on duplicates. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Always keep full chat history first. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Prioritize non-negotiable task instructions and the current user need, then highest-value evidence; compress or drop low-value history before cutting requirements. Mechanism: measure actual token use, protect constraints that define success, and avoid spending budget on duplicates. Trade-off/boundary: allocation is task-specific—full chat history is rarely the highest-value spend under pressure. Misconception: “Always keep full chat history first.” Decision: write a budget policy that ranks sections by failure cost, then enforce it with measured token accounting.
 
 ### What the Interviewer Is Testing
 Budget engineering.
@@ -144,7 +144,7 @@ Budget engineering.
 A teammate asserts that important facts must always be placed at the beginning because of “lost in the middle.” How do you respond as an LLM-06 engineer?
 
 ### Expected Answer
-Ordering can matter, but treat position sensitivity as a hypothesis to test for your model/task—not a universal law. Run controlled order swaps with fixed content and evaluate task outcomes. Don’t rearrange blindly without evidence. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Memorizing a blog claim as curriculum fact for every model. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Ordering can affect utilization, but “lost in the middle” is a hypothesis to test for your model and task—not a universal law. Mechanism: run controlled order swaps with fixed content and evaluate task outcomes before committing to a positional policy. Trade-off/boundary: rearranging blindly can trade one failure mode for another and should not be elevated to curriculum fact from a blog claim. Misconception: memorizing a blog claim as true for every model. Decision: treat position effects as empirical; adopt an ordering rule only after measured benefit on your workload.
 
 ### What the Interviewer Is Testing
 Evidence over lore.
@@ -171,7 +171,7 @@ Memorizing a blog claim as curriculum fact for every model.
 A multi-turn support bot starts violating an earlier policy decision after many turns. What context-state issues do you investigate?
 
 ### Expected Answer
-Check whether the policy still appears in selected history, whether summarization dropped it, whether newer instructions conflict, and whether truncation removed it. Preserve decisions/constraints/evidence explicitly in compact state rather than hoping raw logs survive. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Only swapping the base model. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Check whether the policy still appears in the selected history, whether summarization dropped it, whether newer instructions conflict, and whether truncation removed it. Mechanism: long conversations lose constraints unless decisions are preserved explicitly in compact state rather than hoped-for survival of raw logs. Trade-off/boundary: swapping the base model does not fix missing or overwritten context state. Misconception: only swapping the base model. Decision: persist critical decisions/constraints as first-class context objects and verify they remain in the assembled input each turn.
 
 ### What the Interviewer Is Testing
 Long-conversation state management.
@@ -198,7 +198,7 @@ Only swapping the base model.
 You summarize history to fit the window and the model misses a numeric limit and a negation (“must not”). What failed?
 
 ### Expected Answer
-Compression/fidelity failure: transformation discarded critical qualifiers. Context reduction must protect constraints, numbers, negations, and source-critical facts—or keep them verbatim outside the summary. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Summaries are always lossless enough. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion. Prefer reversible evidence over labels when defending Fidelity under compression. Reference neighboring chapters only; do not absorb their implementation depth.
+This is a compression/fidelity failure: the transform discarded critical qualifiers such as numeric limits and negations (“must not”). Mechanism: reduction must protect source-critical facts—keep them verbatim outside the summary or in structured fields—because fluent summaries can silently omit constraints while sounding complete. Trade-off/boundary: summaries are lossy by design; “fits the window” is not success if requirements disappear. Misconception: “Summaries are always lossless enough.” Decision: define a protected-fact checklist for compression and verify those items survive in the assembled input before shipping the reduced context.
 
 ### What the Interviewer Is Testing
 Fidelity under compression.
@@ -225,7 +225,7 @@ Fidelity under compression.
 How do you distinguish a context failure from a generation-config failure (LLM-05) or a retrieval failure (RET)?
 
 ### Expected Answer
-Context: required info absent, truncated, contradictory, or poorly selected/ordered in the input. Generation: inputs contain the constraint but decoding/stopping/structure handling breaks output. Retrieval: evidence never retrieved or wrong candidates before context assembly (RET owns pipeline). Inspect the actual assembled input first. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: Blaming “the LLM” with no input inspection. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Context failure: required information is absent, truncated, contradictory, or poorly selected/ordered in the assembled input. Generation failure: the constraint is present but decoding/stopping/structure handling breaks the output. Retrieval failure: wrong or missing candidates before context assembly (RET owns that pipeline). Mechanism: inspect the actual assembled input first to separate these owners. Trade-off/boundary: blaming “the LLM” without input inspection collapses distinct fixes. Misconception: blaming the model with no input inspection. Decision: dump the assembled input, then route to LLM-06, LLM-05, or RET based on what is missing vs mishandled.
 
 ### What the Interviewer Is Testing
 Cross-domain attribution.
@@ -252,7 +252,7 @@ Blaming “the LLM” with no input inspection.
 Where does LLM-06 stop and RET begin when an answer cites “retrieved documents”?
 
 ### Expected Answer
-LLM-06 decides whether/how retrieved text is selected, ordered, budgeted, and preserved in the model input. RET owns retrieval pipelines, indexing, ranking, and retrieval evaluation. Don’t redesign ANN indexes inside a context-engineering answer. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Explaining hybrid fusion as context engineering. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+LLM-06 decides whether and how retrieved text is selected, ordered, budgeted, and preserved inside the model input for a given call. Mechanism: RET owns retrieval pipelines, indexing, ranking, and retrieval evaluation that produce candidate evidence before that assembly step. Trade-off/boundary: do not redesign ANN indexes, chunking schemes, or hybrid fusion inside a context-engineering answer—those are retrieval-system concerns. Misconception: explaining hybrid fusion as context engineering. Decision: take retrieved snippets as inputs to selection/budgeting here; send retrieval-quality and index-design questions to RET.
 
 ### What the Interviewer Is Testing
 LLM-06 ↔ RET boundary.
@@ -279,7 +279,7 @@ Explaining hybrid fusion as context engineering.
 How does conversational context management in LLM-06 differ from agent memory architecture in AGT-04?
 
 ### Expected Answer
-LLM-06 focuses on what enters a given model input under token/interface constraints (history selection, compression, continuity of decisions). AGT-04 owns broader agent state/memory architecture. Overlap in “what to remember” is a reference relationship—not ownership transfer. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Equating chat history trimming with a full agent memory system. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+LLM-06 focuses on what enters a given model input under token and interface constraints—history selection, compression, and continuity of decisions for that call. Mechanism: AGT-04 owns broader agent state/memory architecture across tools, episodes, and long-lived stores. Trade-off/boundary: overlap in “what to remember” is a reference relationship, not ownership transfer. Misconception: equating chat-history trimming with a full agent memory system. Decision: keep LLM-06 answers inside assembled-input management; route persistent agent memory design to AGT.
 
 ### What the Interviewer Is Testing
 LLM ↔ AGT boundary.
@@ -306,7 +306,7 @@ Equating chat history trimming with a full agent memory system.
 Distinguish learned model knowledge from inference-time supplied information—why does the distinction matter operationally?
 
 ### Expected Answer
-Learned knowledge is in parameters; supplied information is in this step’s input. Operational fixes differ: missing facts may need context/retrieval, not fine-tuning; wrong behavior from conflicting instructions is a context conflict. Don’t “train” to fix an omitted policy paragraph. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Assuming every knowledge gap requires fine-tuning. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Learned knowledge lives in parameters; supplied information lives only in this step’s input. Mechanism: operational fixes differ—missing facts often need context/retrieval, while conflicting instructions are a context conflict; neither is automatically a fine-tuning problem. Trade-off/boundary: do not “train” to fix an omitted policy paragraph that should have been in the input. Misconception: assuming every knowledge gap requires fine-tuning. Decision: ask whether the needed information was in weights or should have been in context, then choose retrieval/context vs adaptation accordingly.
 
 ### What the Interviewer Is Testing
 Weights vs context.
@@ -333,7 +333,7 @@ Assuming every knowledge gap requires fine-tuning.
 Two context designs disagree on a factual QA task. What does a defensible LLM-06 comparison require?
 
 ### Expected Answer
-Same task and success criteria; deliberate single-variable changes; record token usage, whether critical facts survived, model/interface details, observations, and limitations. Goal is decision quality for this task—not a universal “best context” claim. Trade-off: oversimplifying Experimental comparison hygiene (LLM-06.08) hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “Changing retrieval, prompt, and model together then picking a favorite. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Use the same task and success criteria; change one context variable at a time; record token usage, whether critical facts survived, model/interface details, observations, and limitations. Mechanism: the goal is decision quality for this task—not a universal “best context” claim. Trade-off/boundary: changing retrieval, prompt, and model together makes winners uninterpretable. Misconception: changing retrieval, prompt, and model together then picking a favorite. Decision: run a controlled A/B of context designs with logged assemblies before declaring which composition wins.
 
 ### What the Interviewer Is Testing
 Experimental comparison hygiene (LLM-06.08).
@@ -360,7 +360,7 @@ Changing retrieval, prompt, and model together then picking a favorite.
 Why must context-related diagnosis avoid claiming that every model failure is a context failure?
 
 ### Expected Answer
-Models also fail from generation config, capability limits, evaluation mismatch, tool errors, or retrieval misses. Over-attributing to context creates wrong fixes (endless prompt stuffing). Form competing hypotheses and test with the assembled input and other owners’ evidence. Trade-off: collapsing this into a slogan hides when the opposite choice is better and usually leads to the wrong next fix. Misconception: “If the model is wrong, the prompt was wrong. Decision: state the claim with its mechanism, keep ownership boundaries explicit, and name the check that would reverse the conclusion.
+Models also fail from generation config, capability limits, evaluation mismatch, tool errors, or retrieval misses. Mechanism: over-attributing to context produces wrong fixes such as endless prompt stuffing when the assembled input was already adequate. Trade-off/boundary: form competing hypotheses and test with the assembled input plus other owners’ evidence (LLM-05/07, RET, AGT). Misconception: “If the model is wrong, the prompt was wrong.” Decision: prove a context defect with input inspection before rewriting context; otherwise escalate to the matching owner.
 
 ### What the Interviewer Is Testing
 Diagnostic humility (LLM-06 ↔ LLM-07 boundary awareness).

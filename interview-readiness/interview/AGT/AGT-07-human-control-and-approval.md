@@ -55,8 +55,8 @@ Control-pattern vocabulary.
 Explain the difference between oversight, intervention, and takeover.
 
 ### Expected Answer
-Oversight is a human observing behavior or results without necessarily changing them. Intervention is the human’s ability to affect or interrupt behavior—redirect, pause, override. Takeover is the human becoming the active operator of the task. These are degrees of control, not synonyms. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “oversight means a human can stop it,” which collapses observation into intervention. Decision cue: specify which degree each control point supports, and ensure tooling actually enables intervention and takeover—not dashboards that only watch.
-
+Oversight is a human observing behavior or results without necessarily changing them. Intervention is the human’s ability to affect or interrupt behavior—redirect, pause, override. Takeover is the human becoming the active operator of the task. These are degrees of control, not synonyms. Trade-off: dashboards that only watch look like control while providing no intervention or takeover path when behavior must change.
+Misconception: “oversight means a human can stop it,” which collapses observation into intervention. Decision cue: specify which degree each control point supports, and ensure tooling actually enables intervention and takeover—not dashboards that only watch.
 
 ### What the Interviewer Is Testing
 Degrees of human control.
@@ -164,8 +164,8 @@ Layered permission model and AGT-07 ↔ ENT hand-off.
 Does adding human approval make an agent safe? What belongs in AGT-07 vs AGT-11?
 
 ### Expected Answer
-No. AGT-07 owns when and how humans decide, intervene, and escalate. AGT-11 owns the broader safety strategy—failure containment, excessive agency, capability restriction, independent system control. A human gate is one layer of defense; reviewers can err, tire, or lack context. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “human approval covers safety.” Decision cue: design approval flows here, then insist on independent safety controls in AGT-11 rather than treating HITL as a complete safety program.
-
+No. AGT-07 owns when and how humans decide, intervene, and escalate. AGT-11 owns the broader safety strategy—failure containment, excessive agency, capability restriction, independent system control. A human gate is one layer of defense; reviewers can err, tire, or lack context. Ownership: AGT-07 designs when/how humans decide and escalate; AGT-11 owns independent safety containment—HITL is one layer, not the safety program.
+Misconception: “human approval covers safety.” Decision cue: design approval flows here, then insist on independent safety controls in AGT-11 rather than treating HITL as a complete safety program.
 
 ### What the Interviewer Is Testing
 AGT-07 ↔ AGT-11 boundary.
@@ -192,8 +192,8 @@ AGT-07 ↔ AGT-11 boundary.
 How do you decide which actions need human approval?
 
 ### Expected Answer
-Assess risk of the proposed action—impact, reversibility, scope, and uncertainty—then choose autonomous, conditional, or human approval. High-risk or irreversible actions warrant approval; low-risk reversible ones can proceed under policy. Revisit thresholds as evidence accumulates from incidents and near-misses. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “ask a human for anything involving data.” Decision cue: maintain a risk rubric that maps action classes to control modes, and update it from operational evidence rather than from fear alone.
-
+Assess risk of the proposed action—impact, reversibility, scope, and uncertainty—then choose autonomous, conditional, or human approval. High-risk or irreversible actions warrant approval; low-risk reversible ones can proceed under policy. Revisit thresholds as evidence accumulates from incidents and near-misses. Trade-off: approving everything involving data creates reviewer fatigue and delay; never approving irreversible actions creates uncontained blast radius—map classes via a risk rubric.
+Misconception: “ask a human for anything involving data.” Decision cue: maintain a risk rubric that maps action classes to control modes, and update it from operational evidence rather than from fear alone.
 
 ### What the Interviewer Is Testing
 Risk-based control decision.
@@ -220,8 +220,8 @@ Risk-based control decision.
 What is escalation, and how does it differ from approval?
 
 ### Expected Answer
-Escalation transfers a decision or situation to the appropriate human authority—often when the agent is uncertain, blocked, or beyond its boundary. Approval is a yes/no on a specific proposal. Escalation needs clear ownership of who receives it and what happens if they are unavailable. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “escalation means asking for approval louder.” Decision cue: define escalation triggers, owners, and SLAs separately from routine approval gates so ambiguous situations do not stall as unlabeled “pending approvals.”
-
+Escalation transfers a decision or situation to the appropriate human authority—often when the agent is uncertain, blocked, or beyond its boundary. Approval is a yes/no on a specific proposal. Escalation needs clear ownership of who receives it and what happens if they are unavailable. Trade-off: treating escalation as louder approval stalls ambiguous cases in unlabeled queues; separate triggers, owners, and SLAs from routine yes/no gates.
+Misconception: “escalation means asking for approval louder.” Decision cue: define escalation triggers, owners, and SLAs separately from routine approval gates so ambiguous situations do not stall as unlabeled “pending approvals.”
 
 ### What the Interviewer Is Testing
 Escalation semantics.
@@ -248,8 +248,8 @@ Escalation semantics.
 An approval request sits unanswered for hours. What should the system do?
 
 ### Expected Answer
-Define behavior in advance: timeout, escalate to another authority, or fail safe by not executing—never default to proceeding. Preserve the pending proposal and context, and handle staleness if conditions change while waiting. Durable pause/resume mechanics may use AGT-06; the control policy for human unavailability is AGT-07. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “proceed after a timeout.” Decision cue: encode an unavailability policy with fail-safe default and escalation path before the first production wait teaches you that humans sleep.
-
+Define behavior in advance: timeout, escalate to another authority, or fail safe by not executing—never default to proceeding. Preserve the pending proposal and context, and handle staleness if conditions change while waiting. Durable pause/resume mechanics may use AGT-06; the control policy for human unavailability is AGT-07. Trade-off: auto-proceeding after timeout is convenient and unsafe; predefine fail-safe, escalate, or durable wait policies (pause mechanics may use AGT-06).
+Misconception: “proceed after a timeout.” Decision cue: encode an unavailability policy with fail-safe default and escalation path before the first production wait teaches you that humans sleep.
 
 ### What the Interviewer Is Testing
 Human-unavailability design.
@@ -303,8 +303,8 @@ Approval-to-enforcement integrity.
 Synchronous versus asynchronous approval: how do you choose?
 
 ### Expected Answer
-Synchronous approval gives an immediate decision with fresh context but blocks execution. Asynchronous approval keeps the system moving or waiting durably but risks stale context and longer waits. Choose by action urgency, risk, and whether the agent can safely do other work meanwhile. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “always synchronous for safety.” Decision cue: use synchronous gates when freshness and immediacy matter for irreversible actions; use asynchronous waits when humans need time and the workflow can pause safely (often with AGT-06 durability).
-
+Synchronous approval gives an immediate decision with fresh context but blocks execution. Asynchronous approval keeps the system moving or waiting durably but risks stale context and longer waits. Choose by action urgency, risk, and whether the agent can safely do other work meanwhile. Trade-off: synchronous gates maximize freshness for irreversible acts but block progress; async durable waits (often AGT-06) buy human time at stale-context risk.
+Misconception: “always synchronous for safety.” Decision cue: use synchronous gates when freshness and immediacy matter for irreversible actions; use asynchronous waits when humans need time and the workflow can pause safely (often with AGT-06 durability).
 
 ### What the Interviewer Is Testing
 Control-point timing judgment.

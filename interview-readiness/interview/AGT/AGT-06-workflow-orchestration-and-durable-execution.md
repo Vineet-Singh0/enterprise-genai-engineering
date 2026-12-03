@@ -84,8 +84,8 @@ AGT-06 ↔ AGT-02 boundary.
 Why is parallelism described as a consequence of dependency structure?
 
 ### Expected Answer
-Only steps with no dependency between them can safely run concurrently. Dependencies determine what must complete first and what fan-in must wait for. Parallelizing dependent work breaks correctness; wanting speed does not create independence. The trade-off is latency versus correctness under missing edges. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Misconception: “run everything in parallel to be faster.” Decision cue: derive concurrency from the dependency graph; introduce parallelism only where edges are absent, and define fan-in join conditions before launching fan-out.
-
+Only steps with no dependency between them can safely run concurrently. Dependencies determine what must complete first and what fan-in must wait for. Parallelizing dependent work breaks correctness; wanting speed does not create independence. The trade-off is latency versus correctness under missing edges—derive concurrency from the graph, not ambition.
+Misconception: “run everything in parallel to be faster.” Decision cue: derive concurrency from the dependency graph; introduce parallelism only where edges are absent, and define fan-in join conditions before launching fan-out.
 
 ### What the Interviewer Is Testing
 Dependency-driven design.
@@ -139,8 +139,8 @@ Recovery mechanics.
 Does checkpointing guarantee exactly-once external side effects?
 
 ### Expected Answer
-No. A checkpoint persists workflow progress, not control over external systems. After a crash an operation may or may not have taken effect, so replay or retry can duplicate it. Safe recovery needs idempotent operations or reconciliation; contract details live in AGT-03. The misconception is that “resuming from the checkpoint avoids duplicates.” Prefer a precise boundary over a broad slogan: the strong answer names when the idea applies and when it does not. Decision cue: for every side-effecting step, pair durability with an idempotency or reconcile strategy—never claim exactly-once from checkpoints alone.
-
+No. A checkpoint persists workflow progress, not control over external systems. After a crash an operation may or may not have taken effect, so replay or retry can duplicate it. Safe recovery needs idempotent operations or reconciliation; contract details live in AGT-03. Trade-off: checkpoints restore progress without controlling external systems—claiming exactly-once from durability alone invites duplicate side effects without idempotency/reconcile (AGT-03).
+The misconception is that “resuming from the checkpoint avoids duplicates.” Decision cue: for every side-effecting step, pair durability with an idempotency or reconcile strategy—never claim exactly-once from checkpoints alone.
 
 ### What the Interviewer Is Testing
 Durability vs side-effect semantics.
@@ -167,8 +167,8 @@ Durability vs side-effect semantics.
 An external operation succeeded, then the worker crashed before persisting the result. How should recovery treat it?
 
 ### Expected Answer
-Treat the outcome as ambiguous—recovery must not blindly assume success or failure. Determine actual status via idempotency keys, a status query, or reconciliation before continuing. Retrying a non-idempotent operation blindly risks duplicates. The trade-off of waiting to reconcile is latency; the cost of blind retry is double application. In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Misconception: “retry it; if it already happened, no harm.” Decision cue: encode ambiguous-completion handling in the step contract and recovery path before the first production crash teaches you the hard way.
-
+Treat the outcome as ambiguous—recovery must not blindly assume success or failure. Determine actual status via idempotency keys, a status query, or reconciliation before continuing. Retrying a non-idempotent operation blindly risks duplicates. The trade-off of waiting to reconcile is latency; the cost of blind retry is double application.
+Misconception: “retry it; if it already happened, no harm.” Decision cue: encode ambiguous-completion handling in the step contract and recovery path before the first production crash teaches you the hard way.
 
 ### What the Interviewer Is Testing
 Ambiguous-completion handling.
@@ -195,8 +195,8 @@ Ambiguous-completion handling.
 Distinguish replay as history reconstruction from replay as re-execution.
 
 ### Expected Answer
-Reconstructing state from persisted history re-derives where the workflow is without re-performing external work. Re-executing steps runs them again and may repeat side effects. The execution model determines which applies, so the side-effect implications must be understood before “replay” is casually enabled. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “replay just reruns the workflow.” Decision cue: ask whether replay will touch external systems; if yes, require idempotency or skip completed external steps using recorded outcomes rather than naive re-execution.
-
+Reconstructing state from persisted history re-derives where the workflow is without re-performing external work. Re-executing steps runs them again and may repeat side effects. The execution model determines which applies, so the side-effect implications must be understood before “replay” is casually enabled. Trade-off: history reconstruction restores position without redoing side effects; naive re-execution may replay external writes—know which model “replay” means before enabling it.
+Misconception: “replay just reruns the workflow.” Decision cue: ask whether replay will touch external systems; if yes, require idempotency or skip completed external steps using recorded outcomes rather than naive re-execution.
 
 ### What the Interviewer Is Testing
 Replay semantics.
@@ -223,8 +223,8 @@ Replay semantics.
 How does a long-running workflow wait for an external event or timer and resume?
 
 ### Expected Answer
-It persists state and enters a waiting state; no worker needs to hold the process open. When the event arrives (validated) or the timer fires, the workflow restores state and resumes from the wait point. A waiting workflow is alive, not completed. The misconception is keeping a process running and polling forever. Ground the answer in failure modes: say what breaks first when the assumption is wrong, and what evidence would surface that break. Decision cue: model waits as first-class durable states with validation on wake-up, so long human or system delays do not depend on a live worker.
-
+It persists state and enters a waiting state; no worker needs to hold the process open. When the event arrives (validated) or the timer fires, the workflow restores state and resumes from the wait point. A waiting workflow is alive, not completed. Trade-off: holding a live worker to poll waits couples long delays to process lifetime; durable wait states survive restarts and validate events on wake-up.
+The misconception is keeping a process running and polling forever. Decision cue: model waits as first-class durable states with validation on wake-up, so long human or system delays do not depend on a live worker.
 
 ### What the Interviewer Is Testing
 Async continuity.
@@ -251,8 +251,8 @@ Async continuity.
 Distinguish cancellation, rollback, and compensation.
 
 ### Expected Answer
-Cancellation stops further execution and does not undo completed effects. Rollback restores transactional state within a system that supports it. Compensation performs new, offsetting business actions to counteract prior effects outside a single transaction. Cancellation may trigger compensation by policy, but neither implies the other. Separate what this chapter owns from adjacent concerns so the interview answer does not become a tour of the whole stack. Misconception: “cancel just undoes everything.” Decision cue: pick the recovery verb that matches the systems involved—transactional rollback where available, explicit compensation for committed external effects, and never assume cancel equals undo.
-
+Cancellation stops further execution and does not undo completed effects. Rollback restores transactional state within a system that supports it. Compensation performs new, offsetting business actions to counteract prior effects outside a single transaction. Cancellation may trigger compensation by policy, but neither implies the other. Trade-off: calling cancel “undo” skips committed external effects; use transactional rollback where available and explicit compensation elsewhere.
+Misconception: “cancel just undoes everything.” Decision cue: pick the recovery verb that matches the systems involved—transactional rollback where available, explicit compensation for committed external effects, and never assume cancel equals undo.
 
 ### What the Interviewer Is Testing
 Recovery taxonomy.
@@ -306,8 +306,8 @@ Compensation execution vs AGT-11 recovery-strategy ownership.
 Is workflow state the same as agent memory?
 
 ### Expected Answer
-No. Workflow state answers where execution is and what remains; memory is information retained for future use beyond progress tracking. State may be persisted for durability without becoming memory; memory lifecycle is AGT-04. The misconception is “both are stored data, so same thing.” In operational terms, treat the claim as a contract you can test: name the precondition, the observable effect, and the owning control surface. Decision cue: if the data’s job is resume-and-continue the graph, it is workflow/execution state; if its job is inform later decisions, design it under AGT-04 memory policy—even if both sit in a database.
-
+No. Workflow state answers where execution is and what remains; memory is information retained for future use beyond progress tracking. State may be persisted for durability without becoming memory; memory lifecycle is AGT-04. Ownership: workflow/execution state answers resume-and-continue; memory (AGT-04) answers inform-later-decisions—even if both rows live in the same database.
+The misconception is “both are stored data, so same thing.” Decision cue: if the data’s job is resume-and-continue the graph, it is workflow/execution state; if its job is inform later decisions, design it under AGT-04 memory policy—even if both sit in a database.
 
 ### What the Interviewer Is Testing
 State vs memory boundary.
@@ -334,8 +334,8 @@ State vs memory boundary.
 When would you choose a durable workflow over a simple in-process agent loop?
 
 ### Expected Answer
-Choose a durable workflow when execution must outlive a process, wait on events or timers, survive restarts, or coordinate steps with known structure across interruptions. A short, in-process task may not justify the persistence and operational cost. The trade-off is operability and longevity versus complexity. Keep the explanation decision-useful: if two engineers disagree, they should be able to point to the same mechanism and the same next check. Misconception: “always use durable execution for enterprise.” Decision cue: choose by interruption tolerance, duration, and recovery needs—not fashion—and keep a simple AGT-02 loop when those pressures are absent.
-
+Choose a durable workflow when execution must outlive a process, wait on events or timers, survive restarts, or coordinate steps with known structure across interruptions. A short, in-process task may not justify the persistence and operational cost. The trade-off is operability and longevity versus complexity—keep a simple AGT-02 loop when interruption pressure is absent.
+Misconception: “always use durable execution for enterprise.” Decision cue: choose by interruption tolerance, duration, and recovery needs—not fashion—and keep a simple AGT-02 loop when those pressures are absent.
 
 ### What the Interviewer Is Testing
 Durability trade-off judgment.
