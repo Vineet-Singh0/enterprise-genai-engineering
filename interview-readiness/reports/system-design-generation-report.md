@@ -109,14 +109,12 @@ Classic §10 APPROVE WITH FIXES remediated; freeze stamp landed.
 ## Verdict
 
 ```text
-SYSTEM DESIGN LAYER — LEARNING-DEPTH BASELINE (2026-12-02)
+SYSTEM DESIGN LAYER FROZEN
 ```
 
-Overview-era freeze superseded by learning-depth upgrade:
-
-→ [`system-design-learning-depth-upgrade.md`](system-design-learning-depth-upgrade.md)
-
-Prior freeze stamp: [`system-design-layer-freeze-report.md`](system-design-layer-freeze-report.md)  
+Freeze report: [`system-design-layer-freeze-report.md`](system-design-layer-freeze-report.md)  
 Classic remediation trail: [`system-design-classic-track-audit.md`](system-design-classic-track-audit.md) §9a + §10a.
 
-**Still open elsewhere:** push/deploy this upgrade; debugging packs; CS P2 polish; LAB-11 (deferred).
+Suggested next: debugging packs (optional); CS P2 polish (non-blocking); LAB-11 only if platform track needed.
+
+**Still open elsewhere:** debugging packs, LAB-11 (deferred), CS P2 polish.
