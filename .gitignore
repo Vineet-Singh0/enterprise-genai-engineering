@@ -21,3 +21,6 @@ Thumbs.db
 # Temp scripts
 **/scripts/_tmp_*
 learning-platform/scripts/_tmp_*
+
+# Internal IR process/audit reports (not product content)
+interview-readiness/reports/
