@@ -20,7 +20,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-06 Context Engineering and Context Constraints
 
-> **Mode:** compress · Does **not** own generation loops (LLM-05), retrieval pipelines (RET), or agent memory (AGT-04)
+> **Mode:** compress
+
 
 ## Chapter
 

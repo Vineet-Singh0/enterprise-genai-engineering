@@ -22,11 +22,9 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design what is centralized vs domain-owned — and how identity, policy, routing, and governance hook in  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Architecture judgment pack** · Not a Kubernetes control-plane tutorial · Framework-free first
 
-## Problem / Users
-
+## The problem
 A large enterprise has AI features sprouting in every business unit: chatbots, RAG search, agents, vendor copilots. Symptoms:
 
 - inconsistent authz and audit

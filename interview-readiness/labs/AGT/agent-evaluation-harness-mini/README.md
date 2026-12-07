@@ -21,7 +21,8 @@ project_story_candidate: true
 
 # LAB-06 — Agent Evaluation Harness
 
-> **Mode:** apply · Does **not** own AGT-10 concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply
+
 > **Runtime:** framework-free · deterministic agent fixture · deterministic evaluator · no LLM judge
 
 ## Goal

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-05 Enterprise AI Data Governance & Information Control
 
-> **Mode:** compress · Does **not** own access/authorization governance (ENT-04), retrieval engineering (RET), database/data engineering (ENG), or production mechanisms (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

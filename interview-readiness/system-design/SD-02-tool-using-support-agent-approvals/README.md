@@ -22,11 +22,9 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design a bounded tool-using support agent where **approval hard-stops irreversible tools** — and work survives the pause  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · LangGraph/Crew/AutoGen brands are optional comparisons after the control loop is clear
 
-## Problem / Users
-
+## The problem
 Customer support wants an assistant that can **look up orders**, draft replies, and — for high-risk cases — **issue refunds** (or other billing mutations).
 
 Requirements that change the architecture:

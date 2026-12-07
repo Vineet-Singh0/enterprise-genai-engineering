@@ -22,7 +22,8 @@ concepts_tested:
 
 # Interview Set — Version Control & Collaborative Development (ENG-04)
 
-> **Mode:** test · Canonical teaching remains in ENG-04  
+> **Mode:** test
+
 > CI/CD, deployment, and production release automation are referenced, not re-owned.
 
 ## Source Note

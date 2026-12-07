@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Retrieval Problem Formulation & System Fundamentals (RET-01)
 
-> **Mode:** test · Canonical teaching remains in RET-01  
+> **Mode:** test
+
 > Ingestion, chunking, retrieval methods, and formal metrics are referenced, not re-owned.
 
 ## Source Note

@@ -22,7 +22,6 @@ research_basis: ""  # required for classic track; optional for genai
 > **Mode:** design · Learning pack for timed interviews (~60–90 min study / ~45–60 min mock)  
 > **Track:** genai | classic  
 > **Goal:** teach how to *design this system*, not summarize a chapter  
-> **Canonical theory** still lives in `docs/` — this pack owns the *scenario design*  
 > **Framework-free first** · Vendor names are optional comparisons, not the architecture
 
 ## Learning bar (author checklist)
@@ -51,8 +50,7 @@ Track rules:
 - **Classic:** omit `Model / LLM Layer` and GenAI-only sections; use classic-native headings.
 - **GenAI:** keep retrieval / model / tools / eval sections with real design depth (no `N/A` filler unless truly out of scope — then one line + pointer).
 
-## Problem / Users
-
+## The problem
 <Who is stuck, what outcome they need, and why a system (not a demo) is required.>
 
 ## Clarify with the interviewer

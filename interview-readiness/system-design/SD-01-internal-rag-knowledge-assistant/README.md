@@ -22,11 +22,9 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn to design a grounded internal Q&A system end-to-end — not a chatbot sketch  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · Vendor/framework names are optional comparisons, not the architecture
 
-## Problem / Users
-
+## The problem
 A mid-size company wants an **internal knowledge assistant** for employees: policies, runbooks, product docs, and engineering FAQs.
 
 Today people search Confluence/Drive/Slack and get stale or contradictory answers. Leadership wants:

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-09 AI Criticality, Resilience & Dependency Governance
 
-> **Mode:** compress · Does **not** own generic risk methodology (ENT-03), strategic provider diversification/exit (ENT-07), portfolio funding (ENT-08), or technical reliability/DR implementation (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

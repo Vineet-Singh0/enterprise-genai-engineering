@@ -21,7 +21,8 @@ project_story_candidate: false
 
 # LAB-08 — LLM-as-a-Judge Calibration
 
-> **Mode:** apply · Does **not** own LLM-08 · Deterministic mock judge (no API key)
+> **Mode:** apply
+
 
 ## Goal
 

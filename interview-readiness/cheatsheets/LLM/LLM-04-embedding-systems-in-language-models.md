@@ -19,7 +19,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-04 Embedding Systems in Language Models
 
-> **Mode:** compress · Does **not** own tokenization (LLM-03), general representation learning (AIF-05), transformer internals (AIF-07), or retrieval embeddings/vector search (RET)
+> **Mode:** compress
+
 
 ## Chapter
 

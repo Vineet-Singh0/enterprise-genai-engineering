@@ -24,10 +24,8 @@ research_basis: Async workers/queues underpin notifications, fan-out, and most p
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn durable async work with honest delivery semantics — not “use Kafka” as the answer  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 User-facing requests must stay fast, but side work (image processing, fan-out, emails, reindexes) can take seconds to minutes. You need a durable queue, workers, retries, and a dead-letter path so jobs are not lost and poison messages do not block the world.
 
 **Why this is a staple interview:** nearly every product feature with side effects depends on this substrate. Interviewers listen for delivery semantics honesty, idempotency, lease tuning, and backpressure — not broker brand loyalty.

@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — AI Application Packaging & Runtime (PROD-02)
 
-> **Mode:** test · Canonical teaching remains in PROD-02  
+> **Mode:** test
+
 > Vendor-neutral: name tools only as optional examples.
 
 ## Q1 — Definition

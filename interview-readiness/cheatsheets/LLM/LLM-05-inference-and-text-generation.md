@@ -21,7 +21,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-05 Inference and Text Generation
 
-> **Mode:** compress · Does **not** own transformers (AIF-07), context engineering (LLM-06), or serving infra (PROD-03)
+> **Mode:** compress
+
 
 ## Chapter
 

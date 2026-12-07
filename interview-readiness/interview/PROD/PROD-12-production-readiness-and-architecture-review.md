@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — Production Readiness & Architecture Review (PROD-12)
 
-> **Mode:** test · Canonical teaching remains in PROD-12  
+> **Mode:** test
+
 > Vendor-neutral. PROD-12 synthesizes earlier chapters; it does not re-teach them.
 
 ## Q1 — Definition

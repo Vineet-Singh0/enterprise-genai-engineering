@@ -20,7 +20,8 @@ project_story_candidate: false
 
 # LAB-11 — Docker, Kubernetes, and CI Evaluation Gate
 
-> **Mode:** apply / design-and-build · Does **not** own PROD/ENG concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply / design-and-build
+
 > **Default:** mock — validate manifests + run eval gate **without** Docker daemon or cluster  
 > **Optional:** `docker build` / kind|minikube apply for learners with local tooling
 

@@ -21,7 +21,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-10 Model Selection and Ecosystem Decisions
 
-> **Mode:** compress · Does **not** own the model landscape (LLM-01), evaluation methodology (LLM-08), optimization mechanisms (LLM-09), serving (PROD), or governance (ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

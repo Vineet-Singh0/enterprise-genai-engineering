@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Lexical Retrieval & Sparse Search (RET-05)
 
-> **Mode:** test · Canonical teaching remains in RET-05  
+> **Mode:** test
+
 > Dense/hybrid/eval methodology are referenced, not re-owned.
 
 ## Source Note

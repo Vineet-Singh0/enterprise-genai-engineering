@@ -23,7 +23,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-03 Software Engineering Principles
 
-> **Mode:** compress · Does **not** own testing practice (ENG-08), Git/review workflow (ENG-04), or production/enterprise architecture (PROD/ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

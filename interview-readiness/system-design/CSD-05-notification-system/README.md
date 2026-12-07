@@ -24,10 +24,8 @@ research_basis: Notification system — common list item (SWE Helper / SysDesign
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn event → preference → channel fan-out with isolation — not a vendor push console  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 Product events (mentions, shipments, security alerts, billing notices) must reach users on **push, email, SMS** (and maybe in-app) according to preferences, quiet hours, and priority. Users hate spam; security teams hate missed alerts; finance hates accidental SMS storms.
 
 One slow or down provider must not freeze every channel. Retries must not double-charge SMS. Marketing and transactional traffic share infrastructure but not fate — different SLOs, compliance rules, and shed order under load.

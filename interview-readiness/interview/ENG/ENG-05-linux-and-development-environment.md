@@ -28,7 +28,8 @@ concepts_tested:
 
 # Interview Set — Linux & Development Environment (ENG-05)
 
-> **Mode:** test · Canonical teaching remains in ENG-05  
+> **Mode:** test
+
 > Containers, CI/CD, cloud infrastructure, and advanced administration are referenced, not re-owned.
 
 ## Source Note

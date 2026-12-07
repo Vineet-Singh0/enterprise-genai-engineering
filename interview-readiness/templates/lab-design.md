@@ -18,7 +18,8 @@ project_story_candidate: true
 # LAB-XX — <Enterprise / Architecture Design Title>
 
 > **Status:** draft  
-> **Mode:** apply (scenario) · Does **not** own concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply (scenario)
+
 > **Not a runnable coding lab** — decision/architecture artifact.
 
 ## Objective

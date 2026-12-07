@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — Representation Learning (AIF-05)
 
-> **Mode:** test · Canonical teaching remains in AIF-05  
+> **Mode:** test
+
 > Dense retrieval (RET-06), LLM embedding interfaces (LLM-04), transformers (AIF-07) referenced only.
 
 ## Source Note

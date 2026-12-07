@@ -24,7 +24,6 @@ honesty_ceiling: lab-scale
 
 > **Mode:** narrate · Project / behavioral-technical story (~8–12 min)  
 > **Source:** [LAB-01](../../labs/RET-LLM/end-to-end-rag-mini/) · does **not** replace the lab  
-> **Does not own concepts** · Canonical teaching remains in `docs/`  
 > **Honesty:** lab-scale mock embeddings/generation — not a production RAG deploy story
 
 ## Pitch (30 seconds)

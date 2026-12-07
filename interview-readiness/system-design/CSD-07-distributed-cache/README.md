@@ -24,10 +24,8 @@ research_basis: Distributed cache appears as infrastructure building-block acros
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn cache patterns, stampede, consistency, and shard failure — not “put Redis in front”  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 A read-heavy application is overloading its primary data store. You introduce a distributed cache tier so hot keys are served from memory across app instances, with clear rules for TTL, invalidation, and what happens when cache nodes die.
 
 **Why this is a staple interview:** almost every other classic design depends on this building block. Interviewers probe whether you understand *patterns*, stampede, hot keys, and consistency — not whether you can name a vendor.

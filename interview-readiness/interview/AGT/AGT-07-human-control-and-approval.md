@@ -12,7 +12,8 @@ concepts_tested:
 
 # Interview Set — Human Control & Approval (AGT-07)
 
-> **Mode:** test · Canonical teaching remains in AGT-07  
+> **Mode:** test
+
 > Agent safety (AGT-11), tools (AGT-03), and durable workflows (AGT-06) are referenced, not re-owned.
 
 ## Source Note

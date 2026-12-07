@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Hybrid Retrieval & Candidate Generation (RET-08)
 
-> **Mode:** test · Canonical teaching remains in RET-08  
+> **Mode:** test
+
 > Lexical/dense internals (RET-05/06), ranking (RET-09), and formal eval (RET-10) are referenced only.
 
 ## Source Note

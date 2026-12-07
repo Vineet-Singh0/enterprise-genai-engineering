@@ -18,7 +18,8 @@ project_story_candidate: false
 # LAB-XX — <Title>
 
 > **Status:** draft  
-> **Mode:** apply · Does **not** own concepts · Canonical teaching remains in `docs/`
+> **Mode:** apply
+
 
 ## Objective
 

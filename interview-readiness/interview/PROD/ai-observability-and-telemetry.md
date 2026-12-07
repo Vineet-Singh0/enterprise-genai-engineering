@@ -23,7 +23,8 @@ concepts_tested:
 > It is **not** the canonical PROD-05 interview set.  
 > **Canonical PROD-05 interview:** [`PROD-05-ai-observability-and-telemetry.md`](PROD-05-ai-observability-and-telemetry.md)
 
-> **Mode:** test · Canonical teaching remains in PROD-05  
+> **Mode:** test
+
 > Vendor-neutral: name tools only as optional examples.
 
 ## Q1 — Definition

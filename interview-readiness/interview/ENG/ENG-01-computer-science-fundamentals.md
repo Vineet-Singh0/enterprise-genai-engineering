@@ -20,7 +20,8 @@ concepts_tested:
 
 # Interview Set — Computer Science Fundamentals (ENG-01)
 
-> **Mode:** test · Canonical teaching remains in ENG-01  
+> **Mode:** test
+
 > Linux usage (ENG-05), concurrency correctness (ENG-10), and database internals (ENG-07) are referenced, not re-owned.
 
 ## Source Note

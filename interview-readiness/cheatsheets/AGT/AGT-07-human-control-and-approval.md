@@ -12,7 +12,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-07 Human Control & Approval
 
-> **Mode:** compress · Does **not** own agent safety/excessive-agency controls (AGT-11), tool contracts (AGT-03), durable pause/resume mechanics (AGT-06), or enterprise authorization/governance (ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

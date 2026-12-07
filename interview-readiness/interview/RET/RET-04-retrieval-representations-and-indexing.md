@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Retrieval Representations & Indexing (RET-04)
 
-> **Mode:** test · Canonical teaching remains in RET-04  
+> **Mode:** test
+
 > Lexical scoring (RET-05), vector/ANN depth (RET-06), fusion (RET-08), and evaluation methodology (RET-10) are referenced, not re-owned.
 
 ## Source Note

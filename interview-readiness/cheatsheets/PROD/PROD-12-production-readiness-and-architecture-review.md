@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-12 Production Readiness & Architecture Review
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-12-...`  
+> **Mode:** compress
+
 > Vendor-neutral. This is a **synthesis** chapter, not a new implementation topic.
 
 ## Chapter

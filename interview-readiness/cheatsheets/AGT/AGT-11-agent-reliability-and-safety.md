@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-11 Agent Reliability & Safety
 
-> **Mode:** compress · Does **not** own tool contract design (AGT-03), human approval workflows (AGT-07), or runtime termination mechanics (AGT-02)
+> **Mode:** compress
+
 
 ## Chapter
 

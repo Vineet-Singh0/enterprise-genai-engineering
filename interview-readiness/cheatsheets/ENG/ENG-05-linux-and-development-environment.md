@@ -28,7 +28,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-05 Linux & Development Environment
 
-> **Mode:** compress · Does **not** own kernel internals, advanced sysadmin, Docker internals, Kubernetes, CI/CD, cloud/IaC, or security hardening (PROD/ENT); OS theory is ENG-01, Git is ENG-04
+> **Mode:** compress
+
 
 ## Chapter
 

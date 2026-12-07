@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-11 AI Lifecycle, Evaluation & Continuous Improvement
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-11-...`  
+> **Mode:** compress
+
 > Vendor-neutral: eval tools are examples, not the curriculum.
 
 ## Chapter

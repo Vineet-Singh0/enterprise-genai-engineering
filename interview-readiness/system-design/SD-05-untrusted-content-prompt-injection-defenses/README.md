@@ -22,11 +22,9 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design defenses so untrusted content cannot become authority over tools and policy  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Defensive engineering only** · Not an exploit tutorial · Heuristic demos ≠ production security products
 
-## Problem / Users
-
+## The problem
 You are shipping an agent that reads **emails, tickets, retrieved docs, and tool outputs**. Attackers — or simply messy content — may try to override instructions: escalate privileges, trigger money movement, exfiltrate secrets, disable logging, or coerce outbound messages.
 
 Design **control points** so that **untrusted content cannot become authority**. Instruction hierarchy, labeled context assembly, tool firewalls, and approval boundaries matter more than a clever filter string.

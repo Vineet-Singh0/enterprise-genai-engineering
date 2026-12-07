@@ -7,8 +7,7 @@ concepts_recalled: []
 
 # Cheatsheet — <CHAPTER-ID> <Title>
 
-> **Target:** ~400–700 words  
-> **Canonical teaching:** linked lessons (this sheet does not own concepts)
+> **Target:** ~400–700 words
 
 ## Chapter
 

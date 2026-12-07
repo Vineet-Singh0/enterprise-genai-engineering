@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-06 Sequence Modeling
 
-> **Mode:** compress · Does **not** own general gradient/training mechanics (AIF-04), embeddings (AIF-05), or attention equations, multi-head attention, positional encoding, transformer internals (AIF-07)
+> **Mode:** compress
+
 
 ## Chapter
 

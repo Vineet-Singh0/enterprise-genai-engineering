@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — State, Context & Memory (AGT-04)
 
-> **Mode:** test · Canonical teaching remains in AGT-04  
+> **Mode:** test
+
 > LLM context-window engineering (LLM-06), workflows, and safety are referenced, not re-owned.
 
 ## Source Note

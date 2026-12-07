@@ -22,7 +22,6 @@ project_story_candidate: true
 # LAB-02 — Retrieval Evaluation and Failure Analysis
 
 > **Mode:** apply / operationalize  
-> **Does NOT own concepts** — canonical teaching remains in `docs/`  
 > **Runtime:** deterministic local lexical retriever (no API key)
 
 ## Goal

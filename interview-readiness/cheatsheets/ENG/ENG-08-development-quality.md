@@ -22,7 +22,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-08 Development Quality
 
-> **Mode:** compress · Does **not** own production observability/monitoring, CI/CD pipelines, or advanced performance engineering (PROD); concurrency failure analysis is ENG-10
+> **Mode:** compress
+
 
 ## Chapter
 

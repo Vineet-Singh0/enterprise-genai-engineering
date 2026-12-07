@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-10 Agent Evaluation & Behavioral Testing
 
-> **Mode:** compress · Does **not** own retrieval evaluation or experimental design (RET-10), plan verification (AGT-05), or runtime safety controls (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Capability Architecture & Operating Models (ENT-01)
 
-> **Mode:** test · Canonical teaching remains in ENT-01  
+> **Mode:** test
+
 > Governance (ENT-02), integration (ENT-06), providers/economics (ENT-07/08) referenced only.
 
 ## Source Note

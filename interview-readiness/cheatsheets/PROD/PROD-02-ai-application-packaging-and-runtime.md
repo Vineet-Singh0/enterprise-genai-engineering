@@ -15,7 +15,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-02 AI Application Packaging & Runtime
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-02-...`  
+> **Mode:** compress
+
 > Vendor-neutral: tools are examples, not the curriculum.
 
 ## Chapter

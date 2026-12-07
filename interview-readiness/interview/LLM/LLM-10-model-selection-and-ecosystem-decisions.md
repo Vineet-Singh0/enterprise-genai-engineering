@@ -21,7 +21,8 @@ concepts_tested:
 
 # Interview Set — Model Selection and Ecosystem Decisions (LLM-10)
 
-> **Mode:** test · Canonical teaching remains in LLM-10  
+> **Mode:** test
+
 > Landscape (LLM-01), evaluation method (LLM-08), optimization mechanisms (LLM-09), serving (PROD), governance (ENT) referenced only.
 
 ## Source Note

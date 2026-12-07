@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-02 Enterprise AI Governance, Accountability & Lifecycle Control
 
-> **Mode:** compress · Does **not** own risk methodology (ENT-03), security/privacy gov (ENT-04), or architecture structure (ENT-01)
+> **Mode:** compress
+
 
 ## Chapter
 

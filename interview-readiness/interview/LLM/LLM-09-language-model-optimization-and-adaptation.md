@@ -21,7 +21,8 @@ concepts_tested:
 
 # Interview Set — Language Model Optimization and Adaptation (LLM-09)
 
-> **Mode:** test · Canonical teaching remains in LLM-09  
+> **Mode:** test
+
 > Generation mechanics (LLM-05), evaluation method (LLM-08), selection (LLM-10), serving (PROD) referenced only.
 
 ## Source Note

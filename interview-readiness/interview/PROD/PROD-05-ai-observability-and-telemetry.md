@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — AI Observability & Telemetry (PROD-05)
 
-> **Mode:** test · Canonical teaching remains in PROD-05  
+> **Mode:** test
+
 > Vendor-neutral: name tools only as optional examples.  
 > **Canonical for PROD-05.** Legacy alias: `ai-observability-and-telemetry.md`.
 

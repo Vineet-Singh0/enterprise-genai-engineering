@@ -20,7 +20,8 @@ concepts_tested:
 
 # Interview Set — Tokenization and Language Representation (LLM-03)
 
-> **Mode:** test · Canonical teaching remains in LLM-03  
+> **Mode:** test
+
 > Embeddings (LLM-04), generation (LLM-05), context budgeting (LLM-06), retrieval chunking (RET) referenced only.
 
 ## Source Note

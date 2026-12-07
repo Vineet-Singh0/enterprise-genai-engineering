@@ -21,7 +21,8 @@ project_story_candidate: true
 
 # LAB-05 — Stateful Agent and Human Approval
 
-> **Mode:** apply · Does **not** own AGT concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply
+
 > **Runtime:** framework-free · deterministic policy · local JSON checkpoints · no LLM API
 
 ## Goal

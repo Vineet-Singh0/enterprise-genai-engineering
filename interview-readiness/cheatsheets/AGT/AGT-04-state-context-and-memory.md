@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-04 State, Context & Memory
 
-> **Mode:** compress · Does **not** own LLM context-window engineering (LLM-06), retrieval engineering (RET), workflow durability (AGT-06), or safety (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

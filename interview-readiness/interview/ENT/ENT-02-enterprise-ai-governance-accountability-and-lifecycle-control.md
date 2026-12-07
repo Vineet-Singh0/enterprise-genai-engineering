@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Governance, Accountability & Lifecycle Control (ENT-02)
 
-> **Mode:** test · Canonical teaching remains in ENT-02  
+> **Mode:** test
+
 > Architecture (ENT-01), risk (ENT-03), security/data (ENT-04/05) referenced only.
 
 ## Source Note

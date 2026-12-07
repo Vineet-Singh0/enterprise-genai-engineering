@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-09 Multi-Agent Systems
 
-> **Mode:** compress · Does **not** own agent-to-agent protocol design (AGT-08 / A2A), durable workflow mechanics (AGT-06), or safety strategy (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

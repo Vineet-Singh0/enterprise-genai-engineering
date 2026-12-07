@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-01 Agent Systems Foundations
 
-> **Mode:** compress · Does **not** own runtime loops (AGT-02), tool engineering (AGT-03), memory (AGT-04), planning (AGT-05), workflows (AGT-06), approvals (AGT-07), multi-agent (AGT-09), eval (AGT-10), or safety (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

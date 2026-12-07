@@ -19,7 +19,8 @@ concepts_tested:
 
 # Interview Set — Training and Learned Behavior (LLM-02)
 
-> **Mode:** test · Canonical teaching remains in LLM-02  
+> **Mode:** test
+
 > ML foundations (AIF-03/04), evaluation method (LLM-08), adaptation practice (LLM-09) referenced only.
 
 ## Source Note

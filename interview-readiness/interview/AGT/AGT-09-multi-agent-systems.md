@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Multi-Agent Systems (AGT-09)
 
-> **Mode:** test · Canonical teaching remains in AGT-09  
+> **Mode:** test
+
 > A2A protocol design (AGT-08), workflows (AGT-06), and safety (AGT-11) are referenced, not re-owned.
 
 ## Source Note

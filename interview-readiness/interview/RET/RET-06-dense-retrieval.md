@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Dense Retrieval & Vector Search (RET-06)
 
-> **Mode:** test · Canonical teaching remains in RET-06  
+> **Mode:** test
+
 > Lexical, hybrid, reranking, formal eval, and generation are referenced, not re-owned.
 
 ## Source Note

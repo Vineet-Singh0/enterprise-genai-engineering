@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Chunking & Document Structure (RET-03)
 
-> **Mode:** test · Canonical teaching remains in RET-03  
+> **Mode:** test
+
 > Extraction (RET-02), indexes (RET-04), and evaluation methodology (RET-10) are referenced, not re-owned.
 
 ## Source Note

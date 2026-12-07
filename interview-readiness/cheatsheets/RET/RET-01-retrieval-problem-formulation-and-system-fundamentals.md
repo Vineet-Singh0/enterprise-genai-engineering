@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-01 Retrieval Problem Formulation & System Fundamentals
 
-> **Mode:** compress · Does **not** own ingestion, chunking, retrieval algorithms, or formal metrics
+> **Mode:** compress
+
 
 ## Chapter
 

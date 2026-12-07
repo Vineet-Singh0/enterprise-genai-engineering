@@ -20,7 +20,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-01 Computer Science Fundamentals
 
-> **Mode:** compress · Does **not** own Linux command usage (ENG-05), concurrency correctness (ENG-10), database internals (ENG-07), or production performance engineering
+> **Mode:** compress
+
 
 ## Chapter
 

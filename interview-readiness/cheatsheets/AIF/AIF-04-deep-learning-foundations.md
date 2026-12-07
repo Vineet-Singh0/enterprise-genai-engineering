@@ -18,7 +18,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-04 Deep Learning Foundations
 
-> **Mode:** compress · Does **not** own generalization protocols (AIF-03), embedding geometry (AIF-05), recurrent models (AIF-06), or attention/transformers (AIF-07)
+> **Mode:** compress
+
 
 ## Chapter
 

@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Agent Interfaces, MCP & A2A (AGT-08)
 
-> **Mode:** test · Canonical teaching remains in AGT-08  
+> **Mode:** test
+
 > Not multi-agent architecture (AGT-09), not tool-contract depth (AGT-03), not safety program (AGT-11).
 
 ## Source Note

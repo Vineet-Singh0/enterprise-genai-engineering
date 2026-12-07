@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Model, Provider & Vendor Strategy (ENT-07)
 
-> **Mode:** test · Canonical teaching remains in ENT-07  
+> **Mode:** test
+
 > Routing (ENT-06), economics (ENT-08), resilience requirements (ENT-09) referenced only.
 
 ## Source Note

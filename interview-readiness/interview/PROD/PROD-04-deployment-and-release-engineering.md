@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — Deployment & Release Engineering (PROD-04)
 
-> **Mode:** test · Canonical teaching remains in PROD-04  
+> **Mode:** test
+
 > Vendor-neutral: name tools only as optional examples.
 
 ## Q1 — Definition

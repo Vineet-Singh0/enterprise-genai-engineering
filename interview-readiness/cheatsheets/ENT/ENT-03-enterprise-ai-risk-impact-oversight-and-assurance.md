@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-03 Enterprise AI Risk, Impact, Oversight & Assurance
 
-> **Mode:** compress · Does **not** own governance authority (ENT-02), security/privacy controls (ENT-04), data governance (ENT-05), criticality/resilience (ENT-09), or agent safety engineering (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

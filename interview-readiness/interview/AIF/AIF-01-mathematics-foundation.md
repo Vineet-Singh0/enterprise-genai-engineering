@@ -19,7 +19,8 @@ concepts_tested:
 
 # Interview Set — Mathematics Foundation (AIF-01)
 
-> **Mode:** test · Canonical teaching remains in AIF-01  
+> **Mode:** test
+
 > ML algorithms/evaluation (AIF-03), backpropagation (AIF-04), embedding similarity (AIF-05), and transformer computation (AIF-07) are referenced only.
 
 ## Source Note

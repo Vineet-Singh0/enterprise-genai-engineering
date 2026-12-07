@@ -22,7 +22,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-06 Networking Fundamentals
 
-> **Mode:** compress · Does **not** own cloud VPC, K8s networking, load-balancer design, or PROD ops stacks
+> **Mode:** compress
+
 
 ## Chapter
 

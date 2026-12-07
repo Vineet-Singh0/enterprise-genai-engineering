@@ -19,7 +19,8 @@ concepts_tested:
 
 # Interview Set — Agent Runtime & Tool Execution
 
-> **Mode:** test · Canonical teaching remains in AGT-02/03  
+> **Mode:** test
+
 > **Related lab:** `labs/AGT/agent-runtime-tool-loop-mini/`
 
 ## Q1 — Definition

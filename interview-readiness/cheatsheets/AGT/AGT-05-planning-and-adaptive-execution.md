@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-05 Planning & Adaptive Execution
 
-> **Mode:** compress · Does **not** own runtime continuation/termination (AGT-02), tool execution (AGT-03), workflow orchestration (AGT-06), or agent evaluation (AGT-10)
+> **Mode:** compress
+
 
 ## Chapter
 

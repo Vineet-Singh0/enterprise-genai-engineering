@@ -22,7 +22,8 @@ concepts_tested:
 
 # Interview Set — Development Quality (ENG-08)
 
-> **Mode:** test · Canonical teaching remains in ENG-08  
+> **Mode:** test
+
 > Production observability, CI/CD, and concurrency failure analysis (ENG-10) are referenced, not re-owned.
 
 ## Source Note

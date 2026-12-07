@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — AI Performance, Optimization & Cost (PROD-08)
 
-> **Mode:** test · Canonical teaching remains in PROD-08  
+> **Mode:** test
+
 > Vendor-neutral: name runtimes/hardware only as optional examples.
 
 ## Q1 — Definition

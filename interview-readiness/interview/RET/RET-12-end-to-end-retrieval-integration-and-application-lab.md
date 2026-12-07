@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — End-to-End Retrieval Integration & Application Lab (RET-12)
 
-> **Mode:** test · Canonical teaching remains in RET-12  
+> **Mode:** test
+
 > Technique depth lives in RET-02–RET-09; evaluation methodology in RET-10 and diagnostics in RET-11 are referenced, not re-owned. Questions test integration decisions, not implementation steps.
 
 ## Source Note

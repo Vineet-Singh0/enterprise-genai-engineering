@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Retrieval Diagnostics & Optimization (RET-11)
 
-> **Mode:** test · Canonical teaching remains in RET-11  
+> **Mode:** test
+
 > Evaluation methodology (RET-10), production observability (PROD), and the integration lab (RET-12) are referenced, not re-owned.
 
 ## Source Note

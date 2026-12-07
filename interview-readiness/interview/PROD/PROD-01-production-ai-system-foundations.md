@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — Production AI System Foundations (PROD-01)
 
-> **Mode:** test · Canonical teaching remains in PROD-01  
+> **Mode:** test
+
 > Vendor-neutral: name tools only as optional examples.
 
 ## Q1 — Definition

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-04 Enterprise AI Security, Privacy & Access Governance
 
-> **Mode:** compress · Does **not** own risk methodology (ENT-03), data governance (ENT-05), context-propagation architecture (ENT-06), or production security implementation (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

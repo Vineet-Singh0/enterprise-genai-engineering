@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Security, Privacy & Access Governance (ENT-04)
 
-> **Mode:** test · Canonical teaching remains in ENT-04  
+> **Mode:** test
+
 > Risk (ENT-03), data governance (ENT-05), propagation architecture (ENT-06), PROD implementation referenced only.
 
 ## Source Note

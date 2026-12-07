@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — AI Lifecycle, Evaluation & Continuous Improvement (PROD-11)
 
-> **Mode:** test · Canonical teaching remains in PROD-11  
+> **Mode:** test
+
 > Vendor-neutral: name eval tools only as optional examples.  
 > Scope note: lifecycle evaluation integration ≠ LLM-08 / RET-10 methodology depth.
 

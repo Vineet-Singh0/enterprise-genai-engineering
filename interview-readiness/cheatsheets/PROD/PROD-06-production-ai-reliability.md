@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-06 Production AI Reliability
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-06-...`  
+> **Mode:** compress
+
 > Vendor-neutral: libraries are examples, not the curriculum.
 
 ## Chapter

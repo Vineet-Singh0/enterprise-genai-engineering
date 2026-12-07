@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — AI Fundamentals (AIF-02)
 
-> **Mode:** test · Canonical teaching remains in AIF-02  
+> **Mode:** test
+
 > ML methodology (AIF-03), neural networks (AIF-04), transformers (AIF-07), and agent/production engineering are referenced only.
 
 ## Source Note

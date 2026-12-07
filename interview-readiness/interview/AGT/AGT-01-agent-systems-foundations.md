@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Agent Systems Foundations (AGT-01)
 
-> **Mode:** test · Canonical teaching remains in AGT-01  
+> **Mode:** test
+
 > Runtime, tools, memory, planning, workflows, safety are referenced, not re-owned.
 
 ## Source Note

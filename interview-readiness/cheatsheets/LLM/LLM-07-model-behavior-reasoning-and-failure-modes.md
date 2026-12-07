@@ -20,7 +20,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-07 Model Behavior, Reasoning, and Failure Modes
 
-> **Mode:** compress · Does **not** own evaluation methodology (LLM-08), generation mechanics (LLM-05), context construction (LLM-06), retrieval (RET), or agent control flow (AGT)
+> **Mode:** compress
+
 
 ## Chapter
 

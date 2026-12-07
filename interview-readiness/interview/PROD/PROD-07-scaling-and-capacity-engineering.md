@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — Scaling & Capacity Engineering (PROD-07)
 
-> **Mode:** test · Canonical teaching remains in PROD-07  
+> **Mode:** test
+
 > Vendor-neutral: name autoscalers/hardware only as optional examples.
 
 ## Q1 — Definition

@@ -21,7 +21,8 @@ concepts_tested:
 
 # Interview Set — Inference and Text Generation (LLM-05)
 
-> **Mode:** test · Canonical teaching remains in LLM-05  
+> **Mode:** test
+
 > Context design (LLM-06), transformers (AIF-07), serving (PROD-03) referenced only.
 
 ## Source Note

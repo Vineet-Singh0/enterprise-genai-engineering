@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Planning & Adaptive Execution (AGT-05)
 
-> **Mode:** test · Canonical teaching remains in AGT-05  
+> **Mode:** test
+
 > Runtime continuation (AGT-02), workflows (AGT-06), and evaluation (AGT-10) are referenced, not re-owned.
 
 ## Source Note

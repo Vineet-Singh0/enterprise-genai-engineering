@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-02 Document Ingestion & Retrieval-Oriented Processing
 
-> **Mode:** compress · Does **not** own chunking, index lifecycle, or retrieval mechanisms
+> **Mode:** compress
+
 
 ## Chapter
 

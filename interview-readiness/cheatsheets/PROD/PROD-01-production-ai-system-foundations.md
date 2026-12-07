@@ -15,7 +15,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-01 Production AI System Foundations
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-01-...`  
+> **Mode:** compress
+
 > Vendor-neutral: tools are examples, not the curriculum.
 
 ## Chapter

@@ -22,7 +22,8 @@ concepts_tested:
 
 # Interview Set — Language Model Evaluation and Benchmarking (LLM-08)
 
-> **Mode:** test · Canonical teaching remains in LLM-08  
+> **Mode:** test
+
 > Retrieval evaluation (RET-10), agent evaluation (AGT), behavior diagnosis (LLM-07), selection (LLM-10), monitoring (PROD) referenced only.
 
 ## Source Note

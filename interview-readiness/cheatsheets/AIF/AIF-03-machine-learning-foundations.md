@@ -18,7 +18,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-03 Machine Learning Foundations
 
-> **Mode:** compress · Does **not** own DL architectures (AIF-04), embeddings depth (AIF-05), or RET/LLM eval systems
+> **Mode:** compress
+
 
 ## Chapter
 

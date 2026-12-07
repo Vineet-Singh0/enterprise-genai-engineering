@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-03 Production Model & AI Serving
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-03-...`  
+> **Mode:** compress
+
 > Vendor-neutral: serving frameworks are examples, not the curriculum.
 
 ## Chapter

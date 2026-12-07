@@ -16,7 +16,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-06 Dense Retrieval & Vector Search
 
-> **Mode:** compress · Does **not** own hybrid fusion (RET-08), ranking (RET-09), formal eval (RET-10), or LLM generation (LLM-05/06)
+> **Mode:** compress
+
 
 ## Chapter
 

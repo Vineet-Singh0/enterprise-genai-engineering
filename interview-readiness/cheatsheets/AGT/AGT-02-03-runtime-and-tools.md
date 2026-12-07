@@ -17,7 +17,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-02/03 Runtime Loop & Tool Execution
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/05-AGT/`
+> **Mode:** compress
+
 
 ## Chapter
 

@@ -21,7 +21,8 @@ concepts_tested:
 
 # Interview Set — Development Workflow (ENG-09)
 
-> **Mode:** test · Canonical teaching remains in ENG-09  
+> **Mode:** test
+
 > Git workflow (ENG-04), environment setup (ENG-05), testing (ENG-08), and full CI/CD/deployment are referenced, not re-owned.
 
 ## Source Note

@@ -22,7 +22,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-07 Database Fundamentals
 
-> **Mode:** compress · Does **not** own vector indexes (RET), ORM tutorials, or distributed DB ops
+> **Mode:** compress
+
 
 ## Chapter
 

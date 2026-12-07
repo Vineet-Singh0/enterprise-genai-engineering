@@ -21,7 +21,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-01 Evolution and Landscape of Language Models
 
-> **Mode:** compress · Does **not** own training (LLM-02), transformer mechanics (AIF-06/07), systematic selection (LLM-10), or serving/governance (PROD/ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

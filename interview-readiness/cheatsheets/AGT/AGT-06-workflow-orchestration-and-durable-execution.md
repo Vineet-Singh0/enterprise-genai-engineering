@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-06 Workflow Orchestration & Durable Execution
 
-> **Mode:** compress · Does **not** own the agent runtime loop (AGT-02), planning (AGT-05), tool idempotency contracts (AGT-03), or approval design (AGT-07)
+> **Mode:** compress
+
 
 ## Chapter
 

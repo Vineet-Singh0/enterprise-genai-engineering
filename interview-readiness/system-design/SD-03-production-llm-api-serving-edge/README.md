@@ -22,12 +22,10 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design the production serving edge between callers and model execution — queues, backpressure, streaming, telemetry  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · FastAPI/gateway/K8s brands are optional; the design is the serving behavior  
 > **Follow-on:** sustained load / cost / degradation policy depth → [SD-08](../SD-08-cost-latency-reliability-under-load/)
 
-## Problem / Users
-
+## The problem
 Product teams need a shared **LLM inference API** used by multiple internal apps (chat UI, backend jobs, assistants).
 
 Today each team calls a provider SDK directly: inconsistent timeouts, unbounded concurrency, no shared cost attribution, streaming half-implemented, and silent retries that amplify outages.

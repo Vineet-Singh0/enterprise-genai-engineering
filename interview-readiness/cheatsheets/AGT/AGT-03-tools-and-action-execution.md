@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-03 Tools & Action Execution
 
-> **Mode:** compress · Does **not** own runtime loops (AGT-02), MCP/A2A (AGT-08), or safety strategy (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

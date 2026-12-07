@@ -20,7 +20,8 @@ concepts_tested:
 
 # Interview Set — Context Engineering and Context Constraints (LLM-06)
 
-> **Mode:** test · Canonical teaching remains in LLM-06  
+> **Mode:** test
+
 > Generation loops (LLM-05), retrieval systems (RET), agent memory (AGT) referenced only.
 
 ## Source Note

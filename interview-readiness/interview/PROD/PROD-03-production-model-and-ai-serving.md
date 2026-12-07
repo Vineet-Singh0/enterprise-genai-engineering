@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — Production Model & AI Serving (PROD-03)
 
-> **Mode:** test · Canonical teaching remains in PROD-03  
+> **Mode:** test
+
 > Vendor-neutral: name serving frameworks only as optional examples.  
 > Scope note: serving ≠ LLM-05 generation mechanics.
 

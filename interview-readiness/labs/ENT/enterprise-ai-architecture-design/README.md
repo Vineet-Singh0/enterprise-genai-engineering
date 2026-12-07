@@ -21,7 +21,8 @@ project_story_candidate: true
 
 # LAB-13 — Enterprise AI Architecture Design
 
-> **Mode:** apply (scenario) · **Not a runnable coding lab** · Canonical teaching remains in `docs/`
+> **Mode:** apply (scenario) · **Not a runnable coding lab**
+
 
 ## Goal
 

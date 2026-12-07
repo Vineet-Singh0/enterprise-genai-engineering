@@ -24,10 +24,8 @@ research_basis: Twitter/X feed / news feed — SWE Helper, SystemRound, SysDesig
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn fan-out, celebrity handling, and timeline storage — not “use Kafka + Redis” as an answer  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 Users follow creators and open a **home timeline** of recent posts. The feed must feel fresh and fast when someone opens the app. Most authors have modest follower counts; a few accounts have millions (“celebrity problem”). A naïve fan-out-on-write that pushes every post into every follower’s timeline works for normal users and explodes for celebrities — write amplification, queue meltdown, and hot partitions.
 
 Product wants a scrollable home view with pagination, basic social graph actions (follow/unfollow), and eventual appearance of new posts within seconds for normal cohorts. Ranking quality matters later; **correct delivery and celebrity safety** decide the interview.

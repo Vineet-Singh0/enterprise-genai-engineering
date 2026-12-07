@@ -7,7 +7,8 @@ concepts_tested: []
 
 # Interview Question Set — <Topic>
 
-> **Mode:** test · Canonical teaching remains in `docs/`  
+> **Mode:** test
+
 > **Goal:** practice *answering* — Expected Answers must be study-ready, not one-liners
 
 ## Learning bar for Expected Answers

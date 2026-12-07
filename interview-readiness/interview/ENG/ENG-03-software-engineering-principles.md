@@ -23,7 +23,8 @@ concepts_tested:
 
 # Interview Set — Software Engineering Principles (ENG-03)
 
-> **Mode:** test · Canonical teaching remains in ENG-03  
+> **Mode:** test
+
 > Testing practice (ENG-08), Git workflow (ENG-04), and production/enterprise architecture (PROD/ENT) are referenced, not re-owned.
 
 ## Source Note

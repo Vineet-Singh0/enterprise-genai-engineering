@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-06 Enterprise AI Integration & Platform Architecture
 
-> **Mode:** compress · Does **not** own capability architecture principles (ENT-01), authorization governance (ENT-04), provider strategy (ENT-07), detailed FinOps (ENT-08), or runtime/infrastructure engineering (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

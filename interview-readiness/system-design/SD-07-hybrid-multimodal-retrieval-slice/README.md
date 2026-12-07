@@ -22,12 +22,10 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design hybrid candidate generation with an honest multimodal boundary — not a media platform  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · Elasticsearch/Pinecone/OpenSearch brands are optional comparisons  
 > **Boundary vs SD-01:** SD-01 owns grounded answer generation; this pack owns retrieval candidate quality up to (optional) rerank/handoff
 
-## Problem / Users
-
+## The problem
 A product search / discovery team ships an experience that must handle three query classes in one product surface:
 
 - **Exact / structured** — SKUs, error codes, ticket IDs, part numbers (lexical strength).

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-11 Retrieval Diagnostics & Optimization
 
-> **Mode:** compress · Does **not** own metric/benchmark methodology (RET-10), production observability platforms (PROD), or the integration lab (RET-12)
+> **Mode:** compress
+
 
 ## Chapter
 

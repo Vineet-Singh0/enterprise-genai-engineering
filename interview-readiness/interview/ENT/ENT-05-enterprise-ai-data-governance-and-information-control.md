@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Data Governance & Information Control (ENT-05)
 
-> **Mode:** test · Canonical teaching remains in ENT-05  
+> **Mode:** test
+
 > Security/access (ENT-04), retrieval (RET), production mechanisms (PROD) referenced only.
 
 ## Source Note

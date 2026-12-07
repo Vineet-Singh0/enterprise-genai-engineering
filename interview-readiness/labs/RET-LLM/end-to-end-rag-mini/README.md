@@ -24,7 +24,6 @@ project_story_candidate: true
 # LAB-01 — End-to-End RAG
 
 > **Mode:** apply / operationalize  
-> **Does NOT own concepts** — canonical teaching remains in `docs/`  
 > **Runtime:** deterministic local mock embeddings + mock generation (no API key)
 
 ## Goal

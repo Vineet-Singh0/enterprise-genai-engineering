@@ -21,7 +21,6 @@ incident_honesty: synthetic  # synthetic | lab-derived | design-only
 # DBG-XX — <Title>
 
 > **Mode:** debug · Timed failure-localization interview (~25–40 min)  
-> **Does not own concepts** · Canonical teaching remains in `docs/`  
 > **Not a lab** · Not timed system-design · Not a project narrative  
 > **Honesty:** synthetic / lab-derived incident — no fabricated production war stories
 

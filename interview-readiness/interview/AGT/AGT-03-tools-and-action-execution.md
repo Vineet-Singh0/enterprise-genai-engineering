@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Tools & Action Execution (AGT-03)
 
-> **Mode:** test · Canonical teaching remains in AGT-03  
+> **Mode:** test
+
 > Runtime (AGT-02), protocols (AGT-08), approvals (AGT-07), safety (AGT-11) referenced only.
 
 ## Source Note

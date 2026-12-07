@@ -21,7 +21,8 @@ project_story_candidate: true
 
 # LAB-07 — Production LLM Service
 
-> **Mode:** apply · Does **not** own PROD/LLM concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply
+
 > **Default:** mock provider · FastAPI serving surface · no paid API
 
 ## Goal

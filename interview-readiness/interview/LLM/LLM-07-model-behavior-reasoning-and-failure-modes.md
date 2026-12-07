@@ -20,7 +20,8 @@ concepts_tested:
 
 # Interview Set — Model Behavior, Reasoning, and Failure Modes (LLM-07)
 
-> **Mode:** test · Canonical teaching remains in LLM-07  
+> **Mode:** test
+
 > Evaluation method (LLM-08), generation (LLM-05), context (LLM-06), retrieval (RET), agents (AGT) referenced only.
 
 ## Source Note

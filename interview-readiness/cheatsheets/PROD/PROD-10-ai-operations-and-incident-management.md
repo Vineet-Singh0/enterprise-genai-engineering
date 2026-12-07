@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-10 AI Operations & Incident Management
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-10-...`  
+> **Mode:** compress
+
 > Vendor-neutral: paging/incident tools are examples, not the curriculum.
 
 ## Chapter

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-04 Retrieval Representations & Indexing
 
-> **Mode:** compress · Does **not** own lexical scoring (RET-05), vector/ANN mechanics (RET-06), or evaluation methodology (RET-10)
+> **Mode:** compress
+
 
 ## Chapter
 

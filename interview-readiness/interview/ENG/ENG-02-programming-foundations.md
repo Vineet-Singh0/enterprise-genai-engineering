@@ -30,7 +30,8 @@ concepts_tested:
 
 # Interview Set — Programming Foundations (ENG-02)
 
-> **Mode:** test · Canonical teaching remains in ENG-02  
+> **Mode:** test
+
 > Design principles (ENG-03), quality tooling (ENG-08), and environment setup (ENG-05) are referenced, not re-owned.
 
 ## Source Note

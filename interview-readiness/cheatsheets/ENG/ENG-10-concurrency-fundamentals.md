@@ -23,7 +23,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-10 Concurrency Fundamentals
 
-> **Mode:** compress · Does **not** own OS scheduler internals, language-specific tutorials, lock-free algorithms, distributed consensus/locks/transactions, message-broker infrastructure, K8s/worker orchestration, or production performance/observability
+> **Mode:** compress
+
 
 ## Chapter
 

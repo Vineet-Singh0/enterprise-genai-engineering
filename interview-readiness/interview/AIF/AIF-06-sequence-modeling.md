@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Sequence Modeling (AIF-06)
 
-> **Mode:** test · Canonical teaching remains in AIF-06  
+> **Mode:** test
+
 > General gradient/training mechanics (AIF-04), embeddings (AIF-05), and attention/transformer mechanics (AIF-07) are referenced only.
 
 ## Source Note

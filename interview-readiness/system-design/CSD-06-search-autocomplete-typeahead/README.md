@@ -24,10 +24,8 @@ research_basis: Typeahead/autocomplete appears in common SD corpora as latency-c
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn ultra-low-latency prefix suggestion — **not** a mini RAG system  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 As the user types in a search box, show top-N query suggestions within a tight latency budget so the UI feels instant. Suggestions come from historical popular queries and/or a document title corpus — not full document retrieval with an LLM.
 
 **Why this is a staple interview:** under a “simple” product (dropdown as you type) you must design prefix data structures, aggressive caching, typing-driven QPS, ranking without becoming search/RAG, and graceful degrade when the index or personalization path fails.

@@ -31,17 +31,70 @@ function isRepoMetaBlockquote(inner: string): boolean {
   return false;
 }
 
-/** Drop IR mode lead lines — UI badge already shows Hands-on / Design / Stories / Debug. */
+/** Plain text of an HTML fragment (tags → spaces). */
+function plainText(html: string): string {
+  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/** Authoring chrome that must never reach learners (docs/ paths, ownership meta). */
+function isPracticeAuthorshipLine(text: string): boolean {
+  if (!text) return false;
+  if (/^Mode\s*:/i.test(text)) return true;
+  if (/Canonical teaching remains/i.test(text)) return true;
+  if (
+    /Canonical teaching\s*:/i.test(text) &&
+    (/does not own/i.test(text) || /linked lessons/i.test(text) || /docs\s*\//i.test(text))
+  ) {
+    return true;
+  }
+  if (/Canonical theory/i.test(text) && (/docs\s*\//i.test(text) || /scenario design/i.test(text))) {
+    return true;
+  }
+  if (
+    /Does\s+not\s+own\b/i.test(text) &&
+    (/concepts/i.test(text) || /canonical teaching/i.test(text) || /docs\s*\//i.test(text))
+  ) {
+    return true;
+  }
+  // Exact ownership slogan — keep longer "this pack owns X vs Y" boundary notes
+  if (/this pack owns the\s+scenario design/i.test(text) && text.length < 140) return true;
+  if (/^docs\s*\//i.test(text)) return true;
+  return false;
+}
+
+/**
+ * Drop IR mode + authorship lead lines.
+ * UI badge already shows Hands-on / Design / Stories / Debug.
+ * Splits on <br> so HTML tags inside a line do not break matching.
+ */
 function stripPracticeModeLines(inner: string): string {
-  return inner
-    // Only the Mode token + rest of that visual line (stop at <br> / </p> / newline)
-    .replace(
-      /(?:<strong>\s*)?Mode:\s*(?:<\/strong>\s*)?(?:apply|design|narrate|debug|test|compress|operationalize)\b[^<\n]*(?:<br\s*\/?>)?\s*/gi,
-      '',
-    )
+  const parts = inner.split(/(<br\s*\/?>)/i);
+  const kept: string[] = [];
+
+  for (const part of parts) {
+    if (/^<br\s*\/?>$/i.test(part)) continue;
+    const text = plainText(part);
+    if (!text) continue;
+    if (isPracticeAuthorshipLine(text)) continue;
+    if (kept.length) kept.push('<br />');
+    kept.push(part.trim());
+  }
+
+  return kept
+    .join('')
     .replace(/<p>\s*(?:<br\s*\/?>\s*)*<\/p>\s*/gi, '')
     .replace(/^(?:<br\s*\/?>\s*)+/i, '')
+    .replace(/(?:<br\s*\/?>\s*)+$/i, '')
     .trim();
+}
+
+function isPracticeLeadBlockquote(text: string): boolean {
+  return (
+    /\bMode\s*:\s*(apply|design|narrate|debug|test|compress|operationalize)\b/i.test(text) ||
+    /\bGoal\s*:/i.test(text) ||
+    /Canonical (theory|teaching)/i.test(text) ||
+    /Does\s+not\s+own\b/i.test(text)
+  );
 }
 
 export function stripLeadingRepoMeta(html: string): string {
@@ -52,8 +105,8 @@ export function stripLeadingRepoMeta(html: string): string {
   // Remove repo meta callouts first (before any inner <p> surgery).
   out = out.replace(/<blockquote>([\s\S]*?)<\/blockquote>\s*/gi, (full, inner: string) => {
     if (isRepoMetaBlockquote(inner)) return '';
-    const text = inner.replace(/<[^>]+>/g, ' ');
-    if (/\bMode\s*:\s*(apply|design|narrate|debug|test|compress|operationalize)\b/i.test(text)) {
+    const text = plainText(inner);
+    if (isPracticeLeadBlockquote(text)) {
       const cleaned = stripPracticeModeLines(inner);
       if (!cleaned || /^(\s|<br\s*\/?>)*$/i.test(cleaned)) return '';
       return `<blockquote>${cleaned}</blockquote>`;

@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — AI Economics, FinOps & Portfolio Governance (ENT-08)
 
-> **Mode:** test · Canonical teaching remains in ENT-08  
+> **Mode:** test
+
 > Governance (ENT-02), providers (ENT-07), resilience (ENT-09), PROD cost-performance engineering referenced only.
 
 ## Source Note

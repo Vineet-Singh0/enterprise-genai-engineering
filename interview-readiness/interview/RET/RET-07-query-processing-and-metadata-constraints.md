@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Query Processing & Metadata Constraints (RET-07)
 
-> **Mode:** test · Canonical teaching remains in RET-07  
+> **Mode:** test
+
 > Retriever mechanics (RET-05/06), fusion (RET-08), general diagnostics (RET-11), agent planning (AGT), and enterprise authorization (ENT) are referenced, not re-owned.
 
 ## Source Note

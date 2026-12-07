@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-09 Ranking, Reranking & Relevance Optimization
 
-> **Mode:** compress · Does **not** own candidate generation/fusion (RET-08), metric methodology (RET-10), or root-cause diagnosis (RET-11)
+> **Mode:** compress
+
 
 ## Chapter
 

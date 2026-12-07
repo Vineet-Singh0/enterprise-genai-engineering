@@ -24,10 +24,8 @@ research_basis: Top infra question — SWE Helper, SystemRound, SysDesignPrep, F
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn to design shared-quota enforcement across many gateways — not name-drop Redis  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 APIs and edge gateways must enforce per-tenant / per-IP / per-route quotas so one client cannot exhaust shared capacity. Multiple gateway instances run behind a load balancer; a limit that only exists in one process memory is useless — the fleet silently multiplies allowance by instance count.
 
 Product and platform owners care about three outcomes at once: protect upstream capacity, give fair multi-tenant isolation, and keep the check itself cheap enough that healthy traffic barely notices it. Abuse, billing tiers, and partner integrations all ride the same mechanism with different keys and budgets.

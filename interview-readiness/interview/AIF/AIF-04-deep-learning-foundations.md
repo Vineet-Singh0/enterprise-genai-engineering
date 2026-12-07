@@ -18,7 +18,8 @@ concepts_tested:
 
 # Interview Set — Deep Learning Foundations (AIF-04)
 
-> **Mode:** test · Canonical teaching remains in AIF-04  
+> **Mode:** test
+
 > Generalization protocols (AIF-03), embeddings (AIF-05), recurrent models (AIF-06), and attention/transformers (AIF-07) are referenced only.
 
 ## Source Note

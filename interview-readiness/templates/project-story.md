@@ -21,7 +21,6 @@ honesty_ceiling: lab-scale  # lab-scale | design-only | production-shaped
 
 > **Mode:** narrate · Project / behavioral-technical story (~8–12 min)  
 > **Source:** `LAB-XX` (apply) · does **not** replace the lab  
-> **Does not own concepts** · Canonical teaching remains in `docs/`  
 > **Honesty:** label what is lab-scale vs what you would harden in production
 
 ## Pitch (30 seconds)

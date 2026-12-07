@@ -21,7 +21,8 @@ project_story_candidate: false
 
 # LAB-04 — MCP Server and Client
 
-> **Mode:** apply · Does **not** own AGT-08 concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply
+
 > **SDK:** official MCP Python SDK v2 (`mcp>=2.3,<3`) — verified before implementation
 
 ## Goal

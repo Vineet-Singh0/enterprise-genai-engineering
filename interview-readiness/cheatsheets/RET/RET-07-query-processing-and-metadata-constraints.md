@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-07 Query Processing & Metadata Constraints
 
-> **Mode:** compress · Does **not** own retriever mechanics (RET-05/06), fusion (RET-08), general diagnostics (RET-11), or enterprise authorization policy (ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

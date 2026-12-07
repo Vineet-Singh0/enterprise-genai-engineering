@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Ranking, Reranking & Relevance Optimization (RET-09)
 
-> **Mode:** test · Canonical teaching remains in RET-09  
+> **Mode:** test
+
 > Candidate generation/fusion (RET-08), evaluation methodology (RET-10), and root-cause diagnosis (RET-11) are referenced, not re-owned.
 
 ## Source Note

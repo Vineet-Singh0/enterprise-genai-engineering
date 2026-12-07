@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — AI Criticality, Resilience & Dependency Governance (ENT-09)
 
-> **Mode:** test · Canonical teaching remains in ENT-09  
+> **Mode:** test
+
 > Risk (ENT-03), provider strategy (ENT-07), investment (ENT-08), PROD implementation referenced only.
 
 ## Source Note

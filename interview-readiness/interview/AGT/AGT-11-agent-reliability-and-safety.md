@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Agent Reliability & Safety (AGT-11)
 
-> **Mode:** test · Canonical teaching remains in AGT-11  
+> **Mode:** test
+
 > Tool contracts (AGT-03), human approval (AGT-07), and runtime termination (AGT-02) are referenced, not re-owned.
 
 ## Source Note

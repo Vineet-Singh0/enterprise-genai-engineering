@@ -24,11 +24,9 @@ research_basis: Common warm-up across SWE Helper top-20, SystemRound, SysDesignP
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn to design a real short-link system end-to-end — not a section checklist  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · Redis/Kafka/CDN are optional comparisons
 
-## Problem / Users
-
+## The problem
 Build a service like Bitly/TinyURL:
 
 - Users (or APIs) submit a long URL and receive a short link.

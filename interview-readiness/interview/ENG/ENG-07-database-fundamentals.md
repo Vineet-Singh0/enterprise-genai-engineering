@@ -22,7 +22,8 @@ concepts_tested:
 
 # Interview Set — Database Fundamentals (ENG-07)
 
-> **Mode:** test · Canonical teaching remains in ENG-07  
+> **Mode:** test
+
 > Vector/retrieval indexes (RET) and enterprise data governance (ENT-05) are referenced only.
 
 ## Source Note

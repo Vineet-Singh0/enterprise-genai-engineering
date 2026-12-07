@@ -22,7 +22,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-04 Version Control & Collaborative Development
 
-> **Mode:** compress · Does **not** own CI/CD implementation, DevOps, deployment, IaC, Kubernetes, or production release automation (PROD/ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — AGT-02 Runtime, Loops & Bounded Autonomy
 
-> **Mode:** compress · Does **not** own tools (AGT-03), planning (AGT-05), or safety strategy (AGT-11)
+> **Mode:** compress
+
 
 ## Chapter
 

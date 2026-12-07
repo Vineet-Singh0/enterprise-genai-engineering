@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-04 Deployment & Release Engineering
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-04-...`  
+> **Mode:** compress
+
 > Vendor-neutral: pipeline tools are examples, not the curriculum.
 
 ## Chapter

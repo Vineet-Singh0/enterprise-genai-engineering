@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-08 AI Performance, Optimization & Cost
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-08-...`  
+> **Mode:** compress
+
 > Vendor-neutral: runtimes/hardware are examples, not the curriculum.
 
 ## Chapter

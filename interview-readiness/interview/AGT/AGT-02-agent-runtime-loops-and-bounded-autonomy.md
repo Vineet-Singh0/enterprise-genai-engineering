@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Agent Runtime, Loops & Bounded Autonomy (AGT-02)
 
-> **Mode:** test · Canonical teaching remains in AGT-02  
+> **Mode:** test
+
 > Tools/planning/safety are referenced, not re-owned.
 
 ## Source Note

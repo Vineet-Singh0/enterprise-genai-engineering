@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-08 AI Economics, FinOps & Portfolio Governance
 
-> **Mode:** compress · Does **not** own governance authority (ENT-02), provider strategy (ENT-07), resilience requirements (ENT-09), or technical cost-performance engineering (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

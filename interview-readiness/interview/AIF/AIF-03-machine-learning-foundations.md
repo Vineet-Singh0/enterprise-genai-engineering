@@ -18,7 +18,8 @@ concepts_tested:
 
 # Interview Set — Machine Learning Foundations (AIF-03)
 
-> **Mode:** test · Canonical teaching remains in AIF-03  
+> **Mode:** test
+
 > DL architectures, embeddings depth, RET/LLM evaluation systems are referenced only.
 
 ## Source Note

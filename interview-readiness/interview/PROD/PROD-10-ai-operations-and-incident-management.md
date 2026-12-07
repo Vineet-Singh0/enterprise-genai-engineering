@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — AI Operations & Incident Management (PROD-10)
 
-> **Mode:** test · Canonical teaching remains in PROD-10  
+> **Mode:** test
+
 > Vendor-neutral: name incident tools only as optional examples.
 
 ## Q1 — Definition

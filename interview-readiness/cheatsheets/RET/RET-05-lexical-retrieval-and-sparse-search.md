@@ -15,7 +15,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-05 Lexical Retrieval & Sparse Search
 
-> **Mode:** compress · Does **not** own dense/hybrid/eval methodology
+> **Mode:** compress
+
 
 ## Chapter
 

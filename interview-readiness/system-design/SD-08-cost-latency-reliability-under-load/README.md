@@ -22,12 +22,10 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design coupled controls for cost, latency, and reliability when load and money hurt — not three wishlists  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · Autoscaler/vendor brands are optional comparisons  
 > **Assumes SD-03 exists:** serving edge already provides validate, admission hooks, queues, timeouts, streaming, telemetry — this pack designs **behavior under contention**
 
-## Problem / Users
-
+## The problem
 Your LLM feature works in staging. In production:
 
 - p95 / TTFT spikes every weekday lunch

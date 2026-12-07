@@ -19,7 +19,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-01 Mathematics Foundation
 
-> **Mode:** compress · Does **not** own ML algorithms or evaluation (AIF-03), backpropagation (AIF-04), embedding similarity (AIF-05), or transformer computation (AIF-07)
+> **Mode:** compress
+
 
 ## Chapter
 

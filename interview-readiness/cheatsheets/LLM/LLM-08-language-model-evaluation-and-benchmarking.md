@@ -22,7 +22,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-08 Language Model Evaluation and Benchmarking
 
-> **Mode:** compress · Does **not** own retrieval evaluation (RET-10), agent/trajectory evaluation (AGT), behavior diagnosis (LLM-07), model selection (LLM-10), or production monitoring (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

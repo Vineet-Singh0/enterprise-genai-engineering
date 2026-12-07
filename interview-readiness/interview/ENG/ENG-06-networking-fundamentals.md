@@ -22,7 +22,8 @@ concepts_tested:
 
 # Interview Set — Networking Fundamentals (ENG-06)
 
-> **Mode:** test · Canonical teaching remains in ENG-06  
+> **Mode:** test
+
 > Production networking/ops and enterprise integration are referenced, not re-owned.
 
 ## Source Note

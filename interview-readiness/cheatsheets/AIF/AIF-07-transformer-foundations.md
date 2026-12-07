@@ -17,7 +17,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-07 Transformer Foundations
 
-> **Mode:** compress · Does **not** own embedding/similarity foundations (AIF-05), retrieval (RET), recurrent models (AIF-06), general training mechanics (AIF-04), LLM APIs/tokenization/decoding systems (LLM), or serving (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

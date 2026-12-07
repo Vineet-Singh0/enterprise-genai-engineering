@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — Production AI Security (PROD-09)
 
-> **Mode:** test · Canonical teaching remains in PROD-09  
+> **Mode:** test
+
 > Vendor-neutral: name security products only as optional examples.  
 > Scope note: PROD-09 technical controls ≠ ENT-04 enterprise security governance.
 

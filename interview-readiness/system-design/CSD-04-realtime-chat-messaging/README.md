@@ -24,10 +24,8 @@ research_basis: WhatsApp/Slack/chat — SWE Helper, SystemRound, SysDesignPrep
 
 > **Mode:** design · Classic track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** learn connections, ordering, and offline delivery — not “WebSocket + Kafka” as a slogan  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*
 
-## Problem / Users
-
+## The problem
 Users send 1:1 (and optionally small group) messages with low latency while online, and must receive missed messages after reconnect. Chat feels broken if accepted messages vanish, reorder wildly inside a conversation, or never catch up on a second device.
 
 Presence (“online/typing”) improves UX but is best-effort compared to durable history. Media attachments are common but should ride an upload+URL path so the messaging hot path stays small. Interviewers use this prompt because it forces **connection tier design**, **per-conversation ordering**, and **offline store-and-forward** — not just “open a socket.”

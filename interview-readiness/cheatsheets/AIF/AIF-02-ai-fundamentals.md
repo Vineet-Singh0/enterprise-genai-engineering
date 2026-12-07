@@ -16,7 +16,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-02 AI Fundamentals
 
-> **Mode:** compress · Does **not** own ML methodology (AIF-03), neural networks (AIF-04), embeddings (AIF-05), transformers (AIF-07), or agent/production engineering (AGT, PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

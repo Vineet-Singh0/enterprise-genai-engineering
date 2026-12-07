@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Document Ingestion & Retrieval-Oriented Processing (RET-02)
 
-> **Mode:** test · Canonical teaching remains in RET-02  
+> **Mode:** test
+
 > Chunking (RET-03) and index lifecycle (RET-04) are referenced, not re-owned.
 
 ## Source Note

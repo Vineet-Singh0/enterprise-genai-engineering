@@ -16,7 +16,8 @@ concepts_tested:
 
 # Interview Set — Retrieval Evaluation & Experimental Design (RET-10)
 
-> **Mode:** test · Canonical teaching remains in RET-10  
+> **Mode:** test
+
 > Does not re-own retriever implementation (RET-05/06), candidate assembly (RET-08), or agent eval (AGT-10).
 
 ## Source Note

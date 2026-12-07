@@ -16,7 +16,8 @@ concepts_recalled:
 
 # Cheatsheet — AIF-05 Representation Learning
 
-> **Mode:** compress · Does **not** own dense retrieval systems (RET-06), LLM embedding APIs (LLM-04), or transformer internals (AIF-07)
+> **Mode:** compress
+
 
 ## Chapter
 

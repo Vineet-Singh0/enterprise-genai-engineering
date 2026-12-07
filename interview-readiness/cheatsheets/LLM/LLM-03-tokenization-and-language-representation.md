@@ -20,7 +20,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-03 Tokenization and Language Representation
 
-> **Mode:** compress · Does **not** own embeddings (LLM-04), generation (LLM-05), context budgeting (LLM-06), or chunking/indexing (RET)
+> **Mode:** compress
+
 
 ## Chapter
 

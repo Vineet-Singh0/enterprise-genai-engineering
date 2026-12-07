@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Risk, Impact, Oversight & Assurance (ENT-03)
 
-> **Mode:** test · Canonical teaching remains in ENT-03  
+> **Mode:** test
+
 > Governance authority (ENT-02), security/privacy (ENT-04), data (ENT-05), criticality (ENT-09) referenced only.
 
 ## Source Note

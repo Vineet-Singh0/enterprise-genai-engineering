@@ -17,7 +17,8 @@ concepts_tested:
 
 # Interview Set — Transformer Foundations (AIF-07)
 
-> **Mode:** test · Canonical teaching remains in AIF-07  
+> **Mode:** test
+
 > Embedding/similarity foundations (AIF-05), retrieval (RET), recurrence (AIF-06), general training mechanics (AIF-04), LLM engineering, and serving (PROD) are referenced only.
 
 ## Source Note

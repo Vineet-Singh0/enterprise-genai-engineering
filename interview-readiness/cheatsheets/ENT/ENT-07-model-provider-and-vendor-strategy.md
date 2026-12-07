@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-07 Model, Provider & Vendor Strategy
 
-> **Mode:** compress · Does **not** own routing/integration mechanisms (ENT-06), detailed economics (ENT-08), continuity/resilience requirements (ENT-09), or model-internals/inference (LLM)
+> **Mode:** compress
+
 
 ## Chapter
 

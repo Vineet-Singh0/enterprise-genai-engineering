@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Agent Evaluation & Behavioral Testing (AGT-10)
 
-> **Mode:** test · Canonical teaching remains in AGT-10  
+> **Mode:** test
+
 > Retrieval evaluation (RET-10), plan verification (AGT-05), and safety (AGT-11) are referenced, not re-owned.
 
 ## Source Note

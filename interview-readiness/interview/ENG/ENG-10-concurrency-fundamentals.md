@@ -23,7 +23,8 @@ concepts_tested:
 
 # Interview Set — Concurrency Fundamentals (ENG-10)
 
-> **Mode:** test · Canonical teaching remains in ENG-10  
+> **Mode:** test
+
 > Distributed locks/consensus, broker infrastructure, and production workload operations are referenced, not re-owned.
 
 ## Source Note

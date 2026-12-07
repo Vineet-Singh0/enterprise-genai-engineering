@@ -19,7 +19,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-02 Training and Learned Behavior
 
-> **Mode:** compress · Does **not** own ML/optimization foundations (AIF-03/04), inference (LLM-05), evaluation method (LLM-08), or adaptation practice (LLM-09)
+> **Mode:** compress
+
 
 ## Chapter
 

@@ -21,7 +21,8 @@ concepts_tested:
 
 # Interview Set — Evolution and Landscape of Language Models (LLM-01)
 
-> **Mode:** test · Canonical teaching remains in LLM-01  
+> **Mode:** test
+
 > Training (LLM-02), transformers (AIF-07), selection method (LLM-10), serving/governance (PROD/ENT) referenced only.
 
 ## Source Note

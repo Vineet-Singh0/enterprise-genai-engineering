@@ -23,7 +23,8 @@ project_story_candidate: true
 
 # LAB-03 — Agent Runtime and Tool Loop
 
-> **Mode:** apply · Does **not** own AGT concepts · Canonical teaching remains in `docs/`  
+> **Mode:** apply
+
 > **Runtime:** framework-free · deterministic rule policy · no LLM API
 
 ## Goal

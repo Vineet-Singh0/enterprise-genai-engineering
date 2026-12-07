@@ -15,7 +15,8 @@ concepts_tested:
 
 # Interview Set — Production AI Reliability (PROD-06)
 
-> **Mode:** test · Canonical teaching remains in PROD-06  
+> **Mode:** test
+
 > Vendor-neutral: name libraries only as optional examples.  
 > Scope note: PROD-06 reliability ≠ AGT-11 agent safety.
 

@@ -19,7 +19,8 @@ concepts_tested:
 
 # Interview Set — Embedding Systems in Language Models (LLM-04)
 
-> **Mode:** test · Canonical teaching remains in LLM-04  
+> **Mode:** test
+
 > Tokenization (LLM-03), representation-learning foundations (AIF-05), transformers (AIF-07), retrieval embeddings (RET) referenced only.
 
 ## Source Note

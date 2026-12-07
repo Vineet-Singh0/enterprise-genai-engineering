@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Enterprise AI Integration & Platform Architecture (ENT-06)
 
-> **Mode:** test · Canonical teaching remains in ENT-06  
+> **Mode:** test
+
 > Capability architecture (ENT-01), authorization governance (ENT-04), providers (ENT-07), resilience (ENT-09), PROD referenced only.
 
 ## Source Note

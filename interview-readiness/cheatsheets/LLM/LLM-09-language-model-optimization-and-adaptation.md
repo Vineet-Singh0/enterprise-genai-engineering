@@ -21,7 +21,8 @@ concepts_recalled:
 
 # Cheatsheet — LLM-09 Language Model Optimization and Adaptation
 
-> **Mode:** compress · Does **not** own training foundations (LLM-02), generation mechanics (LLM-05), evaluation method (LLM-08), model selection (LLM-10), or production serving/deployment (PROD)
+> **Mode:** compress
+
 
 ## Chapter
 

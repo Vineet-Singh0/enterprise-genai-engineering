@@ -14,7 +14,8 @@ concepts_tested:
 
 # Interview Set — Workflow Orchestration & Durable Execution (AGT-06)
 
-> **Mode:** test · Canonical teaching remains in AGT-06  
+> **Mode:** test
+
 > The agent runtime loop (AGT-02), tool contracts (AGT-03), and approvals (AGT-07) are referenced, not re-owned.
 
 ## Source Note

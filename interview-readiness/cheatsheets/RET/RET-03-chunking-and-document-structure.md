@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — RET-03 Chunking & Document Structure
 
-> **Mode:** compress · Does **not** own extraction, index structures, retrieval methods, or evaluation metrics
+> **Mode:** compress
+
 
 ## Chapter
 

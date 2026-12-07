@@ -21,7 +21,8 @@ concepts_recalled:
 
 # Cheatsheet — ENG-09 Development Workflow
 
-> **Mode:** compress · Does **not** own design principles (ENG-03), Git/issue workflow (ENG-04), environment setup (ENG-05), testing/debugging (ENG-08), or full CI/CD, deployment, cloud, and IaC (PROD/ENT)
+> **Mode:** compress
+
 
 ## Chapter
 

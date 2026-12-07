@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — ENT-01 Enterprise AI Capability Architecture & Operating Models
 
-> **Mode:** compress · Does **not** own governance mechanisms (ENT-02), integration/control architecture (ENT-06), or provider/economics (ENT-07/08)
+> **Mode:** compress
+
 
 ## Chapter
 

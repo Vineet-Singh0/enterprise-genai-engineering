@@ -22,11 +22,9 @@ interview_format: timed
 
 > **Mode:** design · GenAI track · Learning pack (~60–90 min study / ~45–60 min mock)  
 > **Goal:** design an evaluation *system* that blames the right stage and feeds honest release gates  
-> **Canonical theory** remains in `docs/` · This pack owns the *scenario design*  
 > **Framework-free first** · RAGAS/DeepEval/etc. are optional runners, not the architecture
 
-## Problem / Users
-
+## The problem
 A team ships RAG plus optional tools/agents. Stakeholders ask “is quality good?” Debates mix incompatible signals:
 
 - retrieval metrics (Recall@k, MRR)

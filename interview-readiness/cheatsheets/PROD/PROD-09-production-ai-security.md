@@ -14,7 +14,8 @@ concepts_recalled:
 
 # Cheatsheet — PROD-09 Production AI Security
 
-> **Mode:** compress · Does **not** own concepts · Canonical teaching stays in `docs/06-PROD/PROD-09-...`  
+> **Mode:** compress
+
 > Vendor-neutral: security products are examples, not the curriculum.
 
 ## Chapter
